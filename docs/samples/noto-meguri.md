@@ -272,6 +272,33 @@ https://www.hot-ishikawa.jp/photo/index_{ページ}_{並び順}_{エリア}_{カ
 - 縦長と横長を混在させる（不規則グリッドが成立しない）
 - 祭りの写真は夜間・火の写真を優先する（「祭りの火」の見出しと合う）
 
+
+### 取得手順
+
+ダウンロードは「詳細ページで**リストに追加する**」→「**ダウンロードリスト**を開く」→「**これらの画像をダウンロード**」でZIPが落ちてくる流れ。利用規約はダウンロードリストのページに全文が表示され、ダウンロードボタンを押すことが規約への同意になる。一度に20点まで。
+
+下記15点を順にリストへ追加してからダウンロードする。
+
+1. [曽々木海岸（ヒーロー）](https://www.hot-ishikawa.jp/photo/detail_1111114316.html)
+2. [窓岩（海と岩）](https://www.hot-ishikawa.jp/photo/detail_1111112010.html)
+3. [曽々木海岸・窓岩（海と岩）](https://www.hot-ishikawa.jp/photo/detail_1111111319.html)
+4. [恋路海岸（海と岩）](https://www.hot-ishikawa.jp/photo/detail_1111111410.html)
+5. [見附島 えんむすびーち（海と岩）](https://www.hot-ishikawa.jp/photo/detail_1111114900.html)
+6. [白米千枚田（棚田と里山）](https://www.hot-ishikawa.jp/photo/detail_1111114221.html)
+7. [千枚田（棚田と里山）](https://www.hot-ishikawa.jp/photo/detail_1111112007.html)
+8. [あぜのきらめき（棚田と里山）](https://www.hot-ishikawa.jp/photo/detail_1111112452.html)
+9. [千枚田（棚田と里山）](https://www.hot-ishikawa.jp/photo/detail_1111111291.html)
+10. [能登のキリコ祭り（祭りの火）](https://www.hot-ishikawa.jp/photo/detail_1111111338.html)
+11. [御陣乗太鼓（祭りの火）](https://www.hot-ishikawa.jp/photo/detail_1111113378.html)
+12. [石崎奉燈祭（祭りの火）](https://www.hot-ishikawa.jp/photo/detail_1111111275.html)
+13. [輪島塗（手の仕事）](https://www.hot-ishikawa.jp/photo/detail_1111111409.html)
+14. [珠洲焼（手の仕事）](https://www.hot-ishikawa.jp/photo/detail_1111115094.html)
+15. [千里浜なぎさドライブウェイ（めぐり方）](https://www.hot-ishikawa.jp/photo/detail_1111111315.html)
+
+> **注意**：ダウンロードボタンは新規タブで開く形式（`/lsc/api/photo/zipdownload.php`）で、リストの内容はブラウザのCookie（`cart_photo`）で保持される。ダウンロードを実行するとCookieはクリアされるため、取り直す場合はリストへの追加からやり直す。
+
+ZIPを展開したら `public/samples/noto-meguri/` に配置し、`CREDITS.md` に写真名・ID・詳細ページURL・クレジット表記を記録する。
+
 ### 配置とライセンス記録
 
 ```
