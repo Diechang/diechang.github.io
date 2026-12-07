@@ -4,7 +4,12 @@
 
 ## Project
 
-Astro + TailwindCSS で構築された、フロントエンドエンジニア（横川大輔）のポートフォリオサイト。静的サイトとして GitHub Pages にデプロイされる。
+Astro + TailwindCSS で構築された、デザイナ/フロントエンドエンジニア（横川大輔）のポートフォリオサイト。静的サイトとして GitHub Pages にデプロイされる。
+
+現在は **ver02 リニューアル作業中**。立ち位置を「AIを活用するデザイナ/フロントエンドエンジニア」に変更し、サイト全体を再設計している。作業方針・サイト構成・サンプル制作事例の企画は [docs/ver02-renewal-plan.md](docs/ver02-renewal-plan.md) を必ず参照すること。
+
+- `ver02` ブランチが作業ブランチ。基点は `main`（= ver01 公開版、`v1.0` タグ付き）
+- `ai_engineer` ブランチには ver01 公開版に含まれない作業（3ページ構成への分割、AI業務改善提案ツール）が退避されている。引き継ぎ候補は計画書の「`ai_engineer` ブランチからの引き継ぎ候補」を参照
 
 ## Commands
 
@@ -24,9 +29,16 @@ Astro + TailwindCSS で構築された、フロントエンドエンジニア（
 
 ## Architecture
 
-- ページは3つ。`src/pages/index.astro` がルートの玄関ページ（フロントエンドエンジニア/AIエンジニアへの導線のみのシンプルな1枚もの）、`src/pages/frontend-engineer/index.astro` がフロントエンドエンジニアとしてのポートフォリオ本編（`src/components/` 内の各セクションコンポーネントを `Layout` の中に順番に並べている：Hero → About → Skills → Works → DevelopmentStyle → Services → Pricing → Contact）、`src/pages/ai-engineer/index.astro` がAIエンジニア向けページ（現状は今後の方針を記した準備中ページ。今後の構成は [docs/ai-engineer-roadmap.md](docs/ai-engineer-roadmap.md) を参照）。フロントエンドエンジニア側に新しいセクションを追加する場合は `frontend-engineer/index.astro` に登録する。
-- `src/layouts/Layout.astro` が `<html>` 全体を持つ共通レイアウト。GTM タグ、ダーク/ライトテーマの初期化スクリプト（`localStorage` の `theme` キーと `prefers-color-scheme` を見て `<html>` に `dark` クラスを付与）、グローバル CSS 変数（`--color-bg` 等）の定義がここに集約されている。テーマ切り替えロジックを変更する場合は必ずこのファイルを確認する。`Layout` は `headerNavItems` / `headerLogoHref` / `footerDescription` をpropsとして受け取り、`Header` / `Footer` にページ単位の表示内容（アンカーナビの有無、ロゴのリンク先、フッターの説明文）を渡せる。ルートと `ai-engineer` ではアンカーナビを非表示にしている。
+- ページは `src/pages/index.astro` の1枚のみ（ver01 公開版の状態）。`src/components/` 内の各セクションコンポーネントを `Layout` の中に順番に並べている：Hero → About → Skills → Works → DevelopmentStyle → Services → Pricing → Contact。ver02 ではこのトップページを「AIを活用するデザイナ/フロントエンドエンジニア」の本編として再設計する（新しいセクション構成は計画書を参照）。
+- ver02 で新設するサンプル制作事例のページは `src/pages/samples/<slug>/index.astro` に **共通 `Layout` を使わない独立レイアウト** で配置する。案件ごとに全く違うテイストを出すため、本体のセマンティックトークンやダーク/ライト前提に縛らない。
+- `src/layouts/Layout.astro` が `<html>` 全体を持つ共通レイアウト。GTM タグ、ダーク/ライトテーマの初期化スクリプト（`localStorage` の `theme` キーと `prefers-color-scheme` を見て `<html>` に `dark` クラスを付与）、グローバル CSS 変数（`--color-bg` 等）の定義がここに集約されている。テーマ切り替えロジックを変更する場合は必ずこのファイルを確認する。
 - カラーは Tailwind の `tailwind.config.mjs` で `bg` / `surface` / `text.main` / `text.muted` / `primary` / `accent` のセマンティックトークンとして定義され、実体は `Layout.astro` の CSS 変数（`rgb(var(--color-xxx) / <alpha-value>)`）。ライトテーマは暖色（オレンジ系）、ダークテーマは寒色（インディゴ系）。新しい色を使う際は固定の Tailwind カラー（`text-orange-500` など）ではなくセマンティックトークンを使う。
-- 料金表セクション（`Pricing.astro`）は `PricingCard` / `PricingItem` / `PricingOptionItem` / `PricingCommonTerms` の組み合わせで構成されている。`PricingCard` が共通カードラッパー（title/badge/description/note + slot）。
+- 料金表セクション（`Pricing.astro`）は `PricingCard` / `PricingItem` / `PricingOptionItem` / `PricingCommonTerms` の組み合わせで構成されている。`PricingCard` が共通カードラッパー（title/badge/description/note + slot）。ver02 でもこの構成を再利用し、デザイン・バナー制作の料金を追加する。
 - `Card.astro` は Works などで使う汎用カードコンポーネント。
-- `docs/contents/` にサイトの掲載文言の原稿を日本語で管理している。`content.md` が自己紹介・スキルセット等の本文原稿、`pricing.md` が料金表の原稿。コンポーネント内のテキストを変更する際はこれらの原稿との整合性も確認する。
+- `docs/contents/` にサイトの掲載文言の原稿を日本語で管理している。`content.md` が自己紹介・スキルセット等の本文原稿、`pricing.md` が料金表の原稿。コンポーネント内のテキストを変更する際はこれらの原稿との整合性も確認する。なお両原稿は ver01 時点の内容なので、ver02 の文言確定に合わせて更新が必要。
+
+## Docs
+
+- [docs/ver02-renewal-plan.md](docs/ver02-renewal-plan.md) — ver02 リニューアルの計画書。**作業前に必ず読む**
+- [docs/ai-engineer-roadmap.md](docs/ai-engineer-roadmap.md) — `/ai-engineer/` ページ（AIによる業務改善・自動化）の構成計画
+- `docs/contents/` — サイト掲載文言の原稿
