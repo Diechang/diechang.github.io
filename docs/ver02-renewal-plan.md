@@ -204,8 +204,10 @@ ver02 の基点である `main`（`v1.0`）には以下がすでに入ってい�
 3. ~~選定した案件のブリーフ・原稿の執筆~~ **完了**（[docs/samples/](samples/)）
 4. **写真素材の調達**
    - `noto-meguri`：**完了**（15点を `src/assets/samples/noto-meguri/` に配置済み）
-   - `kanaya` / `totonou`：各ブリーフの検索キーワードから Unsplash / Pexels で選定する ← 次はここ
-5. サンプルサイトの制作（デザイン設計 → 実装 → `/samples/<slug>/` に配置）
+   - `kanaya` / `totonou`：各ブリーフの検索キーワードから Unsplash / Pexels で選定する
+5. **サンプルサイトの制作**（デザイン設計 → 実装 → `/samples/<slug>/` に配置）
+   - `noto-meguri`：**完了**（[src/pages/samples/noto-meguri/index.astro](../src/pages/samples/noto-meguri/index.astro)）
+   - `kanaya` / `totonou`：写真の調達後に着手 ← 次はここ
 6. バナーの制作（SVG設計 → PNG書き出し → `public/samples/banners/`）
 7. トップページ（`/`）の実装：Hero・AI活用プロセス・制作事例・以降のセクション
 8. 料金表の更新（デザイン・バナー制作の料金を追加）

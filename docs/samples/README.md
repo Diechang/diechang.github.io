@@ -73,6 +73,20 @@ public/samples/banners/      バナーの書き出し画像
 | `kanaya` | 未取得 |
 | `totonou` | 未取得 |
 
+## 実装状況
+
+| slug | 実装 | ファイル |
+|---|---|---|
+| `noto-meguri` | **完了** | [src/pages/samples/noto-meguri/index.astro](../../src/pages/samples/noto-meguri/index.astro) |
+| `kanaya` | 未着手 | — |
+| `totonou` | 未着手 | — |
+
+### 実装時に分かったこと（`noto-meguri`）
+
+- **縦位置の写真が足りない。** 手元の15点は横12点・縦3点。不規則グリッドは縦横の混在で成立するため、横位置のうち4点を `aspect-ratio: 3/4` ないし `2/3` の枠に入れ、`object-fit: cover` で縦長にトリミングして配置した。枠の比率は写真ごとに `--ratio` として指定している。
+- **ビルド時に原寸のJPEGが `dist/_astro/` に出力される。** `<Picture>` を使うと Astro が原寸ファイルも書き出すが、HTMLからは参照されていない（15点で約11MB）。Astro 標準の挙動でこちらのコードが原因ではなく、訪問者がダウンロードすることもないため放置している。
+- 書き出しは `widths={[600, 1000, 1600]}` × AVIF / WebP / JPEG。`sizes` はギャラリーの最大幅1248pxで頭打ちにしている。
+
 ## 素材調達上の判断（重要）
 
 ### 案B（ととのう整体）— 人物の顔写真は使わない
