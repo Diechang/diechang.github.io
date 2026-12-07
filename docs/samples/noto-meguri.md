@@ -297,11 +297,15 @@ https://www.hot-ishikawa.jp/photo/index_{ページ}_{並び順}_{エリア}_{カ
 
 > **注意**：ダウンロードボタンは新規タブで開く形式（`/lsc/api/photo/zipdownload.php`）で、リストの内容はブラウザのCookie（`cart_photo`）で保持される。ダウンロードを実行するとCookieはクリアされるため、取り直す場合はリストへの追加からやり直す。
 
-ZIPを展開したら `public/samples/noto-meguri/` に配置し、`CREDITS.md` に写真名・ID・詳細ページURL・クレジット表記を記録する。
+ZIPを展開したら `src/assets/samples/noto-meguri/` に配置し、`CREDITS.md` に写真名・ID・詳細ページURL・クレジット表記を記録する。
 
-### 配置とライセンス記録
+### 配置とライセンス記録（取得済み）
+
+15点すべて取得・配置済み。横10点・縦5点で、不規則グリッドに必要な縦横の混在を確保している。
 
 ```
-public/samples/noto-meguri/           ダウンロードした画像
-public/samples/noto-meguri/CREDITS.md 出典・ID・利用規約へのリンクを記録
+src/assets/samples/noto-meguri/           原本（2000px級JPEG・13MB）とCREDITS.md
+public/samples/noto-meguri/               Web用の最適化画像（実装時にWebP/AVIFを生成）
 ```
+
+原本は `src/assets/` に置く。Astroは `src/` 配下をインポートしない限り `dist/` に出力しないため、参照していない13MBの画像がデプロイされるのを避けられる。ファイル名・実寸・向きの一覧は [src/assets/samples/noto-meguri/CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) を参照。

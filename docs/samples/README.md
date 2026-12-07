@@ -51,11 +51,21 @@
 各ブリーフの「写真素材」に検索キーワード・検索URL・使用候補を記載しているので、そこから選んで下記に配置する。
 
 ```
-public/samples/<slug>/   サンプルサイトの画像
-public/samples/banners/  バナーの書き出し画像
+src/assets/samples/<slug>/   写真の原本。Astroは src/ をインポートしない限り
+                             dist/ に出力しないため、原本は公開されない
+public/samples/<slug>/       Web用の最適化画像（WebP/AVIF）
+public/samples/banners/      バナーの書き出し画像
 ```
 
-ライセンス情報は `public/samples/<slug>/CREDITS.md` に記録する（Unsplash/Pexelsはクレジット不要だが、後から差し替える際に出典が分かるようにしておく。ほっと石川の写真はクレジット必須なので必ず記録する）。
+ライセンス情報は `src/assets/samples/<slug>/CREDITS.md` に記録する（Unsplash/Pexelsはクレジット不要だが、後から差し替える際に出典が分かるようにしておく。ほっと石川の写真はクレジット必須なので必ず記録する）。
+
+### 取得状況
+
+| slug | 状況 |
+|---|---|
+| `noto-meguri` | **取得済み（15点）**。横10点・縦5点。[CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) に一覧 |
+| `kanaya` | 未取得 |
+| `totonou` | 未取得 |
 
 ## 素材調達上の判断（重要）
 
