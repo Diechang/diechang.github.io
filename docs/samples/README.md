@@ -59,11 +59,17 @@ public/samples/banners/      バナーの書き出し画像
 
 ライセンス情報は `src/assets/samples/<slug>/CREDITS.md` に記録する（Unsplash/Pexelsはクレジット不要だが、後から差し替える際に出典が分かるようにしておく。ほっと石川の写真はクレジット必須なので必ず記録する）。
 
+### 選定時の鉄則
+
+**ファイル名・タイトル・IDだけで選ばない。必ず実画像（サムネイル）を確認する。**
+
+`noto-meguri` では当初IDとタイトルだけで15点を選んだ結果、5点を差し替えることになった。ほっと石川旅ねっとは**現地の案内看板の写真にも地名をタイトルとして付けている**ため、「恋路海岸」「見附島」が看板やゲートの写真だった。「白米千枚田」でも棚田が写っていないものがあった。
+
 ### 取得状況
 
 | slug | 状況 |
 |---|---|
-| `noto-meguri` | **取得済み（15点）**。横10点・縦5点。[CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) に一覧 |
+| `noto-meguri` | **取得済み・確定（15点）**。全点を実画像で確認済み。横12点・縦3点。[CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) に一覧と差し替えの経緯 |
 | `kanaya` | 未取得 |
 | `totonou` | 未取得 |
 
