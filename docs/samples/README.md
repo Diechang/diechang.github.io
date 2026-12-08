@@ -84,15 +84,15 @@ public/samples/banners/      バナーの書き出し画像
 |---|---|
 | `noto-meguri` | **取得済み・確定（15点）**。全点を実画像で確認済み。横12点・縦3点。[CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) に一覧と差し替えの経緯 |
 | `kanaya` | 未取得 |
-| `totonou` | 未取得 |
+| `totonou` | **取得済み・確定（5点）**。全点を実画像で確認済み。顔が判別できるものはゼロ。[CREDITS.md](../../src/assets/samples/totonou/CREDITS.md) に一覧と選定理由 |
 
 ## 実装状況
 
 | slug | 実装 | ファイル |
 |---|---|---|
 | `noto-meguri` | **完了** | [src/pages/samples/noto-meguri/index.astro](../../src/pages/samples/noto-meguri/index.astro) |
+| `totonou` | **完了** | [src/pages/samples/totonou/index.astro](../../src/pages/samples/totonou/index.astro) |
 | `kanaya` | 未着手 | — |
-| `totonou` | 未着手 | — |
 
 ### 実装時に分かったこと（`noto-meguri`）
 

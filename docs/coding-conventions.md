@@ -97,10 +97,10 @@ BEMの枠に収まらない汎用クラスは接頭辞で分ける。数は増�
 | サンプル | フレームワーク | CSS | 見せる技術 | 状態 |
 |---|---|---|---|---|
 | [のとめぐり](samples/noto-meguri.md) | Astro（素のJavaScript） | CSS (BEM) | ライトボックス（キーボード操作・スワイプ・フォーカストラップ）、画像最適化（AVIF/WebP・srcset）、CLSゼロ | **実装済み** |
-| [ととのう整体](samples/totonou.md) | Astro + **React** | CSS (BEM) | フォームのバリデーション、FAQアコーディオン、スマホ追従CTA、CTAの計測 | 未着手 |
+| [ととのう整体](samples/totonou.md) | Astro + **React** | CSS (BEM) | フォームのバリデーション、FAQアコーディオン、スマホ追従CTA、CTAの計測、キャッチコピーのレタリング（SVG） | **実装済み** |
 | [煎茶と甘味 かなや](samples/kanaya.md) | Astro + **Vue** | CSS (BEM) | お品書きのデータ駆動表示、季節の切り替え、営業時間の判定 | 未着手 |
 
-React / Vue のサンプルに着手する際は、それぞれ `@astrojs/react` / `@astrojs/vue` を `astro.config.mjs` に追加する。アイランド（必要な箇所だけハイドレートする）として使い、ページ全体をSPAにはしない。
+React / Vue のサンプルに着手する際は、それぞれ `@astrojs/react` / `@astrojs/vue` を `astro.config.mjs` に追加する。`@astrojs/react` は導入済み（あわせて `tsconfig.json` に `jsx: react-jsx` / `jsxImportSource: react` を指定している）。アイランド（必要な箇所だけハイドレートする）として使い、ページ全体をSPAにはしない。
 
 ## 共通の決めごと
 

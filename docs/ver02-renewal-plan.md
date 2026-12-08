@@ -122,7 +122,7 @@ AI活用のメリット（スピード／パターン量産／コスト）と、
 
 各ブリーフに検索キーワード・検索URL・使用候補を記載しているので、そこから選んでダウンロードし、原本を `src/assets/samples/<slug>/` に配置する（`src/` 配下はインポートしない限り `dist/` に出力されないため、原本は公開されない）。Web用の最適化画像は実装時に `public/samples/<slug>/` へ生成する。ライセンス情報は `src/assets/samples/<slug>/CREDITS.md` に記録する。
 
-**`noto-meguri` の15点は取得・配置済み**（全点を実画像で確認、横12点・縦3点）。`kanaya` と `totonou` の素材は未取得で、この2案は**写真の調達が実装着手の前提条件**になる。
+**`noto-meguri` の15点は取得・配置済み**（全点を実画像で確認、横12点・縦3点）。**`totonou` の5点も取得・配置済み**（Pexels、全点を実画像で確認、顔が判別できるものはゼロ）。`kanaya` の素材は未取得で、この1案は**写真の調達が実装着手の前提条件**として残っている。
 
 #### 素材調達にあたっての判断
 
@@ -204,11 +204,12 @@ ver02 の基点である `main`（`v1.0`）には以下がすでに入ってい�
 3. ~~選定した案件のブリーフ・原稿の執筆~~ **完了**（[docs/samples/](samples/)）
 4. **写真素材の調達**
    - `noto-meguri`：**完了**（15点を `src/assets/samples/noto-meguri/` に配置済み）
-   - `kanaya` / `totonou`：各ブリーフの検索キーワードから Unsplash / Pexels で選定する
+   - `totonou`：**完了**（5点を `src/assets/samples/totonou/` に配置済み。Pexels。顔なしの構図のみ。[CREDITS.md](../src/assets/samples/totonou/CREDITS.md)）
+   - `kanaya`：ブリーフの検索キーワードから Unsplash / Pexels で選定する ← 残り
 5. **サンプルサイトの制作**（デザイン設計 → 実装 → `/samples/<slug>/` に配置）
    - `noto-meguri`：**完了**（[src/pages/samples/noto-meguri/index.astro](../src/pages/samples/noto-meguri/index.astro)）。Astro（素のJS）+ CSS (BEM)
-   - `totonou`：Astro + React。写真の調達後に着手 ← 次はここ
-   - `kanaya`：Astro + Vue。写真の調達後に着手
+   - `totonou`：**完了**（[src/pages/samples/totonou/index.astro](../src/pages/samples/totonou/index.astro)）。Astro + React + CSS (BEM)
+   - `kanaya`：Astro + Vue。写真の調達後に着手 ← 次はここ
    - 規約とスタックの一覧は [docs/coding-conventions.md](coding-conventions.md)
 6. バナーの制作（SVG設計 → PNG書き出し → `public/samples/banners/`）
 7. トップページ（`/`）の実装：Hero・AI活用プロセス・制作事例・以降のセクション
