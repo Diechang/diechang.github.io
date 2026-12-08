@@ -8,13 +8,14 @@
 // 「CTAをどこに何個置くか」「どのCTAが効いたか計測できるか」を決めて組んでいる。
 import { Picture } from "astro:assets";
 
-import HeroLettering from "../../../components/samples/totonou/HeroLettering.astro";
 import Icon from "../../../components/samples/totonou/Icon.astro";
 import Faq, { type FaqItem } from "../../../components/samples/totonou/Faq.tsx";
 import ReservationForm from "../../../components/samples/totonou/ReservationForm.tsx";
 import StickyCta from "../../../components/samples/totonou/StickyCta.tsx";
 
 import heroTreatment from "../../../assets/samples/totonou/hero-treatment.jpg";
+import heroLettering from "../../../assets/samples/totonou/hero-lettering.png";
+import heroOffer from "../../../assets/samples/totonou/hero-offer.png";
 import roomInterior from "../../../assets/samples/totonou/room-interior.jpg";
 import stepTreatmentHands from "../../../assets/samples/totonou/step-treatment-hands.jpg";
 import stepSelfcare from "../../../assets/samples/totonou/step-selfcare.jpg";
@@ -228,36 +229,34 @@ const heroWidths = [760, 1140, 1600, 2000];
             <span class="u-visually-hidden">
               「通う」整体から「届く」整体へ
             </span>
-            <HeroLettering class="hero__lettering" />
+            {/* レタリングは画像。読み上げは上の u-visually-hidden が担当するので alt は空 */}
+            <Picture
+              class="hero__lettering"
+              src={heroLettering}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={[330, 440, 693]}
+              sizes="(max-width: 900px) 300px, 430px"
+              alt=""
+              loading="eager"
+              fetchpriority="high"
+            />
           </h1>
           <p class="hero__lead">
             金沢市内・近郊へ出張。ご自宅やオフィスで受けられる整体です。
           </p>
 
-          <!-- 価格は暗い写真の上では読みにくいので、白い面に載せて本来の配色を保つ -->
-          <div class="offer">
-            <p class="offer__row">
-              <span class="offer__label">初回<br />60分</span>
-              <span class="offer__was">5,500円</span>
-              <span class="offer__arrow" aria-hidden="true">▶</span>
-              <span class="offer__price">3,850円</span>
-            </p>
-
-            {/* 割引率は 5,500→3,850 から出る情報だが、率で見せたほうが速い。
-                読み上げでも意味が通るように、飾りではなく本物のテキストで組む */}
-            <span class="badge">
-              <svg class="badge__shape" viewBox="0 0 100 100" aria-hidden="true">
-                <path
-                  d="M50.0 1.0 L55.9 8.9 L63.8 3.0 L67.2 12.3 L76.5 8.8 L77.2 18.6 L87.0 17.9 L84.9 27.6 L94.6 29.6 L89.8 38.3 L98.5 43.0 L91.5 50.0 L98.5 57.0 L89.8 61.7 L94.6 70.4 L84.9 72.4 L87.0 82.1 L77.2 81.4 L76.5 91.2 L67.2 87.7 L63.8 97.0 L55.9 91.1 L50.0 99.0 L44.1 91.1 L36.2 97.0 L32.8 87.7 L23.5 91.2 L22.8 81.4 L13.0 82.1 L15.1 72.4 L5.4 70.4 L10.2 61.7 L1.5 57.0 L8.5 50.0 L1.5 43.0 L10.2 38.3 L5.4 29.6 L15.1 27.6 L13.0 17.9 L22.8 18.6 L23.5 8.8 L32.8 12.3 L36.2 3.0 L44.1 8.9 Z"
-                />
-              </svg>
-              <span class="badge__text">
-                <span class="badge__small">初回</span>
-                <span class="badge__big">30%</span>
-                <span class="badge__small">OFF</span>
-              </span>
-            </span>
-          </div>
+          {/* 価格プレートは画像。文字が画像になるぶん、中身は alt で持つ */}
+          <Picture
+            class="hero__offer"
+            src={heroOffer}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={[340, 500, 829]}
+            sizes="(max-width: 900px) 335px, 500px"
+            alt="初回60分 通常5,500円のところ3,850円。初回30%OFF"
+            loading="eager"
+          />
 
           {/* 出張整体で最初に聞かれる3点。本文を読む前に目に入る位置に置く */}
           <ul class="points">
@@ -734,18 +733,24 @@ const heroWidths = [760, 1140, 1600, 2000];
         margin: 0 0 20px;
       }
 
-      /* 幅だけ決めて高さは viewBox に任せる。
-         写真の明るい部分に白が重なっても沈まないように影を落とす。
-         静的な1要素なので drop-shadow のコストは問題にならない */
+      /* レタリングと価格プレートはデザインカンプから切り出した透過画像。
+         字の白フチや下線の筆致はフォント＋CSSでは出ないので、ここだけ画像で持つ。
+         幅だけ決めて高さは元画像の比率に任せる（高さを書かないと CLS が出るが、
+         astro:assets が width/height 属性を書き出すので比率は確保される） */
       .hero__lettering {
         display: block;
         width: 100%;
-        max-width: 440px;
+        max-width: 430px;
         height: auto;
-        /* Noto Sans JP の読み込みに失敗して代替フォントになると
-           字幅が変わって viewBox からはみ出す。切らずに見せる */
-        overflow: visible;
-        filter: drop-shadow(0 2px 14px rgba(10, 14, 18, 0.55));
+      }
+
+      /* カンプでの幅の比（レタリング 693 : プレート 829）を保つ */
+      .hero__offer {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        margin: 0 0 20px;
       }
 
       .hero__lead {
@@ -773,101 +778,6 @@ const heroWidths = [760, 1140, 1600, 2000];
         width: 100%;
         height: clamp(44px, 7vw, 92px);
         pointer-events: none;
-      }
-
-      /* オファー表示。旧価格は小さく打ち消し、新価格を最も大きくする。
-         暗い写真の上に置くので、白い面に載せて本来の配色のまま読ませる。
-         バッジを右上にはみ出させるので、padding-right を広めに取っている */
-      .offer {
-        position: relative;
-        display: inline-block;
-        margin: 0 0 20px;
-        max-width: 100%;
-      }
-
-      .offer__row {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 0;
-        padding: 14px 84px 14px 22px;
-        border-radius: 12px;
-        background: #fffdf7;
-        box-shadow: 0 10px 26px rgba(6, 20, 34, 0.3);
-        color: var(--c-text);
-      }
-
-      .offer__label {
-        font-size: 15px;
-        font-weight: 700;
-        line-height: 1.25;
-      }
-
-      .offer__was {
-        color: var(--c-text-weak);
-        font-size: 19px;
-        font-weight: 500;
-        text-decoration: line-through;
-      }
-
-      .offer__arrow {
-        color: var(--c-cta);
-        font-size: 15px;
-      }
-
-      /* 新価格。背景にマーカーを1本引いて、面の中で一番見る場所を決める */
-      .offer__price {
-        background: linear-gradient(
-          transparent 68%,
-          rgba(247, 208, 70, 0.85) 68%
-        );
-        color: var(--c-strong);
-        font-size: 40px;
-        font-weight: 700;
-        line-height: 1.15;
-      }
-
-      /* 割引バッジ。価格プレートの右上に食い込ませる */
-      .badge {
-        position: absolute;
-        top: -18px;
-        right: -14px;
-        display: grid;
-        place-items: center;
-        width: 82px;
-        height: 82px;
-        /* 影は形ではなくバッジ全体に掛ける。
-           SVG 側に filter を置くと積み重ね文脈ができて、
-           あとに書いた文字より SVG が上に描かれ、文字が消える */
-        filter: drop-shadow(0 4px 10px rgba(6, 20, 34, 0.32));
-      }
-
-      .badge__shape {
-        grid-area: 1 / 1;
-        width: 100%;
-        height: 100%;
-        fill: #f7d046;
-      }
-
-      .badge__text {
-        grid-area: 1 / 1;
-        display: grid;
-        justify-items: center;
-        color: var(--c-strong);
-        line-height: 1.05;
-        text-align: center;
-      }
-
-      .badge__small {
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .badge__big {
-        font-size: 23px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
       }
 
       /* 訴求ポイント3点。縦罫で区切って、横1行に収める */
@@ -1532,34 +1442,15 @@ const heroWidths = [760, 1140, 1600, 2000];
         }
 
         .hero__lettering {
-          max-width: 300px;
-        }
-
-        .offer {
-          display: block;
-        }
-
-        .offer__row {
-          padding: 12px 66px 12px 18px;
+          max-width: 280px;
         }
 
         .hero__cta {
           max-width: none;
         }
 
-        .offer__price {
-          font-size: 34px;
-        }
-
-        .badge {
-          top: -16px;
-          right: -6px;
-          width: 72px;
-          height: 72px;
-        }
-
-        .badge__big {
-          font-size: 20px;
+        .hero__offer {
+          max-width: 335px;
         }
 
         /* 3点を折り返すと、2行目の先頭に罫線だけが残って宙に浮く。
