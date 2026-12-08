@@ -24,135 +24,194 @@ import routeChirihama from "../../../assets/samples/noto-meguri/route-chirihama.
 type Shot = {
   src: ImageMetadata;
   alt: string;
-  /** 12カラムグリッドで占める幅 */
+  /** 行のなかで占める幅の比率。1行の合計が 12 になるようにする */
   span: number;
-  /** 表示枠の縦横比。横位置の写真を縦長の枠に入れることもある */
+};
+
+/**
+ * ギャラリーは「行」の集まりとして組む。
+ * 行に縦横比を与え、中の写真は height:100% + object-fit:cover で埋める。
+ * こうすると行内の高さが必ず揃い、写真どうしの余白が gap のぶんだけになる。
+ */
+type Row = {
+  /** 行全体の縦横比 */
   ratio: string;
+  shots: Shot[];
 };
 
 const sections: {
   id: string;
   title: string;
   lead: string;
-  shots: Shot[];
+  rows: Row[];
 }[] = [
   {
     id: "sea",
     title: "海と岩",
-    lead: "外浦は波が強く、岩が削られて残ります。\n内浦は穏やかで、入り江に集落があります。\n同じ半島の両側で、海の顔が違います。",
-    shots: [
+    lead: `半島の西側は「外浦（そとうら）」と呼ばれ、日本海の風と波をまともに受けます。長い年月をかけて削られた岩が、海からそのまま突き出しています。
+
+輪島市の窓岩は、その名のとおり真ん中に穴が開いた岩です。時期によっては、穴の向こうに夕日が沈みます。
+
+東側の「内浦（うちうら）」は富山湾に面していて、波がほとんど立ちません。珠洲市の見附島は船の舳先のような形をした島で、浜から島に向かって石の道が延びています。同じ半島の左と右で、海の表情がまったく違います。`,
+    rows: [
       {
-        src: seaSosogiMadoiwa,
-        alt: "逆光に黒く沈む窓岩のシルエットと、きらめく海面",
-        span: 7,
-        ratio: "3 / 2",
+        ratio: "21 / 8",
+        shots: [
+          {
+            src: seaSosogiMadoiwa,
+            alt: "逆光に黒く沈む窓岩のシルエットと、きらめく海面",
+            span: 7,
+          },
+          {
+            src: seaMadoiwa,
+            alt: "晴れた日の窓岩。岩の中央が窓のように抜けている",
+            span: 5,
+          },
+        ],
       },
       {
-        src: seaMadoiwa,
-        alt: "晴れた日の窓岩。岩の中央が穴のように抜けている",
-        span: 5,
-        ratio: "3 / 4",
-      },
-      {
-        src: seaMitsukejima,
-        alt: "夕暮れの見附島。島へ続く石の桟橋に人が立っている",
-        span: 12,
         ratio: "16 / 7",
+        shots: [
+          {
+            src: seaMitsukejima,
+            alt: "夕暮れの見附島。島へ続く石の道に人が立っている",
+            span: 12,
+          },
+        ],
       },
     ],
   },
   {
     id: "terrace",
     title: "棚田と里山",
-    lead: "斜面に田を作ると、段になります。\n海に向かって段が下りていく風景は、能登のいくつかの場所で見られます。\n\n秋から冬にかけて、あかりが灯される時期があります。",
-    shots: [
+    lead: `斜面を段々に削ってつくった田を棚田といいます。輪島市の白米千枚田（しろよねせんまいだ）は、海に向かって千枚を超える田が段になって下りていく場所で、国の名勝に指定されています。
+
+水を張った春、緑の揃う夏、稲の実る秋で、見える色がまったく変わります。秋から冬にかけては畦（あぜ）に約2万5千個のLEDを灯す「あぜのきらめき」が行われ、夜の斜面が光の線で埋まります。
+
+棚田から内陸へ入ると、杉林と小さな集落が続きます。`,
+    rows: [
       {
-        src: terraceSenmaida02,
-        alt: "黄金色に実った棚田の段と、その先に広がる海",
-        span: 4,
-        ratio: "2 / 3",
+        ratio: "12 / 5",
+        shots: [
+          {
+            src: terraceSenmaida02,
+            alt: "黄金色に実った棚田の段と、その先に広がる海",
+            span: 4,
+          },
+          {
+            src: terraceSenmaida,
+            alt: "青々とした棚田を縫う小道と、道を歩く二人",
+            span: 8,
+          },
+        ],
       },
       {
-        src: terraceSenmaida,
-        alt: "青々とした棚田を縫う小道と、道を歩く人",
-        span: 8,
-        ratio: "16 / 10",
-      },
-      {
-        src: terraceSenmaidaSea,
-        alt: "海沿いの斜面に幾重にも重なる棚田の段",
-        span: 7,
-        ratio: "3 / 2",
-      },
-      {
-        src: terraceAzenokirameki,
-        alt: "夜、棚田の畦に沿って灯されたピンク色のあかり",
-        span: 5,
-        ratio: "3 / 4",
+        ratio: "21 / 8",
+        shots: [
+          {
+            src: terraceSenmaidaSea,
+            alt: "海沿いの斜面に幾重にも重なる棚田の段",
+            span: 7,
+          },
+          {
+            src: terraceAzenokirameki,
+            alt: "夜、棚田の畦に沿って灯されたピンク色のあかり",
+            span: 5,
+          },
+        ],
       },
     ],
   },
   {
     id: "festival",
     title: "祭りの火",
-    lead: "能登の祭りは夏から秋にかけて、各集落で行われます。\n大きな灯籠を担いで夜の町を進むものが多く、その数は200を超えます。\n\n日程は集落ごとに決まっています。訪ねる前に市町の観光情報をご確認ください。",
-    shots: [
+    lead: `夏から秋にかけて、能登は祭りの季節になります。「キリコ」と呼ばれる高さ数メートルの灯籠を担いで夜の集落を練り歩く祭りが、半島全体で200以上行われます。
+
+なかでも能登町宇出津（うしつ）の「あばれ祭」は、大松明（おおたいまつ）の火の粉のなかへキリコを突き入れる荒々しい祭りです。輪島市名舟の御陣乗太鼓（ごじんじょだいこ）は、面をつけた打ち手が交代で太鼓を打つ郷土芸能で、県の無形民俗文化財になっています。
+
+日程は集落ごとに違います。訪ねる前に、各市町の観光情報でご確認ください。`,
+    rows: [
       {
-        src: festivalAbare,
-        alt: "夜空に立ち上がる炎の柱と、灯籠を担いで集まる人々",
-        span: 8,
-        ratio: "16 / 10",
+        ratio: "12 / 5",
+        shots: [
+          {
+            src: festivalAbare,
+            alt: "夜空に立ち上がる炎と、灯籠を担いで集まる人々",
+            span: 8,
+          },
+          {
+            src: festivalKiriko,
+            alt: "夜の町を進む、灯りの入った大きなキリコ灯籠",
+            span: 4,
+          },
+        ],
       },
       {
-        src: festivalKiriko,
-        alt: "夜の町を進む、灯りの入った大きなキリコ灯籠",
-        span: 4,
-        ratio: "2 / 3",
-      },
-      {
-        src: festivalGojinjo,
-        alt: "面をつけた二人の打ち手が太鼓を打つ御陣乗太鼓",
-        span: 12,
         ratio: "16 / 7",
+        shots: [
+          {
+            src: festivalGojinjo,
+            alt: "面をつけた二人の打ち手が太鼓を打つ御陣乗太鼓",
+            span: 12,
+          },
+        ],
       },
     ],
   },
   {
     id: "craft",
     title: "手の仕事",
-    lead: "漆、焼き物、塩。\n能登に残っている仕事は、どれも時間のかかるものです。\n\n工房を見せてもらえる場所もあります。",
-    shots: [
+    lead: `輪島塗は、輪島でとれる珪藻土を下地に混ぜ、漆を何十回も塗り重ねてつくる漆器です。木地づくりから仕上げまで百を超える工程があり、ひとつ仕上がるまでに半年から一年かかります。
+
+珠洲焼は釉薬（ゆうやく）をかけません。窯のなかで薪の灰が器にかぶり、炎と灰だけで灰黒色の肌になります。
+
+どちらも工房を見せてもらえる場所があり、職人の手元を間近で見られます。`,
+    rows: [
       {
-        src: craftUrushi,
-        alt: "布を敷いた作業台で、漆器に漆を塗る職人の手元",
-        span: 7,
-        ratio: "3 / 2",
+        ratio: "12 / 5",
+        shots: [
+          {
+            src: craftUrushi,
+            alt: "作業台に向かい、漆器に漆を塗る職人の手元",
+            span: 8,
+          },
+          {
+            src: craftWajima,
+            alt: "黒い漆塗りの椀が二つ。蓋の金の蒔絵が光を受けている",
+            span: 4,
+          },
+        ],
       },
       {
-        src: craftWajima,
-        alt: "黒い漆塗りの椀が二つ。蓋の金の蒔絵が光を受けている",
-        span: 5,
-        ratio: "3 / 4",
-      },
-      {
-        src: craftSuzu,
-        alt: "灰色がかった肌に細かな線が刻まれた珠洲焼の壺",
-        span: 12,
         ratio: "16 / 7",
+        shots: [
+          {
+            src: craftSuzu,
+            alt: "灰色がかった肌に細かな線が刻まれた珠洲焼の壺",
+            span: 12,
+          },
+        ],
       },
     ],
   },
 ];
 
-const routeShot: Shot = {
-  src: routeChirihama,
-  alt: "海沿いにまっすぐ伸びる砂浜と、並走する道路の空撮",
-  span: 12,
+const routeRow: Row = {
   ratio: "16 / 7",
+  shots: [
+    {
+      src: routeChirihama,
+      alt: "海沿いにまっすぐ伸びる砂浜と、並走する道路の空撮",
+      span: 12,
+    },
+  ],
 };
 
 // ライトボックス用に、各写真の大きめの1枚を書き出してURLを持たせる
-const allShots = [...sections.flatMap((s) => s.shots), routeShot];
+const allShots = [
+  ...sections.flatMap((s) => s.rows.flatMap((r) => r.shots)),
+  ...routeRow.shots,
+];
 const fullUrls = new Map<ImageMetadata, string>();
 for (const shot of allShots) {
   const img = await getImage({
@@ -178,10 +237,10 @@ const gallerySizes = (span: number) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- 架空クライアント向けのサンプルのため検索結果には出さない -->
     <meta name="robots" content="noindex, nofollow" />
-    <title>のとめぐり｜能登の見どころ</title>
+    <title>のとめぐり｜石川県・能登半島の見どころ</title>
     <meta
       name="description"
-      content="能登の見どころを写真で紹介するサイトです。海と岩、棚田と里山、祭りの火、手の仕事。"
+      content="石川県の北にのびる能登半島。外浦の荒々しい岩場、海へ下りていく棚田、夜の祭り、漆と焼き物の工房。半島をひとまわりして見られる景色を写真で紹介します。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -191,7 +250,7 @@ const gallerySizes = (span: number) =>
     />
   </head>
   <body>
-    <!-- サンプル制作物であることの明示。固定せず、スクロールで流れる -->
+    <!-- サンプル告知。固定せず、スクロールで流れる -->
     <div class="sample-note">
       <p>
         これは<strong>架空クライアント向けのサンプル制作物</strong>です。実在する団体ではありません。
@@ -203,7 +262,8 @@ const gallerySizes = (span: number) =>
       <div class="hero__media">
         <Picture
           src={heroSosogi}
-          formats={["avif", "webp"]}
+          formats={["avif"]}
+          fallbackFormat="webp"
           widths={widths}
           sizes="100vw"
           alt="曇り空の下、岩場と小舟のある曽々木海岸"
@@ -211,24 +271,33 @@ const gallerySizes = (span: number) =>
           fetchpriority="high"
         />
       </div>
-      <div class="hero__text">
+
+      <div class="hero__overlay">
+        <p class="hero__eyebrow">石川県・能登半島</p>
         <h1>のとめぐり</h1>
-        <p class="hero__sub">能登は、まだ先にあります</p>
+        <p class="hero__catch">海を見ながら、半島をひとまわり。</p>
+        <p class="hero__lead">
+          金沢から車で1時間。そこから先は、ずっと海沿いの道です。
+        </p>
       </div>
+
       <p class="credit credit--hero">{CREDIT}</p>
     </header>
 
     <main>
       <section class="prose" aria-labelledby="about-heading">
-        <h2 id="about-heading" class="visually-hidden">能登について</h2>
-        <p>金沢から車で1時間。そこから先が能登です。</p>
+        <h2 id="about-heading">能登はどんなところ</h2>
         <p>
-          半島のかたちをしているので、海がいつも近くにあります。<br />
-          冬は日が低く、海は鉛色になります。<br />
-          春から秋は棚田が段をつくり、夏の夜には祭りの火が出ます。
+          能登半島は、石川県の北へ100kmほどつき出した半島です。金沢駅から車で1時間ほど走ると、入口にあたる七尾に着きます。
         </p>
         <p>
-          何かひとつを見に行く場所ではなく、走っているあいだずっと景色が変わる場所です。
+          三方を海に囲まれているので、どこを走っていても海が見えます。西側は日本海に面した「外浦（そとうら）」で、波が荒く、岩が削られた険しい海岸が続きます。東側は富山湾に面した「内浦（うちうら）」で、こちらは湾の内側にあたり、海がほとんど波立ちません。
+        </p>
+        <p>
+          内陸に入ると、斜面を段々にした棚田と、漆や焼き物の工房が点在する集落があります。夏から秋には、大きな灯籠を担ぐ祭りが各地で行われます。
+        </p>
+        <p>
+          有名な一か所を目指す旅ではなく、半島をぐるりと走りながら、景色が変わっていくのを見る旅です。
         </p>
       </section>
 
@@ -243,25 +312,30 @@ const gallerySizes = (span: number) =>
             </div>
 
             <div class="gallery">
-              {section.shots.map((shot) => (
-                <figure
-                  class="shot"
-                  style={`--span:${shot.span};--ratio:${shot.ratio}`}
-                  data-full={fullUrls.get(shot.src)}
-                  data-alt={shot.alt}
-                >
-                  <button type="button" class="shot__button">
-                    <Picture
-                      src={shot.src}
-                      formats={["avif", "webp"]}
-                      widths={widths}
-                      sizes={gallerySizes(shot.span)}
-                      alt={shot.alt}
-                      loading="lazy"
-                    />
-                    <span class="visually-hidden">拡大して見る</span>
-                  </button>
-                </figure>
+              {section.rows.map((row) => (
+                <div class="row" style={`--ratio:${row.ratio}`}>
+                  {row.shots.map((shot) => (
+                    <figure
+                      class="shot"
+                      style={`--span:${shot.span}`}
+                      data-full={fullUrls.get(shot.src)}
+                      data-alt={shot.alt}
+                    >
+                      <button type="button" class="shot__button">
+                        <Picture
+                          src={shot.src}
+                          formats={["avif"]}
+                          fallbackFormat="webp"
+                          widths={widths}
+                          sizes={gallerySizes(shot.span)}
+                          alt={shot.alt}
+                          loading="lazy"
+                        />
+                        <span class="visually-hidden">拡大して見る</span>
+                      </button>
+                    </figure>
+                  ))}
+                </div>
               ))}
               <p class="credit">{CREDIT}</p>
             </div>
@@ -272,39 +346,46 @@ const gallerySizes = (span: number) =>
       <section class="chapter" aria-labelledby="route-heading">
         <div class="prose">
           <h2 id="route-heading">めぐり方</h2>
+          <p>
+            半島をひと回りすると、走行距離はおよそ300kmになります。一日で回ろうとすると移動だけで終わってしまうので、どこかで一泊するのをおすすめします。
+          </p>
           <dl class="distances">
             <div><dt>金沢から七尾</dt><dd>車で約1時間</dd></div>
             <div><dt>七尾から輪島</dt><dd>車で約1時間</dd></div>
             <div><dt>輪島から珠洲</dt><dd>車で約50分</dd></div>
           </dl>
           <p>
-            半島をひと回りすると、走行距離はおよそ300kmになります。<br />
-            一日で回ろうとすると移動だけで終わるので、一泊されることをおすすめします。
+            鉄道はのと鉄道が穴水まで。そこから先はバスか車になります。海沿いを走りたい場合は、西まわり（外浦）と東まわり（内浦）で見える景色がかなり違うので、行きと帰りで分けると両方見られます。
           </p>
-          <p>
-            鉄道はのと鉄道が穴水まで、以降はバスと車になります。
+          <p class="note">
+            道路や施設の状況は変わることがあります。お出かけの前に、各市町の観光情報で最新の状況をご確認ください。
           </p>
         </div>
 
         <div class="gallery">
-          <figure
-            class="shot"
-            style={`--span:${routeShot.span};--ratio:${routeShot.ratio}`}
-            data-full={fullUrls.get(routeShot.src)}
-            data-alt={routeShot.alt}
-          >
-            <button type="button" class="shot__button">
-              <Picture
-                src={routeShot.src}
-                formats={["avif", "webp"]}
-                widths={widths}
-                sizes={gallerySizes(routeShot.span)}
-                alt={routeShot.alt}
-                loading="lazy"
-              />
-              <span class="visually-hidden">拡大して見る</span>
-            </button>
-          </figure>
+          <div class="row" style={`--ratio:${routeRow.ratio}`}>
+            {routeRow.shots.map((shot) => (
+              <figure
+                class="shot"
+                style={`--span:${shot.span}`}
+                data-full={fullUrls.get(shot.src)}
+                data-alt={shot.alt}
+              >
+                <button type="button" class="shot__button">
+                  <Picture
+                    src={shot.src}
+                    formats={["avif"]}
+                    fallbackFormat="webp"
+                    widths={widths}
+                    sizes={gallerySizes(shot.span)}
+                    alt={shot.alt}
+                    loading="lazy"
+                  />
+                  <span class="visually-hidden">拡大して見る</span>
+                </button>
+              </figure>
+            ))}
+          </div>
           <p class="credit">{CREDIT}</p>
         </div>
       </section>
@@ -325,6 +406,9 @@ const gallerySizes = (span: number) =>
 
       <section class="prose" aria-labelledby="contact-heading">
         <h2 id="contact-heading">お問い合わせ</h2>
+        <p>
+          このサイトの内容について、お気づきの点やご質問がありましたらお知らせください。
+        </p>
         <form class="contact" novalidate>
           <p class="field">
             <label for="name">お名前</label>
@@ -351,7 +435,8 @@ const gallerySizes = (span: number) =>
     <footer class="foot">
       <p class="foot__name">のとめぐり</p>
       <p class="foot__note">
-        架空クライアント向けのサンプル制作物です。実在する団体ではありません。<br />
+        架空クライアント向けのサンプル制作物です。実在する団体ではありません。<br
+        />
         写真：{CREDIT}
       </p>
       <p><a href="/">制作者のポートフォリオへ</a></p>
@@ -369,7 +454,11 @@ const gallerySizes = (span: number) =>
       <button type="button" class="lightbox__close" aria-label="閉じる">
         <span aria-hidden="true">×</span>
       </button>
-      <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="前の写真">
+      <button
+        type="button"
+        class="lightbox__nav lightbox__nav--prev"
+        aria-label="前の写真"
+      >
         <span aria-hidden="true">‹</span>
       </button>
       <figure class="lightbox__figure">
@@ -379,7 +468,11 @@ const gallerySizes = (span: number) =>
           <span class="lightbox__credit">{CREDIT}</span>
         </figcaption>
       </figure>
-      <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="次の写真">
+      <button
+        type="button"
+        class="lightbox__nav lightbox__nav--next"
+        aria-label="次の写真"
+      >
         <span aria-hidden="true">›</span>
       </button>
     </div>
@@ -390,7 +483,7 @@ const gallerySizes = (span: number) =>
         --fg: #e8e6e1;
         --fg-weak: #8a8782;
         --rule: #242426;
-        --gap: 28px;
+        --gap: 20px;
       }
 
       * {
@@ -445,9 +538,8 @@ const gallerySizes = (span: number) =>
       }
 
       .sample-note p {
-        margin: 0;
-        max-width: 960px;
-        margin-inline: auto;
+        max-width: 1280px;
+        margin: 0 auto;
         font-size: 12px;
         line-height: 1.7;
         color: var(--fg-weak);
@@ -458,13 +550,13 @@ const gallerySizes = (span: number) =>
         font-weight: 500;
       }
 
-      /* ヒーロー */
+      /* ヒーロー。写真の上に文字を重ねる */
       .hero {
         position: relative;
-        padding: 0 0 clamp(64px, 12vw, 128px);
       }
 
       .hero__media {
+        position: relative;
         aspect-ratio: 16 / 9;
         overflow: hidden;
       }
@@ -475,26 +567,63 @@ const gallerySizes = (span: number) =>
         object-fit: cover;
       }
 
-      .hero__text {
-        padding: clamp(40px, 8vw, 88px) 16px 0;
+      /* 文字を読めるようにするための暗がり */
+      .hero__media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgb(12 12 13 / 0.45) 0%,
+          rgb(12 12 13 / 0.1) 35%,
+          rgb(12 12 13 / 0.55) 72%,
+          rgb(12 12 13 / 0.92) 100%
+        );
+      }
+
+      .hero__overlay {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 0 16px clamp(28px, 5vw, 56px);
         text-align: center;
+      }
+
+      .hero__eyebrow {
+        margin: 0 0 clamp(14px, 2vw, 22px);
+        font-size: 12px;
+        line-height: 1.6;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        color: rgb(232 230 225 / 0.8);
       }
 
       .hero h1 {
         margin: 0;
         font-family: "Shippori Mincho", serif;
         font-weight: 400;
-        font-size: clamp(30px, 7vw, 52px);
+        font-size: clamp(32px, 7vw, 56px);
         letter-spacing: 0.3em;
-        /* letter-spacing の分だけ右に寄るのを戻す */
+        /* letter-spacing のぶん右に寄るのを戻す */
         text-indent: 0.3em;
         line-height: 1.4;
+        text-shadow: 0 2px 24px rgb(12 12 13 / 0.6);
       }
 
-      .hero__sub {
-        margin: 24px 0 0;
-        color: var(--fg-weak);
-        letter-spacing: 0.12em;
+      .hero__catch {
+        margin: clamp(14px, 2.5vw, 24px) 0 0;
+        font-family: "Shippori Mincho", serif;
+        font-size: clamp(15px, 2.2vw, 20px);
+        letter-spacing: 0.16em;
+        line-height: 1.9;
+        text-shadow: 0 2px 20px rgb(12 12 13 / 0.6);
+      }
+
+      .hero__lead {
+        margin: clamp(10px, 1.5vw, 16px) 0 0;
+        font-size: 13px;
+        line-height: 1.9;
+        letter-spacing: 0.06em;
+        color: rgb(232 230 225 / 0.75);
       }
 
       /* 文章ブロック */
@@ -525,29 +654,38 @@ const gallerySizes = (span: number) =>
         margin-bottom: 0;
       }
 
-      /* ギャラリー */
+      /* ギャラリー。行ごとに縦横比を決め、中の写真を cover で埋める */
       .gallery {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: var(--gap);
         max-width: 1280px;
         margin-inline: auto;
         padding: 0 16px clamp(56px, 10vw, 104px);
       }
 
+      .row {
+        display: flex;
+        gap: var(--gap);
+        aspect-ratio: var(--ratio);
+      }
+
+      .row + .row {
+        margin-top: var(--gap);
+      }
+
       .shot {
-        grid-column: span var(--span);
+        /* grow を span 比にすると、gap を除いた幅が比率どおりに分かれる */
+        flex: var(--span) 1 0;
+        min-width: 0;
         margin: 0;
       }
 
       .shot__button {
         display: block;
         width: 100%;
+        height: 100%;
         padding: 0;
         border: 0;
         background: none;
         cursor: zoom-in;
-        aspect-ratio: var(--ratio);
         overflow: hidden;
       }
 
@@ -570,8 +708,7 @@ const gallerySizes = (span: number) =>
       }
 
       .credit {
-        grid-column: 1 / -1;
-        margin: 0;
+        margin: 12px 0 0;
         text-align: right;
         font-size: 12px;
         line-height: 1.6;
@@ -580,9 +717,11 @@ const gallerySizes = (span: number) =>
       }
 
       .credit--hero {
-        max-width: 1280px;
-        margin-inline: auto;
-        padding: 12px 16px 0;
+        position: absolute;
+        right: 16px;
+        bottom: 8px;
+        margin: 0;
+        color: rgb(232 230 225 / 0.55);
       }
 
       .credit--inline {
@@ -667,7 +806,6 @@ const gallerySizes = (span: number) =>
       }
 
       .note {
-        margin: 24px 0 0;
         font-size: 13px;
         color: var(--fg-weak);
       }
@@ -783,22 +921,35 @@ const gallerySizes = (span: number) =>
         grid-column: 3;
       }
 
-      /* スマートフォン */
+      /* スマートフォン。行は縦積みにして1枚ずつ見せる */
       @media (max-width: 760px) {
         :root {
-          --gap: 16px;
-        }
-
-        .shot {
-          grid-column: 1 / -1;
-        }
-
-        .shot__button {
-          aspect-ratio: 4 / 3;
+          --gap: 14px;
         }
 
         .hero__media {
           aspect-ratio: 4 / 5;
+        }
+
+        /* 縦長になるぶん文字の面積が増えるので、下側の暗がりを強める */
+        .hero__media::after {
+          background: linear-gradient(
+            to bottom,
+            rgb(12 12 13 / 0.4) 0%,
+            rgb(12 12 13 / 0.1) 24%,
+            rgb(12 12 13 / 0.72) 60%,
+            rgb(12 12 13 / 0.95) 100%
+          );
+        }
+
+        .row {
+          flex-direction: column;
+          aspect-ratio: auto;
+        }
+
+        .shot__button {
+          height: auto;
+          aspect-ratio: 4 / 3;
         }
 
         .lightbox {
@@ -832,15 +983,12 @@ const gallerySizes = (span: number) =>
       );
 
       if (lightbox && figures.length > 0) {
-        const image = lightbox.querySelector<HTMLImageElement>(
-          ".lightbox__image",
-        )!;
-        const counter = lightbox.querySelector<HTMLElement>(
-          ".lightbox__counter",
-        )!;
-        const closeButton = lightbox.querySelector<HTMLButtonElement>(
-          ".lightbox__close",
-        )!;
+        const image =
+          lightbox.querySelector<HTMLImageElement>(".lightbox__image")!;
+        const counter =
+          lightbox.querySelector<HTMLElement>(".lightbox__counter")!;
+        const closeButton =
+          lightbox.querySelector<HTMLButtonElement>(".lightbox__close")!;
         const prevButton = lightbox.querySelector<HTMLButtonElement>(
           ".lightbox__nav--prev",
         )!;
@@ -875,9 +1023,8 @@ const gallerySizes = (span: number) =>
         };
 
         figures.forEach((figure, i) => {
-          const button = figure.querySelector<HTMLButtonElement>(
-            ".shot__button",
-          );
+          const button =
+            figure.querySelector<HTMLButtonElement>(".shot__button");
           button?.addEventListener("click", () => open(i, button));
         });
 
