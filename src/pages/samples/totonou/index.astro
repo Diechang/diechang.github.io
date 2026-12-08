@@ -1,0 +1,1686 @@
+---
+// サンプル制作事例「ととのう整体」
+// 架空クライアント（金沢市周辺の出張専門整体）向けの縦長LP。
+// 共通 Layout は使わず、このページだけで完結する独立レイアウトにしている。
+// 企画・原稿は docs/samples/totonou.md を参照。
+//
+// 広告のリンク先として予約を取ることが目的なので、見た目より先に
+// 「CTAをどこに何個置くか」「どのCTAが効いたか計測できるか」を決めて組んでいる。
+import { Picture } from "astro:assets";
+
+import HeroLettering from "../../../components/samples/totonou/HeroLettering.astro";
+import Icon from "../../../components/samples/totonou/Icon.astro";
+import Faq, { type FaqItem } from "../../../components/samples/totonou/Faq.tsx";
+import ReservationForm from "../../../components/samples/totonou/ReservationForm.tsx";
+import StickyCta from "../../../components/samples/totonou/StickyCta.tsx";
+
+import heroTreatment from "../../../assets/samples/totonou/hero-treatment.jpg";
+import roomInterior from "../../../assets/samples/totonou/room-interior.jpg";
+import stepTreatmentHands from "../../../assets/samples/totonou/step-treatment-hands.jpg";
+import stepSelfcare from "../../../assets/samples/totonou/step-selfcare.jpg";
+import profileHands from "../../../assets/samples/totonou/profile-hands.jpg";
+
+const SHOP = "ととのう整体";
+const FORM_ID = "reserve";
+const HERO_CTA_ID = "hero-cta";
+
+// ヒーローの訴求ポイント。出張整体で最初に確認されるのがこの3点。
+// 本文まで読まないと分からない状態にしない。
+const points = [
+  { icon: "home", line1: "ご自宅で", line2: "リラックス" },
+  { icon: "building", line1: "オフィスでも", line2: "施術OK" },
+  { icon: "pin", line1: "金沢市内・", line2: "近郊に出張" },
+] as const;
+
+const troubles = [
+  "朝、起きた時点で肩が重い",
+  "整体に行こうと思っても、移動と待ち時間で2時間が消える",
+  "マッサージを受けても、3日で元に戻る",
+  "デスクワークの後半、集中が続かない",
+];
+
+type Step = {
+  no: string;
+  title: string;
+  /** Icon の名前。工程をひと目で見分けられるようにする */
+  icon: "calendar" | "chat" | "hands" | "stretch";
+  body: string[];
+  image?: { src: ImageMetadata; alt: string };
+};
+
+const steps: Step[] = [
+  {
+    no: "1",
+    title: "ご予約",
+    icon: "calendar",
+    body: [
+      "フォームまたはLINEから。ご希望の日時を3つほどお知らせください。当日の折り返しでご返信します。",
+    ],
+  },
+  {
+    no: "2",
+    title: "問診（10分）",
+    icon: "chat",
+    body: ["普段の姿勢、デスク環境、重さや痛みの出方をうかがいます。"],
+  },
+  {
+    no: "3",
+    title: "施術（50分）",
+    icon: "hands",
+    body: [
+      "骨格の位置と筋肉のかたさを見ながら調整していきます。強く押す施術はしません。",
+    ],
+    image: {
+      src: stepTreatmentHands,
+      alt: "うつ伏せになった人の首から後頭部に手を添える施術者の手元",
+    },
+  },
+  {
+    no: "4",
+    title: "セルフケアのご提案",
+    icon: "stretch",
+    body: [
+      "ご自宅でできる動きを2つだけお伝えします。多く渡しても続かないので、2つに絞っています。",
+    ],
+    image: {
+      src: stepSelfcare,
+      alt: "後ろ姿で、両手を頭の後ろに回して首を伸ばしている人",
+    },
+  },
+];
+
+const menus = [
+  { name: "初回60分", price: "3,850円", was: "5,500円", featured: true },
+  { name: "60分", price: "5,500円", featured: false },
+  { name: "90分", price: "8,250円", featured: false },
+];
+
+const areas = [
+  { name: "金沢市内", fee: "無料" },
+  { name: "野々市市・白山市", fee: "+1,100円" },
+  { name: "上記以外", fee: "ご相談ください" },
+];
+
+const faqItems: FaqItem[] = [
+  {
+    id: "faq-wear",
+    question: "何を着ていけばいいですか",
+    answer: [
+      "動きやすい服装でお願いします。ジャージ等の貸出もありますので、お申しつけください。",
+    ],
+  },
+  {
+    id: "faq-frequency",
+    question: "どのくらいの頻度で通えばいいですか",
+    answer: [
+      "状態によりますが、最初の1ヶ月は2週に1回を目安にご提案しています。その後は月1回に移行する方が多いです。",
+    ],
+  },
+  {
+    id: "faq-bed",
+    question: "施術ベッドは持ってきてくれますか",
+    answer: [
+      "折りたたみベッドを持参します。2畳ほどのスペースがあれば施術できます。",
+      "ベッドを広げられない場合は、お布団の上でも施術できます。",
+    ],
+  },
+  {
+    id: "faq-family",
+    question: "家族や子どもがいても大丈夫ですか",
+    answer: [
+      "問題ありません。お子さんが同じ部屋にいる状態での施術も承っています。",
+    ],
+  },
+  {
+    id: "faq-cancel",
+    question: "キャンセルはできますか",
+    answer: [
+      "前日までのご連絡は無料です。当日キャンセルは施術料の50%をいただいています。",
+    ],
+  },
+];
+
+// 構造化データ。出張専門で店舗を持たない業態なので、所在地（address）ではなく
+// areaServed で対応範囲を示している。
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: SHOP,
+  description:
+    "金沢市内・近郊へ出張する整体。ご自宅やオフィスで受けられます。折りたたみベッドを持参し、2畳ほどのスペースがあれば施術できます。",
+  areaServed: ["金沢市", "野々市市", "白山市"].map((name) => ({
+    "@type": "City",
+    name,
+  })),
+  priceRange: "¥3,850〜¥8,250",
+  currenciesAccepted: "JPY",
+  paymentAccepted: "現金, PayPay, クレジットカード",
+  makesOffer: menus.map((menu) => ({
+    "@type": "Offer",
+    name: `${SHOP} ${menu.name}`,
+    price: menu.price.replace(/[,円]/g, ""),
+    priceCurrency: "JPY",
+  })),
+};
+
+// 画面幅いっぱいに敷くので、2倍解像度の画面まで見込んで大きめの候補も出す
+const heroWidths = [760, 1140, 1600, 2000];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 架空クライアント向けのサンプルのため検索結果には出さない -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ととのう整体｜金沢市内・近郊への出張整体</title>
+    <meta
+      name="description"
+      content="金沢市内・近郊へ出張する整体です。ご自宅やオフィスで受けられます。折りたたみベッドを持参し、2畳ほどのスペースがあれば施術できます。初回60分3,850円。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline></script>
+  </head>
+
+  <body>
+    <a class="u-visually-hidden skip-link" href={`#${FORM_ID}`}>予約フォームへ移動</a>
+
+    <!-- サンプル告知。固定せず、スクロールで流れる -->
+    <div class="notice">
+      <p class="notice__text">
+        これは<strong class="notice__strong">架空クライアント向けのサンプル制作物</strong
+        >です。実在するサロン・施術者ではありません。
+        <a class="notice__link" href="/">制作者のポートフォリオへ</a>
+      </p>
+    </div>
+
+    <header class="hero">
+      <!-- 写真は画面幅いっぱいの背景。文字は上に重ねる -->
+      <div class="hero__media">
+        <Picture
+          class="hero__image"
+          src={heroTreatment}
+          formats={["avif"]}
+          fallbackFormat="webp"
+          widths={heroWidths}
+          sizes="100vw"
+          alt="白いTシャツを着た人の肩に両手を当てて調整している施術者"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__body">
+          <p class="hero__eyebrow">
+            <Icon name="pin" class="hero__eyebrow-icon" />
+            金沢市内・近郊へ出張 ／ {SHOP}
+          </p>
+          {/* キャッチコピーは句読点を置かない。2行で対比が立つように割っている。
+              見た目はレタリング（SVG）で、読み上げ用のテキストを別に持つ */}
+          <h1 class="hero__title">
+            <span class="u-visually-hidden">
+              「通う」整体から「届く」整体へ
+            </span>
+            <HeroLettering class="hero__lettering" />
+          </h1>
+          <p class="hero__lead">
+            金沢市内・近郊へ出張。ご自宅やオフィスで受けられる整体です。
+          </p>
+
+          <!-- 価格は暗い写真の上では読みにくいので、白い面に載せて本来の配色を保つ -->
+          <div class="offer">
+            <p class="offer__row">
+              <span class="offer__label">初回<br />60分</span>
+              <span class="offer__was">5,500円</span>
+              <span class="offer__arrow" aria-hidden="true">▶</span>
+              <span class="offer__price">3,850円</span>
+            </p>
+
+            {/* 割引率は 5,500→3,850 から出る情報だが、率で見せたほうが速い。
+                読み上げでも意味が通るように、飾りではなく本物のテキストで組む */}
+            <span class="badge">
+              <svg class="badge__shape" viewBox="0 0 100 100" aria-hidden="true">
+                <path
+                  d="M50.0 1.0 L55.9 8.9 L63.8 3.0 L67.2 12.3 L76.5 8.8 L77.2 18.6 L87.0 17.9 L84.9 27.6 L94.6 29.6 L89.8 38.3 L98.5 43.0 L91.5 50.0 L98.5 57.0 L89.8 61.7 L94.6 70.4 L84.9 72.4 L87.0 82.1 L77.2 81.4 L76.5 91.2 L67.2 87.7 L63.8 97.0 L55.9 91.1 L50.0 99.0 L44.1 91.1 L36.2 97.0 L32.8 87.7 L23.5 91.2 L22.8 81.4 L13.0 82.1 L15.1 72.4 L5.4 70.4 L10.2 61.7 L1.5 57.0 L8.5 50.0 L1.5 43.0 L10.2 38.3 L5.4 29.6 L15.1 27.6 L13.0 17.9 L22.8 18.6 L23.5 8.8 L32.8 12.3 L36.2 3.0 L44.1 8.9 Z"
+                />
+              </svg>
+              <span class="badge__text">
+                <span class="badge__small">初回</span>
+                <span class="badge__big">30%</span>
+                <span class="badge__small">OFF</span>
+              </span>
+            </span>
+          </div>
+
+          {/* 出張整体で最初に聞かれる3点。本文を読む前に目に入る位置に置く */}
+          <ul class="points">
+            {
+              points.map((point) => (
+                <li class="points__item">
+                  <Icon name={point.icon} class="points__icon" />
+                  <span class="points__label">
+                    {point.line1}
+                    <br />
+                    {point.line2}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <a
+            class="button button--cta hero__cta"
+            id={HERO_CTA_ID}
+            href={`#${FORM_ID}`}
+            data-cta="hero"
+          >
+            <Icon name="calendar" class="button__icon" />
+            <span class="button__text">ご予約・ご相談はこちら</span>
+            <Icon name="chevron" class="button__chevron" />
+          </a>
+        </div>
+      </div>
+
+      {/* 下端の波。写真をぶつ切りにせず、次のセクションの白へつなぐ。
+          preserveAspectRatio="none" で横に伸ばすので、縦の比率は崩れる前提 */}
+      <svg
+        class="hero__wave"
+        viewBox="0 0 1440 110"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="#e08a3c"
+          d="M0 74c220 34 420 30 640 6s460-44 800 2v28H0Z"
+        ></path>
+        <path
+          fill="#ffffff"
+          d="M0 92c240 30 430 24 650 2s450-38 790 4v12H0Z"
+        ></path>
+      </svg>
+    </header>
+
+    <main id="main">
+      <!-- 出張への不安を最初に外しておく。ここが弱いと以降を読んでもらえない -->
+      <section class="space" aria-labelledby="space-heading">
+        <div class="space__inner">
+          <div class="space__body">
+            <h2 class="space__title" id="space-heading">2畳あれば、どこでも</h2>
+            <p class="space__text">
+              折りたたみベッドを持参します。2畳ほどのスペースがあれば施術できます。ベッドを広げられない場合は、お布団の上でも施術できます。
+            </p>
+            <p class="space__text">
+              お子さんが同じ部屋にいる状態での施術も承っています。部屋を片づけておく必要はありません。
+            </p>
+          </div>
+          <div class="space__media">
+            <Picture
+              class="space__image"
+              src={roomInterior}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 900px) 100vw, 420px"
+              alt="人のいない明るい部屋。床が広く空いている"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="troubles-heading">
+        <div class="section__inner">
+          <h2 class="section__title" id="troubles-heading">
+            こんな状態が続いていませんか
+          </h2>
+
+          <ul class="troubles">
+            {
+              troubles.map((trouble) => (
+                <li class="troubles__item">
+                  {/* チェックマークは図形で描く。フォントの絵文字に見た目を預けない */}
+                  <svg class="troubles__mark" viewBox="0 0 22 22" aria-hidden="true">
+                    <circle cx="11" cy="11" r="11" fill="currentColor" />
+                    <path
+                      d="M6.2 11.4l3.4 3.4 6.2-7"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="troubles__text">{trouble}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="section__text">
+            出張整体なら、移動時間はゼロです。<br />
+            普段の姿勢やデスク環境を見たうえで、その場で調整していきます。
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="flow-heading">
+        <div class="section__inner">
+          <h2 class="section__title" id="flow-heading">施術の流れ</h2>
+
+          <ol class="flow">
+            {
+              steps.map((step) => (
+                <li class={`flow__item${step.image ? "" : " flow__item--full"}`}>
+                  <div class="flow__body">
+                    <div class="flow__head">
+                      <span class="flow__badge">
+                        <Icon name={step.icon} class="flow__icon" />
+                      </span>
+                      <div class="flow__heading">
+                        <p class="flow__no">STEP {step.no}</p>
+                        <h3 class="flow__title">{step.title}</h3>
+                      </div>
+                    </div>
+                    {step.body.map((text) => (
+                      <p class="flow__text">{text}</p>
+                    ))}
+                  </div>
+                  {step.image && (
+                    <div class="flow__media">
+                      <Picture
+                        class="flow__image"
+                        src={step.image.src}
+                        formats={["avif"]}
+                        fallbackFormat="webp"
+                        widths={[480, 800, 1200]}
+                        sizes="(max-width: 760px) 100vw, 380px"
+                        alt={step.image.alt}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="price-heading">
+        <div class="section__inner">
+          <h2 class="section__title" id="price-heading">料金・出張エリア</h2>
+
+          <ul class="menu">
+            {
+              menus.map((menu) => (
+                <li class={`menu__item${menu.featured ? " menu__item--featured" : ""}`}>
+                  <p class="menu__name">{menu.name}</p>
+                  <p class="menu__price">
+                    {menu.was && <span class="menu__was">{menu.was}</span>}
+                    <span class="menu__amount">{menu.price}</span>
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3 class="section__subtitle">出張エリアと出張費</h3>
+          <ul class="areas">
+            {
+              areas.map((area) => (
+                <li class="areas__item">
+                  <span class="areas__name">{area.name}</span>
+                  <span class="areas__fee">{area.fee}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="section__note">
+            お支払いは現金・PayPay・クレジットカードに対応しています。前日までのキャンセルは無料、当日キャンセルは施術料の50%をいただいています。
+          </p>
+
+          <p class="section__action">
+            <a class="button button--cta" href={`#${FORM_ID}`} data-cta="price"
+              >初回3,850円で予約する</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="profile-heading">
+        <div class="section__inner profile">
+          <div class="profile__media">
+            <Picture
+              class="profile__image"
+              src={profileHands}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={[400, 640, 960]}
+              sizes="(max-width: 760px) 100vw, 340px"
+              alt="白い布の上に添えられた施術者の手元"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="profile__body">
+            <h2 class="section__title section__title--left" id="profile-heading">
+              施術歴12年
+            </h2>
+            <p class="profile__text">
+              デスクワークの方の施術が中心です。前職でシステム開発の仕事をしていたため、座り続ける仕事の体の負担は自分の経験としても分かります。
+            </p>
+            <p class="profile__text">
+              強く押したり、音を鳴らしたりする施術はしません。気持ちよさではなく、翌日以降の体の軽さを目安にしています。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt faq" aria-labelledby="faq-heading">
+        <div class="section__inner">
+          <h2 class="section__title" id="faq-heading">よくある質問</h2>
+          <Faq items={faqItems} client:visible />
+        </div>
+      </section>
+
+      <section class="section reserve" id={FORM_ID} aria-labelledby="reserve-heading">
+        <div class="section__inner section__inner--narrow">
+          <h2 class="section__title" id="reserve-heading">ご予約・ご相談</h2>
+          <p class="section__text">
+            初回60分は3,850円（通常5,500円）です。日程のご相談だけでも承ります。
+          </p>
+          <ReservationForm client:visible />
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__name">{SHOP}</p>
+      <p class="site-footer__note">
+        金沢市内・近郊への出張専門／完全予約制<br />
+        架空クライアント向けのサンプル制作物です。実在するサロン・施術者ではありません。
+      </p>
+      <p class="site-footer__links">
+        <a class="site-footer__link" href="/">制作者のポートフォリオへ</a>
+      </p>
+    </footer>
+
+    <StickyCta
+      priceLabel="初回60分 3,850円"
+      heroCtaId={HERO_CTA_ID}
+      formId={FORM_ID}
+      client:idle
+    />
+
+    <style is:global>
+      :root {
+        --c-bg: #ffffff;
+        --c-bg-alt: #faf8f5;
+        --c-text: #1f2933;
+        --c-text-weak: #5a6672;
+        --c-accent: #2c4a5e;
+        --c-cta: #e08a3c;
+        --c-cta-dark: #c17428;
+        --c-strong: #c94f3d;
+        --c-rule: #e7e1d8;
+        --wrap: 1080px;
+        --wrap-narrow: 680px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--c-bg);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--c-bg);
+        color: var(--c-text);
+        font-family: "Noto Sans JP", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+        /* 追従CTAに最後のセクションが隠れないよう、下に逃げを作る */
+        padding-bottom: 0;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .u-visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* キーボードで到達したときだけ見えるスキップリンク */
+      .skip-link:focus {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 100;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 10px 16px;
+        overflow: visible;
+        clip: auto;
+        background: var(--c-accent);
+        color: #fff;
+        border-radius: 4px;
+      }
+
+      /* 共通のボタン。CTAの色はこのボタンだけで使い、他に流用しない */
+      .button {
+        display: inline-block;
+        padding: 16px 32px;
+        border: 0;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* CTAは丸ピル。グラデーションで少し立体にして、面の中で一番強くする */
+      .button--cta {
+        border-radius: 999px;
+        background: linear-gradient(180deg, #eda055 0%, var(--c-cta) 58%, var(--c-cta-dark) 100%);
+        color: #fff;
+        box-shadow:
+          0 6px 16px rgba(193, 116, 40, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .button--cta:hover {
+        background: linear-gradient(180deg, var(--c-cta) 0%, var(--c-cta-dark) 100%);
+      }
+
+      /* アイコン付きCTA。文字を中央に置いたまま、矢印だけ右端に寄せる */
+      .button__icon,
+      .button__chevron {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+      }
+
+      .button__text {
+        flex: 1 1 auto;
+      }
+
+      .button--cta:disabled {
+        background: #c9c4bd;
+        box-shadow: none;
+        cursor: progress;
+      }
+
+      /* サンプル告知 */
+      .notice {
+        background: #2a2f36;
+        color: #e8e6e1;
+        padding: 10px 20px;
+      }
+
+      .notice__text {
+        margin: 0 auto;
+        max-width: var(--wrap);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .notice__strong {
+        font-weight: 700;
+      }
+
+      .notice__link {
+        color: #e8e6e1;
+        text-underline-offset: 3px;
+      }
+
+      /* ヒーロー。写真を画面幅いっぱいに敷き、文字を重ねる */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: min(80vh, 680px);
+        background: #0b1d30;
+      }
+
+      .hero__media {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+
+      .hero__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+      }
+
+      /* 文字を読めるようにするための暗がり。文字のある左側を濃くする。
+         紺に寄せているのは、CTAと「届く」の暖色を最も強く見せるため。
+         同系の暗い茶だと、オレンジが背景に溶ける */
+      .hero__media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          100deg,
+          rgba(10, 29, 48, 0.94) 0%,
+          rgba(12, 33, 54, 0.84) 34%,
+          rgba(14, 36, 58, 0.34) 64%,
+          rgba(16, 38, 60, 0.08) 100%
+        );
+      }
+
+      .hero__inner {
+        width: 100%;
+        margin: 0 auto;
+        max-width: var(--wrap);
+        padding: 72px 20px;
+      }
+
+      .hero__body {
+        max-width: 560px;
+        color: #fff;
+      }
+
+      .hero__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 14px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+      }
+
+      .hero__eyebrow-icon {
+        flex: 0 0 auto;
+        width: 17px;
+        height: 17px;
+        color: var(--c-cta);
+      }
+
+      /* 見出しの中身はレタリング（SVG）。h1 自体は余白だけ持つ */
+      .hero__title {
+        margin: 0 0 20px;
+      }
+
+      /* 幅だけ決めて高さは viewBox に任せる。
+         写真の明るい部分に白が重なっても沈まないように影を落とす。
+         静的な1要素なので drop-shadow のコストは問題にならない */
+      .hero__lettering {
+        display: block;
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        /* Noto Sans JP の読み込みに失敗して代替フォントになると
+           字幅が変わって viewBox からはみ出す。切らずに見せる */
+        overflow: visible;
+        filter: drop-shadow(0 2px 14px rgba(10, 14, 18, 0.55));
+      }
+
+      .hero__lead {
+        margin: 0 0 22px;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .hero__cta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 400px;
+        padding: 18px 26px;
+        font-size: 18px;
+      }
+
+      /* 下端の波。写真の切り口を隠して次の白いセクションへつなぐ。
+         クリックの邪魔をしないよう pointer-events を切る */
+      .hero__wave {
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: clamp(44px, 7vw, 92px);
+        pointer-events: none;
+      }
+
+      /* オファー表示。旧価格は小さく打ち消し、新価格を最も大きくする。
+         暗い写真の上に置くので、白い面に載せて本来の配色のまま読ませる。
+         バッジを右上にはみ出させるので、padding-right を広めに取っている */
+      .offer {
+        position: relative;
+        display: inline-block;
+        margin: 0 0 20px;
+        max-width: 100%;
+      }
+
+      .offer__row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0;
+        padding: 14px 84px 14px 22px;
+        border-radius: 12px;
+        background: #fffdf7;
+        box-shadow: 0 10px 26px rgba(6, 20, 34, 0.3);
+        color: var(--c-text);
+      }
+
+      .offer__label {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .offer__was {
+        color: var(--c-text-weak);
+        font-size: 19px;
+        font-weight: 500;
+        text-decoration: line-through;
+      }
+
+      .offer__arrow {
+        color: var(--c-cta);
+        font-size: 15px;
+      }
+
+      /* 新価格。背景にマーカーを1本引いて、面の中で一番見る場所を決める */
+      .offer__price {
+        background: linear-gradient(
+          transparent 68%,
+          rgba(247, 208, 70, 0.85) 68%
+        );
+        color: var(--c-strong);
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      /* 割引バッジ。価格プレートの右上に食い込ませる */
+      .badge {
+        position: absolute;
+        top: -18px;
+        right: -14px;
+        display: grid;
+        place-items: center;
+        width: 82px;
+        height: 82px;
+        /* 影は形ではなくバッジ全体に掛ける。
+           SVG 側に filter を置くと積み重ね文脈ができて、
+           あとに書いた文字より SVG が上に描かれ、文字が消える */
+        filter: drop-shadow(0 4px 10px rgba(6, 20, 34, 0.32));
+      }
+
+      .badge__shape {
+        grid-area: 1 / 1;
+        width: 100%;
+        height: 100%;
+        fill: #f7d046;
+      }
+
+      .badge__text {
+        grid-area: 1 / 1;
+        display: grid;
+        justify-items: center;
+        color: var(--c-strong);
+        line-height: 1.05;
+        text-align: center;
+      }
+
+      .badge__small {
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .badge__big {
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      /* 訴求ポイント3点。縦罫で区切って、横1行に収める */
+      .points {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        margin: 0 0 26px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .points__item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0 16px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+
+      .points__item:first-child {
+        padding-left: 0;
+      }
+
+      .points__item + .points__item {
+        border-left: 1px solid rgba(255, 255, 255, 0.28);
+      }
+
+      .points__icon {
+        flex: 0 0 auto;
+        width: 26px;
+        height: 26px;
+      }
+
+      /* 「2畳あれば」のブロック */
+      .space__inner {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        align-items: center;
+        gap: 48px;
+        margin: 0 auto;
+        max-width: var(--wrap);
+        padding: 64px 20px;
+      }
+
+      .space__title {
+        margin: 0 0 16px;
+        color: var(--c-accent);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .space__text {
+        margin: 0 0 12px;
+      }
+
+      .space__image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      /* セクションの共通枠。背景を交互に変えて現在位置が分かるようにする */
+      .section {
+        background: var(--c-bg);
+      }
+
+      .section--alt {
+        background: var(--c-bg-alt);
+      }
+
+      .section__inner {
+        margin: 0 auto;
+        max-width: var(--wrap);
+        padding: 72px 20px;
+      }
+
+      .section__inner--narrow {
+        max-width: var(--wrap-narrow);
+      }
+
+      .section__title {
+        margin: 0 0 32px;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .section__title--left {
+        text-align: left;
+      }
+
+      .section__subtitle {
+        margin: 48px 0 16px;
+        color: var(--c-accent);
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .section__text {
+        margin: 0 0 16px;
+        text-align: center;
+      }
+
+      .section__note {
+        margin: 24px 0 0;
+        color: var(--c-text-weak);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .section__action {
+        margin: 40px 0 0;
+        text-align: center;
+      }
+
+      /* 「こんな状態が」のチェックリスト */
+      .troubles {
+        margin: 0 auto 32px;
+        padding: 0;
+        max-width: var(--wrap-narrow);
+        list-style: none;
+      }
+
+      .troubles__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--c-rule);
+      }
+
+      /* 丸の色はSVG側で currentColor を使っているので、ここで指定すれば足りる */
+      .troubles__mark {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        margin-top: 5px;
+        color: var(--c-accent);
+      }
+
+      .troubles__text {
+        font-weight: 500;
+      }
+
+      /* 施術の流れ */
+      .flow {
+        margin: 0 auto;
+        padding: 0;
+        max-width: 880px;
+        list-style: none;
+      }
+
+      .flow__item {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        align-items: center;
+        gap: 40px;
+        padding: 28px 0;
+        border-top: 1px solid var(--c-rule);
+      }
+
+      .flow__item:last-child {
+        border-bottom: 1px solid var(--c-rule);
+      }
+
+      /* 工程の見出し。丸バッジのアイコンで何をする工程かを先に見せる */
+      .flow__head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0 0 12px;
+      }
+
+      .flow__badge {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #e9eff3;
+        color: var(--c-accent);
+      }
+
+      .flow__icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .flow__no {
+        margin: 0 0 2px;
+        color: var(--c-cta);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .flow__title {
+        margin: 0;
+        color: var(--c-accent);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .flow__text {
+        margin: 0;
+      }
+
+      .flow__image {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      /* 写真のない行は本文を全幅に広げる */
+      .flow__item--full {
+        grid-template-columns: 1fr;
+      }
+
+      /* 料金 */
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .menu__item {
+        padding: 24px 16px;
+        border: 1px solid var(--c-rule);
+        border-radius: 10px;
+        background: var(--c-bg);
+        text-align: center;
+      }
+
+      .menu__item--featured {
+        border-color: var(--c-cta);
+        border-width: 2px;
+      }
+
+      .menu__name {
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .menu__price {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        margin: 0;
+      }
+
+      .menu__was {
+        color: var(--c-text-weak);
+        font-size: 14px;
+        text-decoration: line-through;
+      }
+
+      .menu__amount {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .menu__item--featured .menu__amount {
+        color: var(--c-strong);
+      }
+
+      /* 出張エリア */
+      .areas {
+        margin: 0 auto;
+        padding: 0;
+        max-width: var(--wrap-narrow);
+        list-style: none;
+      }
+
+      .areas__item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 4px;
+        border-bottom: 1px solid var(--c-rule);
+      }
+
+      .areas__fee {
+        font-weight: 700;
+      }
+
+      /* 施術者紹介 */
+      .profile {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        align-items: center;
+        gap: 48px;
+      }
+
+      .profile__image {
+        width: 100%;
+        /* 原本の上端に施術者の顎が入っているため、中ほどで切って顔を外す */
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center 52%;
+        border-radius: 10px;
+      }
+
+      .profile__text {
+        margin: 0 0 16px;
+      }
+
+      /* FAQ */
+      .faq__list {
+        margin: 0 auto;
+        padding: 0;
+        max-width: var(--wrap-narrow);
+        list-style: none;
+      }
+
+      .faq__item {
+        border-bottom: 1px solid var(--c-rule);
+      }
+
+      .faq__item:first-child {
+        border-top: 1px solid var(--c-rule);
+      }
+
+      .faq__heading {
+        margin: 0;
+        font-size: inherit;
+        font-weight: inherit;
+      }
+
+      .faq__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        padding: 20px 4px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.6;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      /* 開閉の印は＋と−。回転ではなく横棒の表示切り替えで表す */
+      .faq__mark {
+        position: relative;
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+      }
+
+      .faq__mark::before,
+      .faq__mark::after {
+        content: "";
+        position: absolute;
+        inset: 50% 0 auto 0;
+        height: 2px;
+        background: var(--c-accent);
+      }
+
+      .faq__mark::after {
+        inset: 0 auto 0 50%;
+        width: 2px;
+        height: auto;
+      }
+
+      .faq__question[aria-expanded="true"] .faq__mark::after {
+        display: none;
+      }
+
+      .faq__answer {
+        padding: 0 4px 20px;
+      }
+
+      /* 状態は属性で表す。Modifier を増やさない */
+      .faq__answer[hidden] {
+        display: none;
+      }
+
+      .faq__text {
+        margin: 0 0 12px;
+        color: var(--c-text-weak);
+      }
+
+      .faq__text:last-child {
+        margin-bottom: 0;
+      }
+
+      /* フォーム */
+      .form {
+        margin: 32px 0 0;
+      }
+
+      .form__field {
+        margin: 0 0 24px;
+      }
+
+      .form__label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .form__label--sub {
+        font-weight: 500;
+      }
+
+      .form__required {
+        padding: 2px 8px;
+        border-radius: 3px;
+        background: var(--c-strong);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+
+      .form__optional {
+        padding: 2px 8px;
+        border-radius: 3px;
+        background: #e9e5de;
+        color: var(--c-text-weak);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+
+      .form__hint {
+        margin: 0 0 8px;
+        color: var(--c-text-weak);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .form__input,
+      .form__select,
+      .form__textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #c8c2b9;
+        border-radius: 6px;
+        background: #fff;
+        color: inherit;
+        font-family: inherit;
+        /* スマートフォンで入力時に拡大されないよう16px以上を保つ */
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .form__textarea {
+        resize: vertical;
+      }
+
+      .form__input:focus-visible,
+      .form__select:focus-visible,
+      .form__textarea:focus-visible {
+        outline: 2px solid var(--c-accent);
+        outline-offset: 1px;
+      }
+
+      /* エラーは色だけでなく枠線の太さでも示す */
+      .form__input[aria-invalid="true"],
+      .form__select[aria-invalid="true"] {
+        border-color: var(--c-strong);
+        border-width: 2px;
+      }
+
+      .form__error {
+        display: flex;
+        gap: 6px;
+        margin: 8px 0 0;
+        color: var(--c-strong);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+      }
+
+      .form__error::before {
+        content: "⚠";
+        flex: 0 0 auto;
+      }
+
+      .form__fieldset {
+        margin: 0 0 24px;
+        padding: 20px;
+        border: 1px solid var(--c-rule);
+        border-radius: 8px;
+      }
+
+      .form__legend {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 8px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .form__choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .form__choice {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 1px solid #c8c2b9;
+        border-radius: 999px;
+      }
+
+      .form__checkbox {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--c-accent);
+      }
+
+      .form__choice-label {
+        cursor: pointer;
+      }
+
+      .form__submit {
+        width: 100%;
+        margin: 8px 0 0;
+      }
+
+      .form__note {
+        margin: 16px 0 0;
+        color: var(--c-text-weak);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      /* 送信完了 */
+      .form-done {
+        margin: 32px 0 0;
+        padding: 32px 24px;
+        border: 2px solid var(--c-accent);
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .form-done:focus-visible {
+        outline: 2px solid var(--c-accent);
+        outline-offset: 4px;
+      }
+
+      .form-done__title {
+        margin: 0 0 12px;
+        color: var(--c-accent);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .form-done__text {
+        margin: 0;
+      }
+
+      .form-done__note {
+        margin: 16px 0 0;
+        color: var(--c-text-weak);
+        font-size: 13px;
+      }
+
+      /* 追従CTA。スマートフォンのみ */
+      .sticky-cta {
+        display: none;
+      }
+
+      .sticky-cta[hidden] {
+        display: none;
+      }
+
+      /* フッター */
+      .site-footer {
+        padding: 48px 20px 64px;
+        background: #2a2f36;
+        color: #d8d5cf;
+        text-align: center;
+      }
+
+      .site-footer__name {
+        margin: 0 0 12px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .site-footer__note {
+        margin: 0 0 16px;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .site-footer__links {
+        margin: 0;
+        font-size: 13px;
+      }
+
+      .site-footer__link {
+        color: #d8d5cf;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 900px) {
+        .space__inner {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .hero {
+          min-height: min(82vh, 620px);
+        }
+
+        /* 文字が写真の全幅に広がるので、暗がりも横ではなく縦にかける */
+        .hero__media::after {
+          background: linear-gradient(
+            180deg,
+            rgba(10, 29, 48, 0.58) 0%,
+            rgba(11, 31, 51, 0.78) 45%,
+            rgba(11, 31, 51, 0.92) 100%
+          );
+        }
+
+        .hero__image {
+          object-position: center 38%;
+        }
+
+        .hero__inner {
+          padding: 36px 20px 64px;
+        }
+
+        .hero__body {
+          max-width: none;
+        }
+
+        .hero__lettering {
+          max-width: 300px;
+        }
+
+        .offer {
+          display: block;
+        }
+
+        .offer__row {
+          padding: 12px 66px 12px 18px;
+        }
+
+        .hero__cta {
+          max-width: none;
+        }
+
+        .offer__price {
+          font-size: 34px;
+        }
+
+        .badge {
+          top: -16px;
+          right: -6px;
+          width: 72px;
+          height: 72px;
+        }
+
+        .badge__big {
+          font-size: 20px;
+        }
+
+        /* 3点を折り返すと、2行目の先頭に罫線だけが残って宙に浮く。
+           3等分のグリッドにして必ず1行に収める */
+        .points {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .points__item {
+          gap: 6px;
+          padding: 0 7px;
+          font-size: 11.5px;
+        }
+
+        /* 「オフィスでも」が割れない幅を確保する。
+           ここが割れると3項目の行数が揃わず、並びが崩れて見える */
+        .points__label {
+          white-space: nowrap;
+        }
+
+        .points__icon {
+          width: 19px;
+          height: 19px;
+        }
+
+        .profile {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .profile__image {
+          aspect-ratio: 16 / 10;
+          object-position: center 72%;
+        }
+      }
+
+      @media (max-width: 760px) {
+        body {
+          font-size: 15px;
+          /* 追従CTAを出すぶん、最下部に逃げを作る */
+          padding-bottom: 84px;
+        }
+
+        .section__inner {
+          padding: 48px 20px;
+        }
+
+        .section__title {
+          font-size: 23px;
+        }
+
+        .flow__item {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .flow__badge {
+          width: 48px;
+          height: 48px;
+        }
+
+        .flow__icon {
+          width: 24px;
+          height: 24px;
+        }
+
+        .menu {
+          grid-template-columns: 1fr;
+        }
+
+        .menu__price {
+          justify-content: flex-end;
+        }
+
+        .menu__item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          text-align: left;
+        }
+
+        .menu__name {
+          margin: 0;
+        }
+
+        .sticky-cta {
+          position: fixed;
+          inset: auto 0 0 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+          background: rgba(255, 255, 255, 0.96);
+          border-top: 1px solid var(--c-rule);
+          box-shadow: 0 -2px 12px rgba(31, 41, 51, 0.12);
+        }
+
+        .sticky-cta__price {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 700;
+          line-height: 1.4;
+        }
+
+        .sticky-cta__button {
+          flex: 0 0 auto;
+          padding: 13px 24px;
+          font-size: 15px;
+        }
+      }
+
+      /* 動きを減らす設定を尊重する */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </body>
+</html>
