@@ -319,3 +319,22 @@ public/samples/noto-meguri/               Web用の最適化画像（実装時�
 ```
 
 原本は `src/assets/` に置く。Astroは `src/` 配下をインポートしない限り `dist/` に出力しないため、参照していない13MBの画像がデプロイされるのを避けられる。ファイル名・実寸・向きの一覧は [src/assets/samples/noto-meguri/CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) を参照。
+
+---
+
+## 6. 技術スタック
+
+| 項目 | 採用 |
+|---|---|
+| フレームワーク | Astro（**素のJavaScript**。UIフレームワークは使わない） |
+| CSS | 素のCSS + **BEM**（[コーディング規約](../coding-conventions.md)） |
+| JavaScript | ライトボックスのみ。約90行 |
+
+**なぜ素のJavaScript か。** 3案件でフレームワークを変え、対応できる範囲の広さを見せるため。このサイトで動くのはライトボックスだけなので、**フレームワークを入れない判断**そのものを見せる材料にする。写真が主役のサイトにJSのバンドルを足す理由がない。
+
+### 見せる技術
+
+- **ライトボックス** — ←→ / Esc / スワイプ / フォーカストラップ。`role="dialog"` + `aria-modal`、閉じたら元のボタンにフォーカスを戻す
+- **画像最適化** — `astro:assets` の `<Picture>` で AVIF / WebP を出し分け、`widths` と `sizes` で srcset を組む。JPEGは配信しない
+- **CLSゼロ** — 枠側に `aspect-ratio` を指定して読み込み前から高さを確保する
+- **ギャラリーの組み方** — 行に縦横比を与え、中の写真を `object-fit: cover` で埋めることで、行内の高さが必ず揃う

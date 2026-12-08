@@ -251,16 +251,17 @@ const gallerySizes = (span: number) =>
   </head>
   <body>
     <!-- サンプル告知。固定せず、スクロールで流れる -->
-    <div class="sample-note">
-      <p>
-        これは<strong>架空クライアント向けのサンプル制作物</strong>です。実在する団体ではありません。
-        <a href="/">制作者のポートフォリオへ</a>
+    <div class="notice">
+      <p class="notice__text">
+        これは<strong class="notice__strong">架空クライアント向けのサンプル制作物</strong>です。実在する団体ではありません。
+        <a class="notice__link" href="/">制作者のポートフォリオへ</a>
       </p>
     </div>
 
     <header class="hero">
       <div class="hero__media">
         <Picture
+          class="hero__image"
           src={heroSosogi}
           formats={["avif"]}
           fallbackFormat="webp"
@@ -272,9 +273,9 @@ const gallerySizes = (span: number) =>
         />
       </div>
 
-      <div class="hero__overlay">
+      <div class="hero__body">
         <p class="hero__eyebrow">石川県・能登半島</p>
-        <h1>のとめぐり</h1>
+        <h1 class="hero__title">のとめぐり</h1>
         <p class="hero__catch">海を見ながら、半島をひとまわり。</p>
         <p class="hero__lead">
           金沢から車で1時間。そこから先は、ずっと海沿いの道です。
@@ -286,43 +287,46 @@ const gallerySizes = (span: number) =>
 
     <main>
       <section class="prose" aria-labelledby="about-heading">
-        <h2 id="about-heading">能登はどんなところ</h2>
-        <p>
+        <h2 class="prose__title" id="about-heading">能登はどんなところ</h2>
+        <p class="prose__text">
           能登半島は、石川県の北へ100kmほどつき出した半島です。金沢駅から車で1時間ほど走ると、入口にあたる七尾に着きます。
         </p>
-        <p>
+        <p class="prose__text">
           三方を海に囲まれているので、どこを走っていても海が見えます。西側は日本海に面した「外浦（そとうら）」で、波が荒く、岩が削られた険しい海岸が続きます。東側は富山湾に面した「内浦（うちうら）」で、こちらは湾の内側にあたり、海がほとんど波立ちません。
         </p>
-        <p>
+        <p class="prose__text">
           内陸に入ると、斜面を段々にした棚田と、漆や焼き物の工房が点在する集落があります。夏から秋には、大きな灯籠を担ぐ祭りが各地で行われます。
         </p>
-        <p>
+        <p class="prose__text">
           有名な一か所を目指す旅ではなく、半島をぐるりと走りながら、景色が変わっていくのを見る旅です。
         </p>
       </section>
 
       {
         sections.map((section) => (
-          <section class="chapter" aria-labelledby={`${section.id}-heading`}>
-            <div class="prose">
-              <h2 id={`${section.id}-heading`}>{section.title}</h2>
+          <section aria-labelledby={`${section.id}-heading`}>
+            <div class="prose prose--lead">
+              <h2 class="prose__title" id={`${section.id}-heading`}>
+                {section.title}
+              </h2>
               {section.lead.split("\n\n").map((para) => (
-                <p set:html={para.replace(/\n/g, "<br />")} />
+                <p class="prose__text" set:html={para.replace(/\n/g, "<br />")} />
               ))}
             </div>
 
             <div class="gallery">
               {section.rows.map((row) => (
-                <div class="row" style={`--ratio:${row.ratio}`}>
+                <div class="gallery__row" style={`--ratio:${row.ratio}`}>
                   {row.shots.map((shot) => (
                     <figure
-                      class="shot"
+                      class="gallery__item"
                       style={`--span:${shot.span}`}
                       data-full={fullUrls.get(shot.src)}
                       data-alt={shot.alt}
                     >
-                      <button type="button" class="shot__button">
+                      <button type="button" class="gallery__button">
                         <Picture
+                          class="gallery__image"
                           src={shot.src}
                           formats={["avif"]}
                           fallbackFormat="webp"
@@ -331,7 +335,7 @@ const gallerySizes = (span: number) =>
                           alt={shot.alt}
                           loading="lazy"
                         />
-                        <span class="visually-hidden">拡大して見る</span>
+                        <span class="u-visually-hidden">拡大して見る</span>
                       </button>
                     </figure>
                   ))}
@@ -343,18 +347,27 @@ const gallerySizes = (span: number) =>
         ))
       }
 
-      <section class="chapter" aria-labelledby="route-heading">
-        <div class="prose">
-          <h2 id="route-heading">めぐり方</h2>
-          <p>
+      <section aria-labelledby="route-heading">
+        <div class="prose prose--lead">
+          <h2 class="prose__title" id="route-heading">めぐり方</h2>
+          <p class="prose__text">
             半島をひと回りすると、走行距離はおよそ300kmになります。一日で回ろうとすると移動だけで終わってしまうので、どこかで一泊するのをおすすめします。
           </p>
-          <dl class="distances">
-            <div><dt>金沢から七尾</dt><dd>車で約1時間</dd></div>
-            <div><dt>七尾から輪島</dt><dd>車で約1時間</dd></div>
-            <div><dt>輪島から珠洲</dt><dd>車で約50分</dd></div>
+          <dl class="facts">
+            <div class="facts__row">
+              <dt class="facts__term">金沢から七尾</dt>
+              <dd class="facts__value">車で約1時間</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__term">七尾から輪島</dt>
+              <dd class="facts__value">車で約1時間</dd>
+            </div>
+            <div class="facts__row">
+              <dt class="facts__term">輪島から珠洲</dt>
+              <dd class="facts__value">車で約50分</dd>
+            </div>
           </dl>
-          <p>
+          <p class="prose__text">
             鉄道はのと鉄道が穴水まで。そこから先はバスか車になります。海沿いを走りたい場合は、西まわり（外浦）と東まわり（内浦）で見える景色がかなり違うので、行きと帰りで分けると両方見られます。
           </p>
           <p class="note">
@@ -363,16 +376,17 @@ const gallerySizes = (span: number) =>
         </div>
 
         <div class="gallery">
-          <div class="row" style={`--ratio:${routeRow.ratio}`}>
+          <div class="gallery__row" style={`--ratio:${routeRow.ratio}`}>
             {routeRow.shots.map((shot) => (
               <figure
-                class="shot"
+                class="gallery__item"
                 style={`--span:${shot.span}`}
                 data-full={fullUrls.get(shot.src)}
                 data-alt={shot.alt}
               >
-                <button type="button" class="shot__button">
+                <button type="button" class="gallery__button">
                   <Picture
+                    class="gallery__image"
                     src={shot.src}
                     formats={["avif"]}
                     fallbackFormat="webp"
@@ -381,7 +395,7 @@ const gallerySizes = (span: number) =>
                     alt={shot.alt}
                     loading="lazy"
                   />
-                  <span class="visually-hidden">拡大して見る</span>
+                  <span class="u-visually-hidden">拡大して見る</span>
                 </button>
               </figure>
             ))}
@@ -391,13 +405,14 @@ const gallerySizes = (span: number) =>
       </section>
 
       <section class="prose" aria-labelledby="photo-heading">
-        <h2 id="photo-heading">写真について</h2>
-        <p>
+        <h2 class="prose__title" id="photo-heading">写真について</h2>
+        <p class="prose__text">
           このサイトに掲載している写真は、石川県観光連盟「ほっと石川旅ねっと」写真ライブラリーより、利用規約に従って使用しています。
         </p>
         <p class="credit credit--inline">{CREDIT}</p>
-        <p>
+        <p class="prose__text">
           写真の二次利用をご希望の場合は、<a
+            class="prose__link"
             href="https://www.hot-ishikawa.jp/photo/index.html"
             rel="noopener">同ライブラリーの利用規約</a
           >をご確認ください。
@@ -405,25 +420,41 @@ const gallerySizes = (span: number) =>
       </section>
 
       <section class="prose" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">お問い合わせ</h2>
-        <p>
+        <h2 class="prose__title" id="contact-heading">お問い合わせ</h2>
+        <p class="prose__text">
           このサイトの内容について、お気づきの点やご質問がありましたらお知らせください。
         </p>
         <form class="contact" novalidate>
-          <p class="field">
-            <label for="name">お名前</label>
-            <input id="name" name="name" type="text" autocomplete="name" />
+          <p class="contact__field">
+            <label class="contact__label" for="name">お名前</label>
+            <input
+              class="contact__input"
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+            />
           </p>
-          <p class="field">
-            <label for="email">ご連絡先</label>
-            <input id="email" name="email" type="email" autocomplete="email" />
+          <p class="contact__field">
+            <label class="contact__label" for="email">ご連絡先</label>
+            <input
+              class="contact__input"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+            />
           </p>
-          <p class="field">
-            <label for="message">お問い合わせ内容</label>
-            <textarea id="message" name="message" rows="5"></textarea>
+          <p class="contact__field">
+            <label class="contact__label" for="message">お問い合わせ内容</label>
+            <textarea
+              class="contact__textarea"
+              id="message"
+              name="message"
+              rows="5"></textarea>
           </p>
-          <p class="field">
-            <button type="submit" class="submit">送信する</button>
+          <p class="contact__field">
+            <button type="submit" class="contact__submit">送信する</button>
           </p>
         </form>
         <p class="note">
@@ -432,14 +463,16 @@ const gallerySizes = (span: number) =>
       </section>
     </main>
 
-    <footer class="foot">
-      <p class="foot__name">のとめぐり</p>
-      <p class="foot__note">
+    <footer class="site-footer">
+      <p class="site-footer__name">のとめぐり</p>
+      <p class="site-footer__note">
         架空クライアント向けのサンプル制作物です。実在する団体ではありません。<br
         />
         写真：{CREDIT}
       </p>
-      <p><a href="/">制作者のポートフォリオへ</a></p>
+      <p class="site-footer__links">
+        <a class="site-footer__link" href="/">制作者のポートフォリオへ</a>
+      </p>
     </footer>
 
     <!-- ライトボックス -->
@@ -509,17 +542,22 @@ const gallerySizes = (span: number) =>
         max-width: 100%;
       }
 
-      a {
+      /* リンクは要素セレクタではなく Element のクラスで組む */
+      .notice__link,
+      .prose__link,
+      .site-footer__link {
         color: var(--fg);
         text-underline-offset: 0.3em;
         text-decoration-color: var(--fg-weak);
       }
 
-      a:hover {
+      .notice__link:hover,
+      .prose__link:hover,
+      .site-footer__link:hover {
         text-decoration-color: var(--fg);
       }
 
-      .visually-hidden {
+      .u-visually-hidden {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -532,12 +570,12 @@ const gallerySizes = (span: number) =>
       }
 
       /* サンプル告知 */
-      .sample-note {
+      .notice {
         border-bottom: 1px solid var(--rule);
         padding: 10px 16px;
       }
 
-      .sample-note p {
+      .notice__text {
         max-width: 1280px;
         margin: 0 auto;
         font-size: 12px;
@@ -545,7 +583,7 @@ const gallerySizes = (span: number) =>
         color: var(--fg-weak);
       }
 
-      .sample-note strong {
+      .notice__strong {
         color: var(--fg);
         font-weight: 500;
       }
@@ -561,7 +599,7 @@ const gallerySizes = (span: number) =>
         overflow: hidden;
       }
 
-      .hero__media img {
+      .hero__image {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -581,7 +619,7 @@ const gallerySizes = (span: number) =>
         );
       }
 
-      .hero__overlay {
+      .hero__body {
         position: absolute;
         inset: auto 0 0 0;
         padding: 0 16px clamp(28px, 5vw, 56px);
@@ -597,7 +635,7 @@ const gallerySizes = (span: number) =>
         color: rgb(232 230 225 / 0.8);
       }
 
-      .hero h1 {
+      .hero__title {
         margin: 0;
         font-family: "Shippori Mincho", serif;
         font-weight: 400;
@@ -633,11 +671,11 @@ const gallerySizes = (span: number) =>
         padding: clamp(56px, 10vw, 104px) 16px;
       }
 
-      .chapter > .prose {
+      .prose--lead {
         padding-bottom: clamp(32px, 6vw, 56px);
       }
 
-      .prose h2 {
+      .prose__title {
         margin: 0 0 1.8em;
         font-family: "Shippori Mincho", serif;
         font-weight: 400;
@@ -646,11 +684,12 @@ const gallerySizes = (span: number) =>
         line-height: 1.6;
       }
 
-      .prose p {
+      .prose__text {
         margin: 0 0 1.8em;
       }
 
-      .prose p:last-child {
+      /* 最後の段落だけ下の余白を落とす */
+      .prose > :last-child {
         margin-bottom: 0;
       }
 
@@ -661,24 +700,24 @@ const gallerySizes = (span: number) =>
         padding: 0 16px clamp(56px, 10vw, 104px);
       }
 
-      .row {
+      .gallery__row {
         display: flex;
         gap: var(--gap);
         aspect-ratio: var(--ratio);
       }
 
-      .row + .row {
+      .gallery__row + .gallery__row {
         margin-top: var(--gap);
       }
 
-      .shot {
+      .gallery__item {
         /* grow を span 比にすると、gap を除いた幅が比率どおりに分かれる */
         flex: var(--span) 1 0;
         min-width: 0;
         margin: 0;
       }
 
-      .shot__button {
+      .gallery__button {
         display: block;
         width: 100%;
         height: 100%;
@@ -689,7 +728,7 @@ const gallerySizes = (span: number) =>
         overflow: hidden;
       }
 
-      .shot__button img {
+      .gallery__image {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -697,12 +736,12 @@ const gallerySizes = (span: number) =>
         transition: opacity 0.4s ease;
       }
 
-      .shot__button:hover img,
-      .shot__button:focus-visible img {
+      .gallery__button:hover .gallery__image,
+      .gallery__button:focus-visible .gallery__image {
         opacity: 1;
       }
 
-      .shot__button:focus-visible {
+      .gallery__button:focus-visible {
         outline: 1px solid var(--fg);
         outline-offset: 4px;
       }
@@ -725,16 +764,17 @@ const gallerySizes = (span: number) =>
       }
 
       .credit--inline {
+        margin: 0 0 1.8em;
         text-align: left;
       }
 
       /* めぐり方の距離表 */
-      .distances {
+      .facts {
         margin: 0 0 1.8em;
         border-top: 1px solid var(--rule);
       }
 
-      .distances > div {
+      .facts__row {
         display: flex;
         justify-content: space-between;
         gap: 16px;
@@ -742,12 +782,12 @@ const gallerySizes = (span: number) =>
         border-bottom: 1px solid var(--rule);
       }
 
-      .distances dt,
-      .distances dd {
+      .facts__term,
+      .facts__value {
         margin: 0;
       }
 
-      .distances dd {
+      .facts__value {
         color: var(--fg-weak);
       }
 
@@ -756,11 +796,11 @@ const gallerySizes = (span: number) =>
         margin: 0;
       }
 
-      .field {
+      .contact__field {
         margin: 0 0 28px;
       }
 
-      .field label {
+      .contact__label {
         display: block;
         margin-bottom: 8px;
         font-size: 13px;
@@ -768,8 +808,8 @@ const gallerySizes = (span: number) =>
         color: var(--fg-weak);
       }
 
-      .field input,
-      .field textarea {
+      .contact__input,
+      .contact__textarea {
         width: 100%;
         padding: 12px 14px;
         border: 1px solid var(--rule);
@@ -780,14 +820,14 @@ const gallerySizes = (span: number) =>
         line-height: 1.7;
       }
 
-      .field input:focus,
-      .field textarea:focus {
+      .contact__input:focus,
+      .contact__textarea:focus {
         outline: 1px solid var(--fg-weak);
         outline-offset: 0;
         border-color: var(--fg-weak);
       }
 
-      .submit {
+      .contact__submit {
         padding: 12px 40px;
         border: 1px solid var(--fg-weak);
         background: transparent;
@@ -800,18 +840,19 @@ const gallerySizes = (span: number) =>
           color 0.3s ease;
       }
 
-      .submit:hover {
+      .contact__submit:hover {
         background: var(--fg);
         color: var(--bg);
       }
 
       .note {
+        margin: 0 0 1.8em;
         font-size: 13px;
         color: var(--fg-weak);
       }
 
       /* フッター */
-      .foot {
+      .site-footer {
         border-top: 1px solid var(--rule);
         padding: clamp(48px, 8vw, 80px) 16px;
         text-align: center;
@@ -819,7 +860,7 @@ const gallerySizes = (span: number) =>
         font-size: 13px;
       }
 
-      .foot__name {
+      .site-footer__name {
         margin: 0 0 20px;
         font-family: "Shippori Mincho", serif;
         font-size: 16px;
@@ -828,12 +869,12 @@ const gallerySizes = (span: number) =>
         color: var(--fg);
       }
 
-      .foot__note {
+      .site-footer__note {
         margin: 0 0 20px;
         line-height: 1.9;
       }
 
-      .foot p:last-child {
+      .site-footer__links {
         margin: 0;
       }
 
@@ -877,6 +918,11 @@ const gallerySizes = (span: number) =>
         font-size: 12px;
         color: var(--fg-weak);
         letter-spacing: 0.06em;
+      }
+
+      /* 狭い画面でクレジットが折り返さないようにする */
+      .lightbox__credit {
+        white-space: nowrap;
       }
 
       .lightbox__close,
@@ -942,12 +988,12 @@ const gallerySizes = (span: number) =>
           );
         }
 
-        .row {
+        .gallery__row {
           flex-direction: column;
           aspect-ratio: auto;
         }
 
-        .shot__button {
+        .gallery__button {
           height: auto;
           aspect-ratio: 4 / 3;
         }
@@ -979,7 +1025,7 @@ const gallerySizes = (span: number) =>
       // ライトボックス。キーボード操作・スワイプ・フォーカストラップに対応する。
       const lightbox = document.getElementById("lightbox");
       const figures = Array.from(
-        document.querySelectorAll<HTMLElement>(".shot"),
+        document.querySelectorAll<HTMLElement>(".gallery__item"),
       );
 
       if (lightbox && figures.length > 0) {
@@ -1024,7 +1070,7 @@ const gallerySizes = (span: number) =>
 
         figures.forEach((figure, i) => {
           const button =
-            figure.querySelector<HTMLButtonElement>(".shot__button");
+            figure.querySelector<HTMLButtonElement>(".gallery__button");
           button?.addEventListener("click", () => open(i, button));
         });
 

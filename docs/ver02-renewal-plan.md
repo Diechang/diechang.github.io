@@ -206,10 +206,13 @@ ver02 の基点である `main`（`v1.0`）には以下がすでに入ってい�
    - `noto-meguri`：**完了**（15点を `src/assets/samples/noto-meguri/` に配置済み）
    - `kanaya` / `totonou`：各ブリーフの検索キーワードから Unsplash / Pexels で選定する
 5. **サンプルサイトの制作**（デザイン設計 → 実装 → `/samples/<slug>/` に配置）
-   - `noto-meguri`：**完了**（[src/pages/samples/noto-meguri/index.astro](../src/pages/samples/noto-meguri/index.astro)）
-   - `kanaya` / `totonou`：写真の調達後に着手 ← 次はここ
+   - `noto-meguri`：**完了**（[src/pages/samples/noto-meguri/index.astro](../src/pages/samples/noto-meguri/index.astro)）。Astro（素のJS）+ CSS (BEM)
+   - `totonou`：Astro + React。写真の調達後に着手 ← 次はここ
+   - `kanaya`：Astro + Vue。写真の調達後に着手
+   - 規約とスタックの一覧は [docs/coding-conventions.md](coding-conventions.md)
 6. バナーの制作（SVG設計 → PNG書き出し → `public/samples/banners/`）
 7. トップページ（`/`）の実装：Hero・AI活用プロセス・制作事例・以降のセクション
+   - 制作事例のカードには**各サンプルの技術スタックを明記する**（例：「Astro / CSS (BEM) / ライトボックス」）。実績が出せないぶん、案件ごとに違うスタックで作れることを見せる
 8. 料金表の更新（デザイン・バナー制作の料金を追加）
 9. 旧セクションコンポーネントの整理（ver02 で使わないものを削除）
 10. `astro check` / ビルド確認 → デプロイ

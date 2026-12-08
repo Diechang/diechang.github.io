@@ -31,6 +31,8 @@ Astro + TailwindCSS で構築された、デザイナ/フロントエンドエ�
 
 - ページは `src/pages/index.astro` の1枚のみ（ver01 公開版の状態）。`src/components/` 内の各セクションコンポーネントを `Layout` の中に順番に並べている：Hero → About → Skills → Works → DevelopmentStyle → Services → Pricing → Contact。ver02 ではこのトップページを「AIを活用するデザイナ/フロントエンドエンジニア」の本編として再設計する（新しいセクション構成は計画書を参照）。
 - ver02 で新設するサンプル制作事例のページは `src/pages/samples/<slug>/index.astro` に **共通 `Layout` を使わない独立レイアウト** で配置する。案件ごとに全く違うテイストを出すため、本体のセマンティックトークンやダーク/ライト前提に縛らない。
+- **CSSの書き方は対象によって変える。** サンプルサイト（`src/pages/samples/`）は**素のCSS + BEM**、ポートフォリオ本体は **Tailwind** のまま。規約は [docs/coding-conventions.md](docs/coding-conventions.md) にあるので、サンプルを触る前に必ず読む。
+- **サンプルは案件ごとにフレームワークを変える。** `noto-meguri` は Astro（素のJS）、`totonou` は Astro + React、`kanaya` は Astro + Vue。対応できる範囲の広さを見せるのが目的なので、勝手に揃えない。React / Vue に着手する際は `@astrojs/react` / `@astrojs/vue` を `astro.config.mjs` に追加し、**アイランドとして使う**（ページ全体をSPAにしない）。
 - `src/layouts/Layout.astro` が `<html>` 全体を持つ共通レイアウト。GTM タグ、ダーク/ライトテーマの初期化スクリプト（`localStorage` の `theme` キーと `prefers-color-scheme` を見て `<html>` に `dark` クラスを付与）、グローバル CSS 変数（`--color-bg` 等）の定義がここに集約されている。テーマ切り替えロジックを変更する場合は必ずこのファイルを確認する。
 - カラーは Tailwind の `tailwind.config.mjs` で `bg` / `surface` / `text.main` / `text.muted` / `primary` / `accent` のセマンティックトークンとして定義され、実体は `Layout.astro` の CSS 変数（`rgb(var(--color-xxx) / <alpha-value>)`）。ライトテーマは暖色（オレンジ系）、ダークテーマは寒色（インディゴ系）。新しい色を使う際は固定の Tailwind カラー（`text-orange-500` など）ではなくセマンティックトークンを使う。
 - 料金表セクション（`Pricing.astro`）は `PricingCard` / `PricingItem` / `PricingOptionItem` / `PricingCommonTerms` の組み合わせで構成されている。`PricingCard` が共通カードラッパー（title/badge/description/note + slot）。ver02 でもこの構成を再利用し、デザイン・バナー制作の料金を追加する。
@@ -40,5 +42,7 @@ Astro + TailwindCSS で構築された、デザイナ/フロントエンドエ�
 ## Docs
 
 - [docs/ver02-renewal-plan.md](docs/ver02-renewal-plan.md) — ver02 リニューアルの計画書。**作業前に必ず読む**
+- [docs/coding-conventions.md](docs/coding-conventions.md) — マークアップ/CSSの規約（BEM）と、サンプルごとの技術スタック一覧
+- [docs/samples/](docs/samples/) — サンプル制作事例のブリーフと原稿。索引は [docs/samples/README.md](docs/samples/README.md)
 - [docs/ai-engineer-roadmap.md](docs/ai-engineer-roadmap.md) — `/ai-engineer/` ページ（AIによる業務改善・自動化）の構成計画
 - `docs/contents/` — サイト掲載文言の原稿
