@@ -753,9 +753,15 @@ const heroWidths = [760, 1140, 1600, 2000];
         margin: 0 0 20px;
       }
 
+      /* カンプのリード文は右上がりに傾いている。角度は切り出し元の各文字の
+         外接矩形の中心を最小二乗で当てて -3.5deg と出した。
+         左端は他の要素と揃えたいので、回転の軸を左端に置く。
+         右端が持ち上がるぶん、上の余白を足してレタリングとの衝突を避ける */
       .hero__lead {
-        margin: 0 0 22px;
+        margin: 14px 0 22px;
         color: rgba(255, 255, 255, 0.88);
+        transform: rotate(-3.5deg);
+        transform-origin: left center;
       }
 
       .hero__cta {
@@ -1443,6 +1449,13 @@ const heroWidths = [760, 1140, 1600, 2000];
 
         .hero__lettering {
           max-width: 280px;
+        }
+
+        /* スマホはリード文が2行に折り返す。
+           2行のかたまりを傾けると不具合に見えるので水平に戻す */
+        .hero__lead {
+          margin: 0 0 22px;
+          transform: none;
         }
 
         .hero__cta {
