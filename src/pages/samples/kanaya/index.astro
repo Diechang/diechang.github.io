@@ -1,0 +1,1296 @@
+---
+// サンプル制作事例「煎茶と甘味 かなや」
+// 架空クライアント（金沢市東山の町家を改装した日本茶の喫茶）向けの1ページサイト。
+// 共通 Layout は使わず、このページだけで完結する独立レイアウトにしている。
+// 企画・原稿は docs/samples/kanaya.md を参照。
+//
+// このサイトの目的は「来店前に知りたいことが全部ここで終わる」状態を作ること。
+// 毎日届く「営業時間は」「予約できますか」というDMをなくすのが依頼の中身なので、
+// 見た目より先に、営業状態・お品書き・場所の3つがどこにあるかを決めて組んでいる。
+import { Picture } from "astro:assets";
+
+import Menu from "../../../components/samples/kanaya/Menu.vue";
+import Hours from "../../../components/samples/kanaya/Hours.vue";
+
+// 文言とロジックを分ける。店主が直すのはこのJSONだけで済むようにしてある
+import data from "./data.json";
+
+import heroCorridor from "../../../assets/samples/kanaya/hero-corridor.jpg";
+import teaPouring from "../../../assets/samples/kanaya/tea-pouring.jpg";
+import sweetsPlate from "../../../assets/samples/kanaya/sweets-plate.jpg";
+import sweetsTatami from "../../../assets/samples/kanaya/sweets-tatami.jpg";
+import interiorCounter from "../../../assets/samples/kanaya/interior-counter.jpg";
+import exteriorMachiya from "../../../assets/samples/kanaya/exterior-machiya.jpg";
+
+const SHOP = "煎茶と甘味 かなや";
+const ADDRESS = "石川県金沢市東山1-X-X";
+
+const hours = data.hours;
+const seasons = data.seasons;
+
+// Vue島の初期表示に使う季節。ビルド時に決まる値を渡し、
+// 実際の「今の季節」はブラウザ側で上書きする（理由は Menu.vue のコメント）
+const buildMonth = new Date().getMonth() + 1;
+const initialSeason =
+  seasons.find((season) => season.months.includes(buildMonth))?.id ??
+  seasons[0].id;
+
+// 地図は初期表示を軽くするためクリックで読み込む。
+// 住所は架空（1-X-X）なので、地図はひがし茶屋街を指している
+const MAP_QUERY = "ひがし茶屋街";
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&hl=ja&z=17&output=embed`;
+const MAP_ROUTE = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP_QUERY)}`;
+
+const WEEKDAY_NAMES = ["日", "月", "火", "水", "木", "金", "土"];
+const SCHEMA_DAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+const closedLabel = hours.closedWeekdays
+  .map((day) => `${WEEKDAY_NAMES[day]}曜日`)
+  .join("・");
+const openDays = SCHEMA_DAYS.filter(
+  (_, index) => !hours.closedWeekdays.includes(index),
+);
+
+const access = [
+  { term: "住所", desc: [ADDRESS] },
+  {
+    term: "アクセス",
+    desc: ["ひがし茶屋街から徒歩3分", "北鉄バス「橋場町」から徒歩5分"],
+  },
+  {
+    term: "営業時間",
+    desc: [
+      `${hours.open}–${hours.close}（${hours.lastOrderLabel} ${hours.lastOrder}）`,
+    ],
+  },
+  { term: "定休日", desc: [closedLabel, hours.closedNote ?? ""].filter(Boolean) },
+  {
+    term: "駐車場",
+    desc: ["ございません。近隣のコインパーキングをご利用ください"],
+  },
+];
+
+// 構造化データ。喫茶なので CafeOrCoffeeShop。
+// 営業時間は data.json から組み立てる。表示とJSON-LDで時間がずれないようにするため。
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: SHOP,
+  description:
+    "金沢・東山の町家で、煎茶と季節の甘味を。築九十年の町家を改装した日本茶の喫茶です。",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "JP",
+    addressRegion: "石川県",
+    addressLocality: "金沢市",
+    streetAddress: "東山1-X-X",
+  },
+  servesCuisine: "日本茶・和菓子",
+  priceRange: "¥500〜¥1,300",
+  currenciesAccepted: "JPY",
+  acceptsReservations: false,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: openDays,
+      opens: hours.open,
+      closes: hours.close,
+    },
+  ],
+  hasMenu: {
+    "@type": "Menu",
+    hasMenuSection: data.menu.map((group) => ({
+      "@type": "MenuSection",
+      name: group.group,
+      hasMenuItem: group.items.map((item) => ({
+        "@type": "MenuItem",
+        name: item.name,
+        offers: {
+          "@type": "Offer",
+          price: item.price,
+          priceCurrency: "JPY",
+        },
+      })),
+    })),
+  },
+};
+
+// 縦位置のヒーロー。スマホでは等倍に近い幅まで出す
+/*
+ * 書き出す幅。1920pxのモニターを2倍密度で見ても耐えるところまで用意する。
+ * 原本は長辺3840pxに取り直した（淹れる手元だけ原寸が3018pxしかない）。
+ *
+ * sizes が「枠の幅」より大きいのは、object-fit: cover が横を切るため。
+ * 枠より縦長の写真は、枠の高さに合わせて拡大されてから左右を切られるので、
+ * 実際に使われる写真の幅は枠の幅より広い。
+ * パララックスで写真を枠より20%高くしているぶん、この差はさらに開く。
+ * sizes に枠の幅をそのまま書くと、ブラウザは一回り小さい版を選んで眠くなる。
+ */
+const heroWidths = [480, 760, 1040, 1440, 1800, 2207];
+const fullWidths = [960, 1440, 1920, 2560, 3200, 3840];
+const teaWidths = [960, 1440, 1920, 2560, 3018];
+const plateWidths = [760, 1280, 1920, 2560, 3200, 3840];
+const tatamiWidths = [760, 1280, 1920, 2400, 2796];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 架空クライアント向けのサンプルのため検索結果には出さない -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>煎茶と甘味 かなや｜金沢・東山の町家の日本茶喫茶</title>
+    <meta
+      name="description"
+      content="金沢・東山の町家で、煎茶と季節の甘味を。ひがし茶屋街から徒歩3分。11:00–18:00、水曜定休。お品書きと営業時間、行き方をまとめています。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline
+    ></script>
+    <script is:inline>
+      // JSが動く環境だけフェードインを有効にする。
+      // 失敗したときに本文が透明のまま残らないようにするための目印
+      document.documentElement.dataset.js = "";
+    </script>
+  </head>
+
+  <body>
+    <a class="u-visually-hidden skip-link" href="#main">本文へ移動</a>
+
+    <!-- サンプル告知。固定せず、スクロールで流れる -->
+    <div class="notice">
+      <p class="notice__text">
+        これは<strong class="notice__strong">架空クライアント向けのサンプル制作物</strong
+        >です。実在する店舗ではありません。
+        <a class="notice__link" href="/">制作者のポートフォリオへ</a>
+      </p>
+    </div>
+
+    <header class="hero">
+      <div class="hero__text">
+        <div class="hero__head">
+          <h1 class="hero__name">{SHOP}</h1>
+          {/* 「いま開いているか」は、この店に届くDMで一番多い質問。
+              暖簾の代わりに、店名のすぐ下に出す */}
+          <Hours client:load hours={hours} variant="badge" />
+        </div>
+
+        <div class="hero__body">
+          {/* 画面でいちばん大きい文字なので、ここが業態を言う。
+              1行目で建物（この店の固有性）、2行目で売っているもの。
+              読み手は「入るか次へ行くか」を決めている最中なので、
+              雰囲気より先に何の店かを置く（経緯は kanaya.md）。
+              折り返しは行成りに任せず <br> で決める */}
+          <p class="hero__catch">築九十年の町家で愉しむ<br />季節の煎茶と上生菓子</p>
+          {/* キャッチが業態を言うので、リードは誘いと距離に回す */}
+          <p class="hero__lead">
+            金沢・ひがし茶屋街から徒歩三分。<br />散策の合間に、どうぞお立ち寄りください。
+          </p>
+
+          <nav class="hero__nav" aria-label="ページ内の案内">
+            <a class="hero__link" href="#menu">お品書き</a>
+            <a class="hero__link" href="#access">アクセス・営業時間</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <Picture
+          class="hero__image"
+          src={heroCorridor}
+          formats={["avif"]}
+          fallbackFormat="webp"
+          widths={heroWidths}
+          sizes="(max-width: 900px) 100vw, 46vw"
+          alt="ガラス戸から日の差す町家の廊下。床板に光が落ちている"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 店の紹介 -->
+      <section class="band" aria-labelledby="about-title">
+        <div class="band__inner">
+          <h2 class="band__title" id="about-title">店について</h2>
+          <div class="prose u-reveal">
+            <p class="prose__text prose__text--lead">築九十年の町家です。</p>
+            <p class="prose__text">
+              一碗ずつ、湯の温度を見ながら淹れています。<br
+              />茶葉は石川・加賀の在来種を中心に、季節で替えています。
+            </p>
+            <p class="prose__text">観光の合間に、少し休んでいってください。</p>
+          </div>
+        </div>
+
+        <figure class="figure figure--full u-reveal">
+          <Picture
+            class="figure__image"
+            src={teaPouring}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={teaWidths}
+            sizes="120vw"
+            alt="朱色の急須から湯呑に煎茶を注いでいる手元"
+            loading="lazy"
+            data-parallax="up"
+          />
+        </figure>
+      </section>
+
+      <!-- お品書き。季節の切り替えと表示は Vue のアイランド -->
+      <section class="band" id="menu" aria-labelledby="menu-title">
+        <div class="band__inner">
+          <h2 class="band__title" id="menu-title">お品書き</h2>
+
+          <Menu
+            client:visible
+            groups={data.menu}
+            seasons={seasons}
+            note={data.menuNote}
+            initialSeason={initialSeason}
+            timeZone={hours.timeZone}
+          />
+        </div>
+
+        <figure class="figure figure--pair u-reveal">
+          <Picture
+            class="figure__image"
+            src={sweetsPlate}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={plateWidths}
+            sizes="(max-width: 700px) 150vw, 105vw"
+            alt="木皿に懐紙を敷き、白い上生菓子をひとつ置いたところ"
+            loading="lazy"
+            data-parallax="down"
+          />
+          <Picture
+            class="figure__image"
+            src={sweetsTatami}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={tatamiWidths}
+            sizes="(max-width: 700px) 115vw, 55vw"
+            alt="畳の上に置かれた茶碗と、小皿にのせた上生菓子"
+            loading="lazy"
+            data-parallax="up"
+          />
+        </figure>
+      </section>
+
+      <!-- 店内と席 -->
+      <section class="band" aria-labelledby="seats-title">
+        <div class="band__inner">
+          <h2 class="band__title" id="seats-title">店内と席</h2>
+          <div class="prose u-reveal">
+            <p class="prose__text">
+              カウンター4席、座敷8席。<br
+              />全席禁煙です。お手洗いは1階にございます。
+            </p>
+            <p class="prose__text">
+              予約は承っておりません。満席の場合は少しお待ちいただくことがあります。
+            </p>
+          </div>
+        </div>
+
+        <figure class="figure figure--full u-reveal">
+          <Picture
+            class="figure__image"
+            src={interiorCounter}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={fullWidths}
+            sizes="120vw"
+            alt="板の間に置かれた盆。白い急須と湯沸かしが載っている"
+            loading="lazy"
+            data-parallax="up"
+          />
+        </figure>
+      </section>
+
+      <!-- アクセス・営業時間 -->
+      <section class="band" id="access" aria-labelledby="access-title">
+        <div class="band__inner">
+          <h2 class="band__title" id="access-title">アクセス・営業時間</h2>
+
+          <Hours client:visible hours={hours} variant="detail" />
+
+          <dl class="info u-reveal">
+            {
+              access.map((row) => (
+                <div class="info__row">
+                  <dt class="info__term">{row.term}</dt>
+                  <dd class="info__desc">
+                    {row.desc.map((line) => (
+                      <span class="info__line">{line}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          {/* 地図はクリックで読み込む。初期表示に iframe を置くと、
+              Googleのスクリプトと地図タイルで数百KB増えるため */}
+          <div class="map" data-map data-src={MAP_EMBED}>
+            <button class="map__button" type="button" data-map-load>
+              <span class="map__button-label">地図を表示する</span>
+              <span class="map__button-note"
+                >押すと Google マップを読み込みます</span
+              >
+            </button>
+          </div>
+
+          <p class="band__action">
+            <a
+              class="button"
+              href={MAP_ROUTE}
+              target="_blank"
+              rel="noopener"
+              data-cta="route">ルートを調べる</a
+            >
+          </p>
+        </div>
+
+        <figure class="figure figure--full u-reveal">
+          <Picture
+            class="figure__image"
+            src={exteriorMachiya}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={fullWidths}
+            sizes="120vw"
+            alt="格子と暖簾のある町家の外観。曇りの日の柔らかい光"
+            loading="lazy"
+            data-parallax="up"
+          />
+          <figcaption class="figure__caption">
+            東山の町並み。黒い格子の建物が続きます
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Instagram導線 -->
+      <section class="band" aria-labelledby="insta-title">
+        <div class="band__inner">
+          <h2 class="band__title" id="insta-title">その日のお知らせ</h2>
+          <div class="prose u-reveal">
+            <p class="prose__text">
+              季節のお品書きと、その日の茶葉はInstagramでお知らせしています。
+            </p>
+          </div>
+          <p class="band__action">
+            <a
+              class="button button--quiet"
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener"
+              data-cta="instagram">Instagram を見る</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__name">{SHOP}</p>
+        <p class="site-footer__address">{ADDRESS}</p>
+        <p class="site-footer__note">
+          架空クライアント向けのサンプル制作物です。実在する店舗ではありません。
+          <a class="site-footer__link" href="/">制作者のポートフォリオへ</a>
+        </p>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root {
+        /* 生成りの紙に墨。差し色は抹茶と淡い朱の2色だけに絞る */
+        --paper: #f6f3ec;
+        /* 和紙の地。Geminiに生成させた1024pxのシームレスタイル。
+           512pxで敷くと、2倍密度の画面で画素が原寸に重なり、繊維がぼけない。
+           画像そのものが紙色を持っているので、敷く面に地色は重ねない */
+        --washi: url("../../../assets/samples/kanaya/washi.webp");
+        /* 沈んだ面の縁に落ちる影。紙が手前、ヒーロー・フッター・写真が奥。
+           深さを一つの値で揃えておく */
+        --sink: rgb(43 42 40 / 0.28);
+        /* 写真の窓は濃く、帯も深くする。
+           紙と同じ値（端で26階調ぶん暗くなる）だと、写真自身の濃淡に埋もれる。
+           畳の縞がもともと20〜30階調あるので、影と区別が付かない。
+           濃さを上げたうえで、影の届く幅も20px → 42px に広げ、端で38階調ぶんにした */
+        --sink-on-photo: rgb(20 19 17 / 0.36);
+        --ink: #2b2a28;
+        --ink-weak: #6e6a63;
+        --matcha: #6b7a5b;
+        --vermilion: #b4563c;
+        /* 罫は3段階。お品書きのように罫ばかりの面では、
+           全部を同じ濃さで引くと構造が平らになって区切りが読めない。
+           見出し（strong）＞ 品名と価格をつなぐリーダー（rule）＞ 行（weak）の順 */
+        --rule-strong: rgb(43 42 40 / 0.45);
+        --rule: rgb(43 42 40 / 0.18);
+        --rule-weak: rgb(43 42 40 / 0.1);
+        --measure: 680px;
+        /* お知らせ帯の高さ。スマホ幅では文言が2行になる（12px × 行間1.7 × 2 + 余白21px） */
+        --notice-h: 62px;
+        --space-section: 96px;
+      }
+
+      @media (max-width: 700px) {
+        :root {
+          --space-section: 64px;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--paper);
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Sans JP", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+        /* 横方向にはみ出す全幅画像があるので、横スクロールを止める */
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .u-visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* スクロールに応じた静かなフェードイン。
+         JSが動く環境（html[data-js]）でだけ透明にする */
+      [data-js] .u-reveal {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      [data-js] .u-reveal[data-shown] {
+        opacity: 1;
+        transform: none;
+      }
+
+      .skip-link:focus {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 10;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 8px 12px;
+        clip: auto;
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      /* サンプル告知 */
+      .notice {
+        border-bottom: 1px solid var(--rule);
+        padding: 10px 20px;
+      }
+
+      .notice__text {
+        max-width: var(--measure);
+        margin: 0 auto;
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--ink-weak);
+      }
+
+      .notice__strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .notice__link,
+      .site-footer__link {
+        color: var(--ink);
+        text-underline-offset: 0.3em;
+        text-decoration-color: var(--rule);
+      }
+
+      .notice__link:hover,
+      .site-footer__link:hover {
+        text-decoration-color: var(--ink);
+      }
+
+      /* ヒーロー。写真の上に文字を重ねず、紙の面に置く。
+         和の版面は余白が主役なので、白フチの白文字より静かになる。
+         写真と文字を分けたぶん字形で勝負する必要がないので、レタリング画像は使わず明朝のまま組む。
+         並びは「店名 → 営業状態 → キャッチ → リード → 導線 → 写真」。
+         閲覧の9割を占めるスマホで、この順なら1画面に全部入る */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        /* 和紙を敷く。本文がこの面より手前にあり、
+           ヒーローはその奥に沈んでいる、という見え方にする */
+        position: relative;
+        background-color: var(--paper);
+        background-image: var(--washi);
+        background-repeat: repeat;
+        background-size: 512px 512px;
+        /* 最初の画面にちょうど収める。お知らせ帯のぶんを引く
+           （--notice-h は帯の行数で決まる実測値。下の901px以上で1行になる） */
+        height: calc(100svh - var(--notice-h));
+        min-height: 560px;
+        padding-top: 32px;
+      }
+
+      /* 沈んだ面の下辺に落ちる影。
+         box-shadow の inset は子要素の下に描かれるので、
+         ヒーロー下端が写真になるスマホでは影が隠れてしまう。
+         擬似要素にして写真の上に重ねる。
+         広がり（spread）が負なので、影は下辺だけに出て左右と上には回らない */
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        box-shadow: inset 0 -16px 24px -16px var(--sink);
+      }
+
+      .hero__text {
+        width: 100%;
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .hero__head {
+        padding-bottom: 24px;
+      }
+
+      .hero__name {
+        margin: 0;
+        font-family: "Shippori Mincho", serif;
+        font-size: 18px;
+        font-weight: 400;
+        /* 字間を空けると最後の1文字の右にもアキが付く。
+           その分を負のマージンで戻して、左右の版面を揃える */
+        letter-spacing: 0.22em;
+        margin-right: -0.22em;
+      }
+
+      /* 残りの高さを写真が受け持つ。画面が低い端末では min-height で下限を切る */
+      .hero__media {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 180px;
+        overflow: hidden;
+      }
+
+      /* 絶対配置にして、写真の原寸に箱の高さを引っぱられないようにする。
+         箱の高さはフレックスで決まり、写真はそれに合わせて切り抜かれる */
+      .hero__image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* 原本は縦長。明るい廊下の奥を残すように上寄りで切る */
+        object-position: 50% 38%;
+      }
+
+      .hero__body {
+        padding-bottom: 32px;
+      }
+
+      .hero__catch {
+        margin: 0;
+        font-family: "Shippori Mincho", serif;
+        /* 1行目が11字あるので、これが収まる大きさに合わせる。
+           7.2vw だと375px幅で327px＝版面（335px）に8pxまで迫り、
+           360px幅では下限26pxに張り付いて余白が5pxしか残らない。
+           6.9vw／下限25pxで、360px幅でも17px残る */
+        font-size: clamp(25px, 6.9vw, 40px);
+        font-weight: 400;
+        line-height: 1.75;
+        letter-spacing: 0.1em;
+        /* 約物を詰める。いまのキャッチに読点はないが、
+           漢数字と漢字が続くので字面のばらつきを抑える意味で残す */
+        font-feature-settings: "palt" 1;
+      }
+
+      .hero__lead {
+        margin: 20px 0 0;
+        font-size: 15px;
+        color: var(--ink-weak);
+        letter-spacing: 0.04em;
+      }
+
+      .hero__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 28px;
+      }
+
+      .hero__link {
+        color: var(--ink);
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 4px;
+      }
+
+      .hero__link:hover {
+        border-bottom-color: var(--ink);
+      }
+
+      /* PC。文字を左、写真を右に置く。
+         縦位置の写真がそのまま使え、文字は紙の面に残る */
+      @media (min-width: 901px) {
+        /* お知らせ帯がこの幅では1行に収まる */
+        :root {
+          --notice-h: 42px;
+        }
+
+        .hero {
+          flex-direction: row;
+          align-items: stretch;
+          /* 画面が高いときに間延びしないよう上限を切る */
+          height: min(calc(100svh - var(--notice-h)), 880px);
+          padding-top: 0;
+        }
+
+        .hero__text {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          flex: 1 1 auto;
+          max-width: none;
+          padding: 64px clamp(40px, 6vw, 96px);
+        }
+
+        .hero__body {
+          padding-bottom: 0;
+        }
+
+        .hero__media {
+          flex: 0 0 46%;
+          min-height: 0;
+        }
+
+        .hero__image {
+          /* 原本は縦長。PCでは縦位置のまま使えるので中央で切る */
+          object-position: 50% 50%;
+        }
+      }
+
+      /* 営業状態。判定はクライアント側で行う（Hours.vue） */
+      .shop-status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 12px;
+        margin: 12px 0 0;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+
+      .shop-status--detail {
+        margin: 0 0 28px;
+      }
+
+      .shop-status__mark {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ink-weak);
+        transform: translateY(-2px);
+      }
+
+      .shop-status[data-state="open"] .shop-status__mark,
+      .shop-status[data-state="last-order"] .shop-status__mark {
+        background: var(--matcha);
+      }
+
+      .shop-status[data-state="holiday"] .shop-status__mark {
+        background: var(--vermilion);
+      }
+
+      .shop-status__headline {
+        font-weight: 500;
+      }
+
+      .shop-status__detail {
+        color: var(--ink-weak);
+        font-size: 13px;
+      }
+
+      /* セクションの共通レイアウト。区切りは罫線1本と余白だけ */
+      .band {
+        padding-top: var(--space-section);
+      }
+
+      .band__inner {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .band__title {
+        margin: 0 0 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule);
+        font-family: "Shippori Mincho", serif;
+        font-size: 15px;
+        font-weight: 400;
+        letter-spacing: 0.24em;
+        margin-right: -0.24em;
+        color: var(--ink-weak);
+      }
+
+      .band__action {
+        margin: 32px 0 0;
+      }
+
+      /* 本文 */
+      .prose__text {
+        margin: 0 0 1.6em;
+        letter-spacing: 0.03em;
+      }
+
+      .prose__text:last-child {
+        margin-bottom: 0;
+      }
+
+      .prose__text--lead {
+        font-family: "Shippori Mincho", serif;
+        font-size: 21px;
+        line-height: 1.9;
+        letter-spacing: 0.09em;
+        margin-right: -0.09em;
+      }
+
+      /* 写真。角丸と影は使わない。
+         途中の写真はパララックスで動かす。<picture> を窓にして、
+         中の <img> を窓より縦に大きくし、はみ出したぶんの中で上下させる */
+      .figure {
+        /* 窓からはみ出させる高さ。上下に半分ずつ配るので、
+           振れ幅は窓の高さの10%ずつになる。
+           JSはこの値を読まず実測から振れ幅を出すので、ここだけ直せば動きも変わる */
+        --figure-overflow: 20%;
+        margin: 56px 0 0;
+      }
+
+      /* 窓。高さはここで決め打ちする。
+         写真の自然な高さに任せると1440px幅で960pxになり、
+         画面より高くて「スクロールしても絵が変わらない」状態になるので 100vh で切る。
+         キャプションは窓の外（figure の中）に出るので、高さは figure ではなく窓に持たせる */
+      .figure picture {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        /* 横幅を明示するのが要点。
+           width を auto のままにして aspect-ratio と max-height を併せると、
+           100vh で切られた高さから横幅が逆算されて縮む
+           （1680×872の画面で、全幅のはずの写真が 872 × 1.5 = 1308px になった）。
+           width が確定していれば高さだけが切られる */
+        width: 100%;
+        max-height: 100vh;
+      }
+
+      /* 写真も紙より奥に置く。窓の上下の縁に内側の影を落とす。
+         ここも inset は img の下に描かれるので擬似要素に移す。
+         影は窓に固定で、写真だけがパララックスで動くから、
+         紙に開いた穴の向こうを写真が滑っていくように見える */
+      .figure picture::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        box-shadow:
+          inset 0 32px 32px -16px var(--sink-on-photo),
+          inset 0 -32px 32px -16px var(--sink-on-photo);
+      }
+
+      .figure--full {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+      }
+
+      .figure--full picture {
+        /* 原本は3:2 */
+        aspect-ratio: 3 / 2;
+      }
+
+      .figure--pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+      }
+
+      .figure--pair picture {
+        aspect-ratio: 3 / 4;
+      }
+
+      /* 動く側。窓より上下に出た分が、そのまま動かせる幅になる */
+      .figure__image {
+        position: relative;
+        top: calc(var(--figure-overflow) * -0.5);
+        width: 100%;
+        height: calc(100% + var(--figure-overflow));
+        object-fit: cover;
+      }
+
+      .figure__caption {
+        max-width: var(--measure);
+        margin: 12px auto 0;
+        padding: 0 20px;
+        font-size: 12px;
+        color: var(--ink-weak);
+      }
+
+      @media (max-width: 700px) {
+        .figure--pair {
+          grid-template-columns: 1fr;
+        }
+
+        .figure--pair picture {
+          aspect-ratio: 4 / 3;
+        }
+      }
+
+      /* お品書き（Menu.vue） */
+      .menu__switch {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 36px;
+      }
+
+      .menu__tab {
+        flex: 1 1 0;
+        padding: 10px 0 12px;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        background: none;
+        color: var(--ink-weak);
+        font-family: "Shippori Mincho", serif;
+        font-size: 16px;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+      }
+
+      .menu__tab[aria-selected="true"] {
+        color: var(--ink);
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .menu__tab:hover {
+        color: var(--ink);
+      }
+
+      .menu__group {
+        margin-bottom: 56px;
+      }
+
+      .menu__group:last-child {
+        margin-bottom: 0;
+      }
+
+      /* グループの頭。アキだけで分けると、下の行の罫と見分けが付かず
+         一続きの表に見える。いちばん濃い罫を見出しの下に引いて、
+         ここからが別のまとまりだと分かるようにする */
+      .menu__group-title {
+        margin: 0 0 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--rule-strong);
+        font-family: "Shippori Mincho", serif;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        color: var(--matcha);
+      }
+
+      .menu__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .menu__item {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--rule-weak);
+      }
+
+      .menu__item[hidden] {
+        display: none;
+      }
+
+      .menu__line {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .menu__name {
+        letter-spacing: 0.04em;
+      }
+
+      .menu__rule {
+        flex: 1 1 auto;
+        height: 1px;
+        background: var(--rule);
+        transform: translateY(-3px);
+      }
+
+      .menu__price {
+        /* 価格は等幅の数字で出し、行ごとに縦のラインを揃える */
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .menu__yen {
+        margin-left: 2px;
+        font-size: 13px;
+        color: var(--ink-weak);
+      }
+
+      .menu__note {
+        margin: 2px 0 0;
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--ink-weak);
+      }
+
+      /* 季節の品の札。品名の下に置くと、罫の列に埋もれて見落とす。
+         品名のすぐ後ろ、同じ行に入れて、抹茶の線と地で浮かせる */
+      .menu__tag {
+        flex: 0 0 auto;
+        padding: 2px 8px 3px;
+        /* --matcha（#6b7a5b）を薄めたもの。線は読める濃さ、地はごく薄く */
+        border: 1px solid rgb(107 122 91 / 0.5);
+        background: rgb(107 122 91 / 0.12);
+        font-size: 12px;
+        line-height: 1.6;
+        letter-spacing: 0.08em;
+        color: var(--matcha);
+        white-space: nowrap;
+      }
+
+      .menu__soldout {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--vermilion);
+      }
+
+      .menu__caution {
+        margin: 36px 0 0;
+        font-size: 13px;
+        color: var(--ink-weak);
+      }
+
+      /* アクセスの表 */
+      .info {
+        margin: 0;
+      }
+
+      .info__row {
+        display: grid;
+        grid-template-columns: 7em 1fr;
+        gap: 0 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .info__row:first-child {
+        border-top: 1px solid var(--rule);
+      }
+
+      .info__term {
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        color: var(--ink-weak);
+      }
+
+      .info__desc {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .info__line {
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        .info__row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+
+      /* 地図（クリックで読み込む） */
+      .map {
+        margin-top: 32px;
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--rule);
+      }
+
+      .map__button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .map__button-label {
+        font-family: "Shippori Mincho", serif;
+        font-size: 17px;
+        letter-spacing: 0.14em;
+        margin-right: -0.14em;
+      }
+
+      .map__button-note {
+        font-size: 12px;
+        color: var(--ink-weak);
+      }
+
+      .map__frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      @media (min-width: 701px) {
+        .map {
+          aspect-ratio: 16 / 9;
+        }
+      }
+
+      /* ボタン。面で塗らず、線で囲む */
+      .button {
+        display: inline-block;
+        padding: 14px 28px;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        font-size: 15px;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+      }
+
+      .button:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .button--quiet {
+        border-color: var(--rule);
+      }
+
+      .button--quiet:hover {
+        background: none;
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+
+      /* フッター */
+      .site-footer {
+        margin-top: var(--space-section);
+        padding: 40px 0 56px;
+        border-top: 1px solid var(--rule);
+        /* ヒーローと対になる紙。こちらも沈ませるので、影は上辺の内側 */
+        background-color: var(--paper);
+        background-image: var(--washi);
+        background-repeat: repeat;
+        background-size: 512px 512px;
+        box-shadow: inset 0 16px 24px -16px var(--sink);
+      }
+
+      .site-footer__inner {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .site-footer__name {
+        margin: 0;
+        font-family: "Shippori Mincho", serif;
+        font-size: 16px;
+        letter-spacing: 0.2em;
+        margin-right: -0.2em;
+      }
+
+      .site-footer__address {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: var(--ink-weak);
+      }
+
+      .site-footer__note {
+        margin: 24px 0 0;
+        font-size: 12px;
+        line-height: 1.8;
+        color: var(--ink-weak);
+      }
+
+      /* 動きを減らす設定を尊重する */
+      @media (prefers-reduced-motion: reduce) {
+        [data-js] .u-reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+
+    <script>
+      import gsap from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+      // スクロールに応じた静かなフェードイン。
+      // 動きを減らす設定のときは監視自体を始めない
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const targets = Array.from(
+        document.querySelectorAll<HTMLElement>(".u-reveal"),
+      );
+
+      if (reduceMotion) {
+        targets.forEach((target) => target.setAttribute("data-shown", ""));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.setAttribute("data-shown", "");
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        );
+        targets.forEach((target) => observer.observe(target));
+      }
+
+      // 途中の写真のパララックス（GSAP + ScrollTrigger）。
+      // 窓（<picture>）より写真を縦に大きくしてあるので、はみ出したぶんの中で上下させる。
+      // 全幅の写真と2枚組の右は、下にスクロールすると上へ動く（逆行）。
+      // 2枚組の左だけ向きを逆にして、並んだ2枚が互い違いに流れるようにする。
+      // 動きを減らす設定のときは何もしない（写真は窓の中央で止まったままになる）
+      const parallaxImages = Array.from(
+        document.querySelectorAll<HTMLImageElement>("[data-parallax]"),
+      );
+
+      if (!reduceMotion && parallaxImages.length > 0) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 振れ幅はCSSの --figure-overflow を読まず、実際にはみ出している高さから出す。
+        // 同じ数値をCSSとJSの両方に持つと、片方だけ直したとき窓の端に地が見える
+        const travelOf = (image: HTMLImageElement) => {
+          const frame = image.parentElement;
+          if (!frame) return 0;
+          return Math.max(0, (image.offsetHeight - frame.offsetHeight) / 2);
+        };
+
+        parallaxImages.forEach((image) => {
+          const frame = image.parentElement;
+          if (!frame) return;
+          // 下へ送るなら 1、上へ送るなら -1
+          const direction = image.dataset.parallax === "down" ? 1 : -1;
+
+          gsap.fromTo(
+            image,
+            { y: () => -direction * travelOf(image) },
+            {
+              y: () => direction * travelOf(image),
+              // 等速。スクロール量にそのまま比例させる
+              ease: "none",
+              scrollTrigger: {
+                trigger: frame,
+                // 窓が画面の下から入って、上へ抜けきるまで
+                start: "top bottom",
+                end: "bottom top",
+                // スクロール位置にそのまま追従させる
+                scrub: true,
+                // 画面の大きさが変われば振れ幅も変わる。
+                // 上の関数を測り直させるために要る
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        });
+      }
+
+      // 地図はクリックで読み込む。押されて初めて iframe を作る
+      const map = document.querySelector<HTMLElement>("[data-map]");
+      const loadButton = document.querySelector<HTMLButtonElement>("[data-map-load]");
+
+      loadButton?.addEventListener("click", () => {
+        if (!map) return;
+        const frame = document.createElement("iframe");
+        frame.className = "map__frame";
+        frame.src = map.dataset.src ?? "";
+        frame.title = "煎茶と甘味 かなや の場所（Google マップ）";
+        frame.loading = "lazy";
+        frame.referrerPolicy = "no-referrer-when-downgrade";
+        frame.allowFullscreen = true;
+        map.replaceChildren(frame);
+      });
+    </script>
+  </body>
+</html>

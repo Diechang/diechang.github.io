@@ -120,14 +120,32 @@ AI活用のメリット（スピード／パターン量産／コスト）と、
 | `totonou` | Unsplash / Pexels | 商用利用可・クレジット不要 |
 | `noto-meguri` | [ほっと石川旅ねっと 写真ライブラリー](https://www.hot-ishikawa.jp/photo/index.html)（石川県観光連盟） | 石川の紹介のPR目的に限る。**「©石川県観光連盟」のクレジット必須**。直接リンク禁止・譲渡転売禁止・一度の申込は20点まで |
 
-各ブリーフに検索キーワード・検索URL・使用候補を記載しているので、そこから選んでダウンロードし、原本を `src/assets/samples/<slug>/` に配置する（`src/` 配下はインポートしない限り `dist/` に出力されないため、原本は公開されない）。Web用の最適化画像は実装時に `public/samples/<slug>/` へ生成する。ライセンス情報は `src/assets/samples/<slug>/CREDITS.md` に記録する。
+各ブリーフに検索キーワード・検索URL・使用候補を記載しているので、そこから選んでダウンロードし、原本を `src/assets/samples/<slug>/` に配置する（`src/` 配下はインポートしない限り `dist/` に出力されないため、原本は公開されない）。Web用の最適化画像は `astro:assets` の `<Picture>` でビルド時に生成する（AVIF + WebP のみ）。`public/samples/<slug>/` は使わない。ライセンス情報は `src/assets/samples/<slug>/CREDITS.md` に記録する。
 
-**`noto-meguri` の15点は取得・配置済み**（全点を実画像で確認、横12点・縦3点）。**`totonou` の5点も取得・配置済み**（Pexels、全点を実画像で確認、顔が判別できるものはゼロ）。`kanaya` の素材は未取得で、この1案は**写真の調達が実装着手の前提条件**として残っている。
+**3案件とも取得・配置済み。** `noto-meguri` 15点（全点を実画像で確認、横12点・縦3点）、`totonou` 5点（Pexels、顔が判別できるものはゼロ）、`kanaya` 6点（Pexels、AI生成と判断したものは全て除外）。
 
 #### 素材調達にあたっての判断
 
 - **`totonou` は人物の顔写真を使わない。** フリー素材の実在の人物を架空の施術者として掲載するのは避ける（モデルリリースの範囲が保証されない）。手元・後ろ姿・俯瞰のみで構成する
+- **`kanaya` は実在の店が特定できる写真を外観に使わない。** 設定地（金沢市東山）のひがし茶屋街の写真は手に入ったが、実在の店の看板が読める。架空店舗の外観として出すと実在の店と誤認させるため、看板の出ていない町家のファサードに替えた
+- **`kanaya` はAI生成のフリー素材を除外した。** Pexels の和室検索は上位の多くがAI生成で、定型の英語説明・均一すぎるテクスチャ・新しいIDで見分けられる。カンプから写真を採らないのと同じ理由で素材にしない
 - **`noto-meguri` は架空の写真家ポートフォリオから地域の観光紹介サイトに変更した。** ほっと石川旅ねっとの写真は「石川の紹介のPR目的」限定で著作権が石川県観光連盟に帰属するため、写真家の作品として掲載すると規約の「誤解を招く行為」に抵触する。サイトの性格を変えることで規約を満たし、技術的な見せ場は維持した。詳細は [noto-meguri.md](samples/noto-meguri.md) の「0. 当初案からの変更」を参照
+
+### 4-4. カンプの作り方（`kanaya` で変更）
+
+**画像AIに白紙から構図を出させない。先にワイヤーフレームをCSSで組み、そのキャプチャを渡してカンプを出させる。**
+
+```
+1. ファーストビューのワイヤーフレームをCSSで組む（キャッチコピーは仮置き）
+2. キャプチャを画像AIに渡し、ディレクターとして文言・レタリング・背景を発注してカンプを作らせる
+3. カンプからスライスした素材を受け取り、それで本実装する
+```
+
+ととのうは手順2から始めた。AIの構図は見た目がよかったが、文字量・改行位置・写真の比率が実装と噛み合わず、組み直す際に「どの要素を採り、どれを捨てるか」を1つずつ判断することになった。**構造は人（ディレクター）が決め、言葉と絵はAIに出させる**ほうが、どちらの得意も活きる。キャッチコピーもワイヤーでは仮置きにして、文言ごと発注する。
+
+ワイヤーは `src/pages/samples/<slug>/firstview/index.astro`。`?canvas=sp` / `?canvas=pc` で実寸固定にしてキャプチャする。**公開対象ではないので、掲載前にディレクトリ名を `_firstview` にしてビルドから外す。** 手順と発注書の書き方は [samples/README.md](samples/README.md) の「カンプの作り方」、実例は [samples/kanaya.md](samples/kanaya.md)。
+
+この流れ自体が**AIの使い方の見せどころ**でもある。「AIに丸投げしていない／AIに任せる範囲を決めている」ことが工程として残る。
 
 ---
 
@@ -202,16 +220,16 @@ ver02 の基点である `main`（`v1.0`）には以下がすでに入ってい�
 1. ~~本計画の合意~~ **完了**
 2. ~~サンプル案件の選定と写真素材の調達方法の決定~~ **完了**
 3. ~~選定した案件のブリーフ・原稿の執筆~~ **完了**（[docs/samples/](samples/)）
-4. **写真素材の調達**
+4. ~~**写真素材の調達**~~ **完了**
    - `noto-meguri`：**完了**（15点を `src/assets/samples/noto-meguri/` に配置済み）
    - `totonou`：**完了**（5点を `src/assets/samples/totonou/` に配置済み。Pexels。顔なしの構図のみ。[CREDITS.md](../src/assets/samples/totonou/CREDITS.md)）
-   - `kanaya`：ブリーフの検索キーワードから Unsplash / Pexels で選定する ← 残り
-5. **サンプルサイトの制作**（デザイン設計 → 実装 → `/samples/<slug>/` に配置）
+   - `kanaya`：**完了**（6点を `src/assets/samples/kanaya/` に配置済み。Pexels。[CREDITS.md](../src/assets/samples/kanaya/CREDITS.md)）
+5. ~~**サンプルサイトの制作**（デザイン設計 → 実装 → `/samples/<slug>/` に配置）~~ **完了（3案件）**
    - `noto-meguri`：**完了**（[src/pages/samples/noto-meguri/index.astro](../src/pages/samples/noto-meguri/index.astro)）。Astro（素のJS）+ CSS (BEM)
    - `totonou`：**完了**（[src/pages/samples/totonou/index.astro](../src/pages/samples/totonou/index.astro)）。Astro + React + CSS (BEM)
-   - `kanaya`：Astro + Vue。写真の調達後に着手 ← 次はここ
+   - `kanaya`：**完了**（[src/pages/samples/kanaya/index.astro](../src/pages/samples/kanaya/index.astro)）。Astro + Vue + CSS (BEM)
    - 規約とスタックの一覧は [docs/coding-conventions.md](coding-conventions.md)
-6. バナーの制作（SVG設計 → PNG書き出し → `public/samples/banners/`）
+6. バナーの制作（SVG設計 → PNG書き出し → `public/samples/banners/`） ← 次はここ
 7. トップページ（`/`）の実装：Hero・AI活用プロセス・制作事例・以降のセクション
    - 制作事例のカードには**各サンプルの技術スタックを明記する**（例：「Astro / CSS (BEM) / ライトボックス」）。実績が出せないぶん、案件ごとに違うスタックで作れることを見せる
 8. 料金表の更新（デザイン・バナー制作の料金を追加）
