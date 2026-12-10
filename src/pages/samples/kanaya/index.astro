@@ -249,6 +249,9 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
             loading="lazy"
             data-parallax="up"
           />
+          <figcaption class="figure__caption">
+            煎茶の一碗。湯の温度はお茶に合わせて変えています
+          </figcaption>
         </figure>
       </section>
 
@@ -267,30 +270,43 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
           />
         </div>
 
-        <figure class="figure figure--pair u-reveal">
-          <Picture
-            class="figure__image"
-            src={sweetsPlate}
-            formats={["avif"]}
-            fallbackFormat="webp"
-            widths={plateWidths}
-            sizes="(max-width: 700px) 150vw, 105vw"
-            alt="木皿に懐紙を敷き、白い上生菓子をひとつ置いたところ"
-            loading="lazy"
-            data-parallax="down"
-          />
-          <Picture
-            class="figure__image"
-            src={sweetsTatami}
-            formats={["avif"]}
-            fallbackFormat="webp"
-            widths={tatamiWidths}
-            sizes="(max-width: 700px) 115vw, 55vw"
-            alt="畳の上に置かれた茶碗と、小皿にのせた上生菓子"
-            loading="lazy"
-            data-parallax="up"
-          />
-        </figure>
+        {/* 2枚組はキャプションを写真ごとに持たせたいので、
+            figcaption を1つしか置けない figure を内側に分ける。
+            外側は並べるだけの器なので div */}
+        <div class="figure figure--pair u-reveal">
+          <figure class="figure__item">
+            <Picture
+              class="figure__image"
+              src={sweetsPlate}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={plateWidths}
+              sizes="(max-width: 700px) 150vw, 105vw"
+              alt="木皿に懐紙を敷き、白い上生菓子をひとつ置いたところ"
+              loading="lazy"
+              data-parallax="down"
+            />
+            <figcaption class="figure__caption">
+              本日の上生菓子。お茶と一緒にも、甘味だけでも
+            </figcaption>
+          </figure>
+          <figure class="figure__item">
+            <Picture
+              class="figure__image"
+              src={sweetsTatami}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={tatamiWidths}
+              sizes="(max-width: 700px) 115vw, 55vw"
+              alt="畳の上に置かれた茶碗と、小皿にのせた上生菓子"
+              loading="lazy"
+              data-parallax="up"
+            />
+            <figcaption class="figure__caption">
+              座敷の席。畳に座って、ゆっくりお過ごしください
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- 店内と席 -->
@@ -320,6 +336,9 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
             loading="lazy"
             data-parallax="up"
           />
+          <figcaption class="figure__caption">
+            カウンターの席。淹れる手元が見えます
+          </figcaption>
         </figure>
       </section>
 
@@ -432,7 +451,7 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
         /* 写真の窓は濃く、帯も深くする。
            紙と同じ値（端で26階調ぶん暗くなる）だと、写真自身の濃淡に埋もれる。
            畳の縞がもともと20〜30階調あるので、影と区別が付かない。
-           濃さを上げたうえで、影の届く幅も20px → 42px に広げ、端で38階調ぶんにした */
+           濃さを上げたうえで、影の届く幅も20px → 27px に広げ、端で32階調ぶんにした */
         --sink-on-photo: rgb(20 19 17 / 0.36);
         --ink: #2b2a28;
         --ink-weak: #6e6a63;
@@ -843,11 +862,12 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
         z-index: 1;
         pointer-events: none;
         box-shadow:
-          inset 0 32px 32px -16px var(--sink-on-photo),
-          inset 0 -32px 32px -16px var(--sink-on-photo);
+          inset 0 24px 24px -16px var(--sink-on-photo),
+          inset 0 -24px 24px -16px var(--sink-on-photo);
       }
 
       .figure--full {
+        position: relative;
         width: 100vw;
         margin-left: calc(50% - 50vw);
       }
@@ -878,15 +898,139 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
         object-fit: cover;
       }
 
+      /* 2枚組の中の1枚。figure の既定の左右マージンを消す。
+         キャプションを重ねる基準にもなる */
+      .figure__item {
+        position: relative;
+        margin: 0;
+      }
+
+      /* キャプションは写真の上に重ねる。
+         図の外に出すと、紙の面に細い説明文が並ぶだけになって、
+         どの写真の話なのかが目で結びつかない */
       .figure__caption {
-        max-width: var(--measure);
-        margin: 12px auto 0;
-        padding: 0 20px;
-        font-size: 12px;
-        color: var(--ink-weak);
+        position: absolute;
+        z-index: 2;
+        margin: 0;
+        font-family: "Shippori Mincho", serif;
+        /* 各節のリード文と同じ大きさ。写真に重ねる言葉は、
+           添え物として細くするより、置かれた一文として読ませる */
+        font-size: 21px;
+        line-height: 1.9;
+        letter-spacing: 0.09em;
+        color: var(--paper);
+        /* 下の影で地は作るので、ここは輪郭を締めるだけ */
+        text-shadow: 0 1px 3px rgb(20 19 17 / 0.5);
+      }
+
+      /* 字を置く側だけ、写真を沈ませる。
+         白い字に影を付けただけでは足りなかった。
+         背景の明るい側で比が 1.25:1 しかなく、
+         大きめの文字の目安（3:1）に遠く届かない。
+         四角い帯を敷くと面が切れるので、絵の階調として落とす */
+      .figure--full::before,
+      .figure__item::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* 全幅は右下から。字の位置に合わせて中心を寄せている */
+      .figure--full::before {
+        background: radial-gradient(
+          115% 85% at 76% 72%,
+          rgb(20 19 17 / 0.62) 0%,
+          rgb(20 19 17 / 0.36) 42%,
+          rgb(20 19 17 / 0) 76%
+        );
+      }
+
+      /* 2枚組は下から。字が中央下にあるので左右に振らない */
+      .figure__item::before {
+        background: linear-gradient(
+          to top,
+          rgb(20 19 17 / 0.66) 0%,
+          rgb(20 19 17 / 0.34) 20%,
+          rgb(20 19 17 / 0) 44%
+        );
+      }
+
+      /* 全幅の写真は中央より右下。
+         ちょうど中央だと主題に重なるので、空いている側へ寄せる */
+      .figure--full .figure__caption {
+        left: 52%;
+        right: 5%;
+        top: 56%;
+      }
+
+      /* 2枚組は中央下。枠が狭く、横に逃がす余地がない */
+      .figure--pair .figure__caption {
+        left: 0;
+        right: 0;
+        bottom: 7%;
+        padding: 0 24px;
+        text-align: center;
+      }
+
+      /* キャプションは写真から遅れて、ぼけが晴れながら浮かび上がる。
+         写真と同時に出すと、絵を見る前に文字へ目が行ってしまう。
+         ずらすのは 0.4 秒。間を空けすぎると、見終わって
+         視線が次へ動いたあとに出てきて、気づかれない。
+
+         動かす量は 10px しかない。それ以上動かすと
+         「流れ込んでくる」動きになり、静かな面と合わない。
+         代わりに時間を 1.2 秒と長めに取って、ゆっくり揺らめかせる */
+      [data-js] .figure__caption {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(5px);
+        transition:
+          opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s,
+          transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s,
+          filter 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s;
+      }
+
+      [data-js] .figure[data-shown] .figure__caption {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+      }
+
+      /* 2枚組は右を少し遅らせる。同時に出すと2つで1枚の帯に見えて、
+         別々の写真だという区切りが消える */
+      [data-js] .figure--pair .figure__item:nth-child(2) .figure__caption {
+        transition-delay: 0.62s;
       }
 
       @media (max-width: 700px) {
+        /* 右下に寄せると、残り4割の幅に21pxの明朝が入らない。
+           置き場所も大きさも、画面の狭い側に合わせて作り直す */
+        .figure__caption {
+          font-size: 16px;
+          letter-spacing: 0.06em;
+        }
+
+        .figure--full .figure__caption {
+          left: 0;
+          right: 0;
+          top: auto;
+          bottom: 7%;
+          padding: 0 24px;
+          text-align: center;
+        }
+
+        /* 字が下中央に移るので、沈める側も下からに差し替える */
+        .figure--full::before {
+          background: linear-gradient(
+            to top,
+            rgb(20 19 17 / 0.66) 0%,
+            rgb(20 19 17 / 0.34) 20%,
+            rgb(20 19 17 / 0) 44%
+          );
+        }
+
         .figure--pair {
           grid-template-columns: 1fr;
         }
@@ -1181,9 +1325,11 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
 
       /* 動きを減らす設定を尊重する */
       @media (prefers-reduced-motion: reduce) {
-        [data-js] .u-reveal {
+        [data-js] .u-reveal,
+        [data-js] .figure__caption {
           opacity: 1;
           transform: none;
+          filter: none;
           transition: none;
         }
 
