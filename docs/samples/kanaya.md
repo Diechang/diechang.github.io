@@ -723,8 +723,8 @@ AVIFが効いていて、3840px版でも33〜77KBに収まる。例外は外観�
 
 | 項目 | 内容 |
 |---|---|
-| ページ | [src/pages/samples/kanaya/firstview/index.astro](../../src/pages/samples/kanaya/firstview/index.astro) |
-| URL | `/samples/kanaya/firstview/`（`?canvas=sp` / `?canvas=pc` で実寸固定） |
+| ページ | [src/pages/samples/kanaya/_firstview/index.astro](../../src/pages/samples/kanaya/_firstview/index.astro) |
+| URL | **いまは開けない。**`_firstview` に改名済みで、Astro は先頭が `_` のディレクトリを dev でもルーティングしない。撮り直すときは一時的に `firstview` に戻し、`/samples/kanaya/firstview/?canvas=sp`（`pc`）を開く |
 | キャプチャ | [comps/kanaya-wire-sp-01.png](comps/kanaya-wire-sp-01.png)（1125×2436＝375×812の3倍）／ [comps/kanaya-wire-pc-01.png](comps/kanaya-wire-pc-01.png)（2880×1800＝1440×900の2倍） |
 | 撮り方 | ヘッドレスChrome（後述）。ブラウザのプレビューペインからのスクリーンショットは**ペインの幅が上限**で、740px程度までしか出ない |
 
