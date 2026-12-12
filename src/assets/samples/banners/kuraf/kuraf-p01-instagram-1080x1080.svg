@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<rect width="100%" height="100%" fill="#103e40"/>
+<g transform="translate(540 110) scale(1.15)">
+<g fill="#fff4db">
+<circle cy="-48" r="8"/>
+<path d="M-36 -30 Q0 -56 36 -30Z M-36 -25 Q-67 14 -36 42 H36 Q67 14 36 -25Z M-43 -7 Q-58 -10 -69 -29 H-90 Q-80 -23 -74 -5 Q-64 22 -42 27Z"/>
+<path d="M42 -10 C95 -50 88 26 42 25" stroke="#fff4db" stroke-width="10" fill="none"/>
+</g>
+</g>
+<g transform="translate(540 119.2) scale(0.5405)">
+<path transform="rotate(0)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+<g transform="translate(205 116) scale(1.4)">
+<g transform="scale(1 1)" fill="#94c4b5">
+<path d="M0 0 Q68 -34 135 0" fill="none" stroke="#94c4b5" stroke-width="3"/>
+<g transform="translate(20 -8) rotate(-18)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<g transform="translate(55 -16) rotate(-4)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<g transform="translate(90 -15) rotate(10)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<g transform="translate(123 -6) rotate(24)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<circle cx="140" r="8" fill="#ffae80"/>
+</g>
+</g>
+<g transform="translate(125 106) scale(0.83)">
+<path transform="rotate(0)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+<g transform="translate(875 116) scale(1.4)">
+<g transform="scale(-1 1)" fill="#94c4b5">
+<path d="M0 0 Q68 -34 135 0" fill="none" stroke="#94c4b5" stroke-width="3"/>
+<g transform="translate(20 -8) rotate(-18)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<g transform="translate(55 -16) rotate(-4)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<g transform="translate(90 -15) rotate(10)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<g transform="translate(123 -6) rotate(24)">
+<path d="M0 0Q-6 -30 -33 -27Q-28 -4 0 0 M0 0Q-6 30 -33 27Q-28 4 0 0"/>
+</g>
+<circle cx="140" r="8" fill="#ffae80"/>
+</g>
+</g>
+<g transform="translate(955 106) scale(0.83)">
+<path transform="rotate(0)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+<text x="545" y="275" font-family="Times New Roman" font-size="102" font-weight="400" letter-spacing="8" fill="#fff4db" text-anchor="middle">WINTER SALE</text>
+<text x="151" y="522" font-family="Hiragino Sans" font-size="60" font-weight="700" letter-spacing="0" fill="#ffae80" text-anchor="middle">最大</text>
+<text x="480" y="658" font-family="Times New Roman" font-size="500" font-weight="700" letter-spacing="-14" fill="#ffae80" text-anchor="middle">50</text>
+<text x="856" y="526" font-family="Times New Roman" font-size="209" font-weight="700" letter-spacing="0" fill="#ffae80" text-anchor="middle">%</text>
+<text x="858" y="651" font-family="Times New Roman" font-size="111" font-weight="700" letter-spacing="0" fill="#ffae80" text-anchor="middle">OFF</text>
+<text x="540" y="770" font-family="Hiragino Sans" font-size="54" font-weight="600" letter-spacing="0" fill="#fff4db" text-anchor="middle">12/26(土) 12:00 — 1/7(木) 23:59</text>
+<text x="324" y="905" font-family="Times New Roman" font-size="103" font-weight="700" letter-spacing="0" fill="#fff4db" text-anchor="middle">kuraf</text>
+<text x="727" y="898" font-family="Hiragino Sans" font-size="51" font-weight="500" letter-spacing="4" fill="#fff4db" text-anchor="middle">暮らしの道具店</text>
+<rect y="961" width="1080" height="119" fill="#ffae80"/>
+<text x="540" y="1040" font-family="Hiragino Sans" font-size="52" font-weight="700" letter-spacing="3" fill="#103e40" text-anchor="middle">5,000円以上 送料無料</text>
+<g transform="translate(159 1021) scale(0.55)">
+<path transform="rotate(0)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+<g transform="translate(921 1021) scale(0.55)">
+<path transform="rotate(0)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#103e40" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+</svg>

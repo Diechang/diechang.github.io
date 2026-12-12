@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="40" viewBox="0 0 218 40" role="img" aria-label="nanairo">
+  <g fill="none" stroke="#2E2E30" stroke-width="3.7" stroke-linecap="square">
+    <path d="M3 37V12m0 13c0-17 23-21 23-3v15"/>
+    <ellipse cx="48" cy="25" rx="13" ry="12"/>
+    <path d="M61 13v24m11 0V12m0 13c0-17 23-21 23-3v15"/>
+    <ellipse cx="117" cy="25" rx="13" ry="12"/>
+    <path d="M130 13v24m12-24v24m12 0V12m0 13c1-10 9-14 17-13"/>
+    <ellipse cx="194" cy="25" rx="17" ry="12"/>
+  </g>
+  <circle cx="142" cy="5" r="2.7" fill="#2E2E30"/>
+</svg>
