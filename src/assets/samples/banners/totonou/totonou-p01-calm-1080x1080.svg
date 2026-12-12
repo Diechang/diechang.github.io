@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<style>
+text{font-family:"Hiragino Mincho ProN";font-weight:600;fill:#3d2f26}
+.h{font-feature-settings:"palt"}
+.was{text-decoration:line-through;text-decoration-thickness:4px}
+</style>
+<defs><linearGradient id="veil" x2="0" y2="1"><stop offset="0" stop-color="#f4e9df" stop-opacity="0"/><stop offset=".5" stop-color="#f4e9df"/></linearGradient></defs>
+<image href="art-p01-calm.jpg" width="1080" height="1080"/>
+<rect y="600" width="1080" height="480" fill="url(#veil)"/>
+<!-- 見出し -->
+<text x="66" y="116" font-size="46">肩と腰が重い日に</text>
+<text class="h" font-size="106"><tspan x="62" y="258">家で受ける</tspan><tspan x="62" y="398">整体の60分</tspan></text>
+<!-- 出張無料の印 -->
+<circle cx="186" cy="576" r="122" fill="#5f6b3c"/>
+<path d="M104 576 H268" stroke="#f7efe4" stroke-width="2"/>
+<text font-size="46" text-anchor="middle" style="fill:#fffaf2"><tspan x="186" y="556">金沢市内</tspan><tspan x="186" y="630">出張無料</tspan></text>
+<!-- 価格 -->
+<text x="66" y="846" font-size="52">初回60分</text>
+<text x="322" y="846" font-size="54" style="fill:#75665a" class="was">5,500円</text>
+<path d="M544 828 H594 M580 814 L595 828 L580 842" fill="none" stroke="#3d2f26" stroke-width="3"/>
+<text x="618" y="850" font-size="126" style="fill:#8e2a1c" letter-spacing="-3">3,850<tspan font-size="64">円</tspan></text>
+<path d="M66 886 H1014" stroke="#b7a08a" stroke-width="2"/>
+<!-- 足元 -->
+<text x="66" y="952" font-size="46">ご自宅・オフィスで受けられる整体</text>
+<text x="66" y="1032" font-size="60">ととのう整体</text>
+<rect x="586" y="972" width="428" height="84" rx="4" fill="#3d2f26"/>
+<text x="782" y="1031" font-size="48" style="fill:#fffaf2" text-anchor="middle">予約・相談する</text>
+<path d="M966 1002 l12 12 -12 12" fill="none" stroke="#fffaf2" stroke-width="4"/>
+</svg>
