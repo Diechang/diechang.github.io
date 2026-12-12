@@ -37,6 +37,8 @@ Astro + TailwindCSS で構築された、デザイナ/フロントエンドエ�
 - カラーは Tailwind の `tailwind.config.mjs` で `bg` / `surface` / `text.main` / `text.muted` / `primary` / `accent` のセマンティックトークンとして定義され、実体は `Layout.astro` の CSS 変数（`rgb(var(--color-xxx) / <alpha-value>)`）。ライトテーマは暖色（オレンジ系）、ダークテーマは寒色（インディゴ系）。新しい色を使う際は固定の Tailwind カラー（`text-orange-500` など）ではなくセマンティックトークンを使う。
 - 料金表セクション（`Pricing.astro`）は `PricingCard` / `PricingItem` / `PricingOptionItem` / `PricingCommonTerms` の組み合わせで構成されている。`PricingCard` が共通カードラッパー（title/badge/description/note + slot）。ver02 でもこの構成を再利用し、デザイン・バナー制作の料金を追加する。
 - `Card.astro` は Works などで使う汎用カードコンポーネント。
+- **バナーの制作は [docs/samples/banners.md](docs/samples/banners.md) に従う。着手前に「制作状況」を必ず読む。** デザインを作らせる側（生成AI）に渡すのは**発注シートだけ**で、配色のカラーコード・書体名・レイアウトは渡さない（渡した結果、指定以上のものが何も出てこない案が返ってきた記録がある）。制作方式は3層（版面ごと生成／素材だけ生成／生成しない）で、セットごとにどれを選ぶかは決めてある。
+- **Claude Code には画像生成がないので、生成が要るセットは単独で完成できない。** セット1（ととのう）・2（ミナモ）・8（六灯）が該当する。**生成の工程だけ Codex CLI（`codex`。導入済み）か ChatGPT 側に出し、SVGの組版・検収・記録はこちらでやる。** 出すときも渡すのは発注シートだけ。セット3の修正・4・5・7は生成が不要で、こちらだけで完結する。
 - `docs/contents/` にサイトの掲載文言の原稿を日本語で管理している。`content.md` が自己紹介・スキルセット等の本文原稿、`pricing.md` が料金表の原稿。コンポーネント内のテキストを変更する際はこれらの原稿との整合性も確認する。なお両原稿は ver01 時点の内容なので、ver02 の文言確定に合わせて更新が必要。
 
 ## Docs
@@ -44,5 +46,6 @@ Astro + TailwindCSS で構築された、デザイナ/フロントエンドエ�
 - [docs/ver02-renewal-plan.md](docs/ver02-renewal-plan.md) — ver02 リニューアルの計画書。**作業前に必ず読む**
 - [docs/coding-conventions.md](docs/coding-conventions.md) — マークアップ/CSSの規約（BEM）と、サンプルごとの技術スタック一覧
 - [docs/samples/](docs/samples/) — サンプル制作事例のブリーフと原稿。索引は [docs/samples/README.md](docs/samples/README.md)
+- [docs/samples/banners.md](docs/samples/banners.md) — バナー8セットの発注シート、制作方式の3層、制作状況。**バナーを触る前に必ず読む**
 - [docs/ai-engineer-roadmap.md](docs/ai-engineer-roadmap.md) — `/ai-engineer/` ページ（AIによる業務改善・自動化）の構成計画
 - `docs/contents/` — サイト掲載文言の原稿
