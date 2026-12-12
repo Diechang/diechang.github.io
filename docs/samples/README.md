@@ -178,7 +178,7 @@ public/samples/banners/<slug>/      バナーの書き出し画像
 | `noto-meguri` | **取得済み・確定（15点）**。全点を実画像で確認済み。横12点・縦3点。[CREDITS.md](../../src/assets/samples/noto-meguri/CREDITS.md) に一覧と差し替えの経緯 |
 | `kanaya` | **取得済み・確定（写真6点＋和紙のテクスチャ1点）**。全点を実画像で確認済み。写真はPexelsで、AI生成と判断したものは全て除外。和紙だけは素材サイトに無かったので生成させている。**原本は長辺3840px**（2400pxではPCで眠かった）。[CREDITS.md](../../src/assets/samples/kanaya/CREDITS.md) に一覧と、外したものの理由 |
 | `totonou` | **取得済み・確定（5点）**。全点を実画像で確認済み。顔が判別できるものはゼロ。[CREDITS.md](../../src/assets/samples/totonou/CREDITS.md) に一覧と選定理由 |
-| バナー `minamo` | **実写4点は取得済みだが、生成でやり直す。** 実写版と[その出典](../../src/assets/samples/banners/minamo/CREDITS.md)は比較用に残す |
+| バナー `minamo` | **未着手（生成で用意する）。** 実写4点と出典の記録は `de5f84d` まで入っていたが、やり直しのため削除した |
 | バナー `rokuto` | **未着手。** 生成で用意する。フリー素材の取得は不要 |
 
 ## 実装状況
