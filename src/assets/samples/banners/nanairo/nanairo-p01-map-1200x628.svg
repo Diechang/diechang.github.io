@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628">
+<style>@font-face{font-family:Jost;src:url("Jost.ttf");font-weight:100 900}text{font-feature-settings:"lnum"}</style>
+<rect x="0" y="0" width="1200" height="628" fill="#2E2E30"/>
+<svg x="880" y="110" width="320" height="408" viewBox="0 0 300 600" preserveAspectRatio="none"><path d="M20 -5C20 130.5 150 174 150 290S5 460.5 5 605M42 -5C42 130.5 157.33333333333334 174 157.33333333333334 290S28.333333333333332 460.5 28.333333333333332 605M64 -5C64 130.5 164.66666666666666 174 164.66666666666666 290S51.666666666666664 460.5 51.666666666666664 605M86 -5C86 130.5 172 174 172 290S75 460.5 75 605M108 -5C108 130.5 179.33333333333334 174 179.33333333333334 290S98.33333333333333 460.5 98.33333333333333 605M130 -5C130 130.5 186.66666666666666 174 186.66666666666666 290S121.66666666666666 460.5 121.66666666666666 605M152 -5C152 130.5 194 174 194 290S145 460.5 145 605M174 -5C174 130.5 201.33333333333334 174 201.33333333333334 290S168.33333333333334 460.5 168.33333333333334 605M196 -5C196 130.5 208.66666666666666 174 208.66666666666666 290S191.66666666666666 460.5 191.66666666666666 605M218 -5C218 130.5 216 174 216 290S215 460.5 215 605M240 -5C240 130.5 223.33333333333331 174 223.33333333333331 290S238.33333333333331 460.5 238.33333333333331 605M262 -5C262 130.5 230.66666666666666 174 230.66666666666666 290S261.66666666666663 460.5 261.66666666666663 605M284 -5C284 130.5 238 174 238 290S285 460.5 285 605M306 -5C306 130.5 245.33333333333334 174 245.33333333333334 290S308.33333333333337 460.5 308.33333333333337 605M328 -5C328 130.5 252.66666666666669 174 252.66666666666669 290S331.6666666666667 460.5 331.6666666666667 605M350 -5C350 130.5 260 174 260 290S355 460.5 355 605" fill="none" stroke="#D9C9B6" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+<rect x="0" y="0" width="1200" height="110" fill="#D9C9B6"/>
+<svg x="56" y="29" width="283.4" height="52" viewBox="0 0 218 40">
+  <g fill="none" stroke="#2E2E30" stroke-width="3.7" stroke-linecap="square">
+    <path d="M3 37V12m0 13c0-17 23-21 23-3v15"/>
+    <ellipse cx="48" cy="25" rx="13" ry="12"/>
+    <path d="M61 13v24m11 0V12m0 13c0-17 23-21 23-3v15"/>
+    <ellipse cx="117" cy="25" rx="13" ry="12"/>
+    <path d="M130 13v24m12-24v24m12 0V12m0 13c1-10 9-14 17-13"/>
+    <ellipse cx="194" cy="25" rx="17" ry="12"/>
+  </g>
+  <circle cx="142" cy="5" r="2.7" fill="#2E2E30"/>
+</svg>
+<text x="1144" y="75" font-family="Jost, 'Noto Sans JP'" font-size="54" font-weight="700" fill="#2E2E30" text-anchor="end" letter-spacing="0">平日限定クーポン</text>
+<text x="56" y="186" font-family="Jost, 'Noto Sans JP'" font-size="52" font-weight="500" fill="#FFFFFF" text-anchor="start" letter-spacing="0">カット＋トリートメント</text>
+<text x="54" y="372" font-family="Jost, 'Noto Sans JP'" font-size="214" font-weight="500" fill="#FFFFFF" text-anchor="start" letter-spacing="-5">4,950<tspan dx="10" font-size="68" letter-spacing="0">円</tspan></text>
+<text x="720" y="296" font-family="Jost, 'Noto Sans JP'" font-size="48" font-weight="400" fill="#D9C9B6" text-anchor="start" letter-spacing="0">通常</text>
+<text x="720" y="366" font-family="Jost, 'Noto Sans JP'" font-size="60" font-weight="400" fill="#D9C9B6" text-anchor="start" letter-spacing="0"><tspan text-decoration="line-through">6,600円</tspan></text>
+<text x="56" y="474" font-family="Jost, 'Noto Sans JP'" font-size="52" font-weight="500" fill="#D9C9B6" text-anchor="start" letter-spacing="0">月〜木 10:00–15:00 ご来店の方</text>
+<rect x="0" y="518" width="1200" height="110" fill="#D9C9B6"/>
+<text x="56" y="591" font-family="Jost, 'Noto Sans JP'" font-size="48" font-weight="500" fill="#2E2E30" text-anchor="start" letter-spacing="0">ナナイロ 金沢駅西店</text>
+<text x="1144" y="591" font-family="Jost, 'Noto Sans JP'" font-size="48" font-weight="400" fill="#2E2E30" text-anchor="end" letter-spacing="0">金沢市広岡</text>
+</svg>
