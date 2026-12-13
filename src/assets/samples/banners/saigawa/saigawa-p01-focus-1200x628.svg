@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628">
+<rect x="0" y="0" width="1200" height="628" fill="#FFBE0B" />
+<rect x="0" y="592" width="1200" height="36" fill="#17201D" />
+<rect x="0" y="510" width="900" height="34" fill="#17201D" />
+<g transform="translate(886 592) scale(1.02)"><path d="M0 -400H196Q226 -400 236 -372L276 -214Q282 -196 282 -176V-62H0Z" fill="#0B5F46" /><path d="M56 -372H186Q204 -372 210 -354L246 -216H56Z" fill="#CFE3E4" /><path d="M120 -372H150L92 -216H62Z" fill="#FFFFFF" opacity=".55"/><path d="M32 -386V-70M222 -216H32M250 -216V-70" fill="none" stroke="#084735" stroke-width="5"/><rect x="150" y="-213" width="34" height="9" fill="#C9CFCC" rx="4"/><path d="M232 -340H270V-250H256V-328H232Z" fill="#17201D" /><rect x="246" y="-160" width="40" height="34" fill="#FFF3C4" rx="6"/><rect x="0" y="-84" width="292" height="34" fill="#17201D" rx="5"/></g>
+<rect x="-20" y="34" width="898" height="484" fill="#FFFFFF" />
+<rect x="-20" y="420" width="898" height="98" fill="#0B5F46" />
+<rect x="-20" y="34" width="898" height="12" fill="#C9CFCC" />
+<rect x="866" y="34" width="12" height="484" fill="#C9CFCC" />
+<rect x="88.36" y="26" width="34" height="10" fill="#F08A00" rx="3"/>
+<rect x="422" y="26" width="34" height="10" fill="#F08A00" rx="3"/>
+<rect x="755.64" y="26" width="34" height="10" fill="#F08A00" rx="3"/>
+<circle cx="170" cy="558" r="48" fill="#17201D"/><circle cx="170" cy="558" r="26.880000000000003" fill="#C9CFCC"/><circle cx="170" cy="558" r="9.600000000000001" fill="#17201D"/><circle cx="188.24" cy="558" r="2.88" fill="#17201D"/><circle cx="179.12" cy="573.7963033650282" r="2.88" fill="#17201D"/><circle cx="160.88" cy="573.7963033650282" r="2.88" fill="#17201D"/><circle cx="151.76" cy="558" r="2.88" fill="#17201D"/><circle cx="160.88" cy="542.2036966349718" r="2.88" fill="#17201D"/><circle cx="179.12" cy="542.2036966349718" r="2.88" fill="#17201D"/>
+<circle cx="1010" cy="558" r="48" fill="#17201D"/><circle cx="1010" cy="558" r="26.880000000000003" fill="#C9CFCC"/><circle cx="1010" cy="558" r="9.600000000000001" fill="#17201D"/><circle cx="1028.24" cy="558" r="2.88" fill="#17201D"/><circle cx="1019.12" cy="573.7963033650282" r="2.88" fill="#17201D"/><circle cx="1000.88" cy="573.7963033650282" r="2.88" fill="#17201D"/><circle cx="991.76" cy="558" r="2.88" fill="#17201D"/><circle cx="1000.88" cy="542.2036966349718" r="2.88" fill="#17201D"/><circle cx="1019.12" cy="542.2036966349718" r="2.88" fill="#17201D"/>
+<text x="32" y="190" font-family="'Hiragino Kaku Gothic StdN'" font-size="146" font-weight="800" fill="#17201D" text-anchor="start" letter-spacing="-3" >長距離<tspan font-size="78" dx="4">を走らない</tspan></text>
+<text x="36" y="290" font-family="'Hiragino Kaku Gothic StdN'" font-size="80" font-weight="800" fill="#17201D" text-anchor="start" letter-spacing="0" >4tドライバー募集</text>
+<text x="36" y="392" font-family="'Hiragino Kaku Gothic StdN'" font-size="86" font-weight="800" fill="#0B5F46" text-anchor="start" letter-spacing="0" ><tspan font-size="56" dx="0">月給</tspan><tspan font-size="86" dx="14">26</tspan><tspan font-size="56" dx="4">万円</tspan><tspan font-size="56" dx="0">〜</tspan><tspan font-size="86" dx="0">32</tspan><tspan font-size="56" dx="4">万円</tspan></text>
+<text x="36" y="483" font-family="'Hiragino Kaku Gothic StdN'" font-size="48" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="-0.8" >未経験OK 免許の取得費用は会社負担</text>
+<text x="1030" y="450" font-family="'Hiragino Kaku Gothic StdN'" font-size="48" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" >犀川運輸</text>
+</svg>

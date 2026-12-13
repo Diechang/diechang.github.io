@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628">
+<rect x="0" y="0" width="1200" height="628" fill="#FFBE0B" />
+<rect x="0" y="598" width="1200" height="30" fill="#17201D" />
+<rect x="0" y="530" width="1200" height="34" fill="#17201D" />
+<g transform="translate(968 598) scale(1.06)"><path d="M0 -400H196Q226 -400 236 -372L276 -214Q282 -196 282 -176V-62H0Z" fill="#0B5F46" /><path d="M56 -372H186Q204 -372 210 -354L246 -216H56Z" fill="#CFE3E4" /><path d="M120 -372H150L92 -216H62Z" fill="#FFFFFF" opacity=".55"/><path d="M32 -386V-70M222 -216H32M250 -216V-70" fill="none" stroke="#084735" stroke-width="5"/><rect x="150" y="-213" width="34" height="9" fill="#C9CFCC" rx="4"/><path d="M232 -340H270V-250H256V-328H232Z" fill="#17201D" /><rect x="246" y="-160" width="40" height="34" fill="#FFF3C4" rx="6"/><rect x="0" y="-84" width="292" height="34" fill="#17201D" rx="5"/></g>
+<rect x="-20" y="10" width="980" height="530" fill="#FFFFFF" />
+<rect x="-20" y="432" width="980" height="108" fill="#0B5F46" />
+<rect x="-20" y="10" width="980" height="12" fill="#C9CFCC" />
+<rect x="948" y="10" width="12" height="530" fill="#C9CFCC" />
+<rect x="98.19999999999999" y="2" width="34" height="10" fill="#F08A00" rx="3"/>
+<rect x="463" y="2" width="34" height="10" fill="#F08A00" rx="3"/>
+<rect x="827.8" y="2" width="34" height="10" fill="#F08A00" rx="3"/>
+<circle cx="170" cy="568" r="42" fill="#17201D"/><circle cx="170" cy="568" r="23.520000000000003" fill="#C9CFCC"/><circle cx="170" cy="568" r="8.4" fill="#17201D"/><circle cx="185.96" cy="568" r="2.52" fill="#17201D"/><circle cx="177.98" cy="581.8217654443996" r="2.52" fill="#17201D"/><circle cx="162.02" cy="581.8217654443996" r="2.52" fill="#17201D"/><circle cx="154.04" cy="568" r="2.52" fill="#17201D"/><circle cx="162.01999999999998" cy="554.1782345556004" r="2.52" fill="#17201D"/><circle cx="177.98" cy="554.1782345556004" r="2.52" fill="#17201D"/>
+<circle cx="1102" cy="568" r="42" fill="#17201D"/><circle cx="1102" cy="568" r="23.520000000000003" fill="#C9CFCC"/><circle cx="1102" cy="568" r="8.4" fill="#17201D"/><circle cx="1117.96" cy="568" r="2.52" fill="#17201D"/><circle cx="1109.98" cy="581.8217654443996" r="2.52" fill="#17201D"/><circle cx="1094.02" cy="581.8217654443996" r="2.52" fill="#17201D"/><circle cx="1086.04" cy="568" r="2.52" fill="#17201D"/><circle cx="1094.02" cy="554.1782345556004" r="2.52" fill="#17201D"/><circle cx="1109.98" cy="554.1782345556004" r="2.52" fill="#17201D"/>
+<text x="36" y="82" font-family="'Hiragino Kaku Gothic StdN'" font-size="52" font-weight="800" fill="#17201D" text-anchor="start" letter-spacing="0" >金沢市内・近郊の4tドライバー募集</text>
+<text x="32" y="205" font-family="'Hiragino Kaku Gothic StdN'" font-size="112" font-weight="800" fill="#17201D" text-anchor="start" letter-spacing="-4" >長距離なし</text>
+<rect x="588" y="110" width="3" height="98" fill="#C9CFCC" />
+<text x="616" y="151" font-family="'Hiragino Sans'" font-size="48" font-weight="700" fill="#17201D" text-anchor="start" letter-spacing="0" >残業</text>
+<text x="616" y="205" font-family="'Hiragino Sans'" font-size="48" font-weight="700" fill="#17201D" text-anchor="start" letter-spacing="-1" >月20時間以内</text>
+<text x="36" y="310" font-family="'Hiragino Kaku Gothic StdN'" font-size="90" font-weight="800" fill="#0B5F46" text-anchor="start" letter-spacing="0" ><tspan font-size="52" dx="0">月給</tspan><tspan font-size="90" dx="13">26</tspan><tspan font-size="52" dx="4">万円</tspan><tspan font-size="52" dx="0">〜</tspan><tspan font-size="90" dx="0">32</tspan><tspan font-size="52" dx="4">万円</tspan></text>
+<text x="734" y="310" font-family="'Hiragino Sans'" font-size="49" font-weight="700" fill="#17201D" text-anchor="start" letter-spacing="0" >年齢不問</text>
+<text x="36" y="392" font-family="'Hiragino Sans'" font-size="48" font-weight="700" fill="#17201D" text-anchor="start" letter-spacing="-0.8" >未経験OK<tspan font-size="48" dx="14">中型免許の取得費用は会社負担</tspan></text>
+<text x="36" y="496" font-family="'Hiragino Sans'" font-size="48" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" >見学だけでも歓迎</text>
+<text x="926" y="496" font-family="'Helvetica Neue', 'Hiragino Sans'" font-size="52" font-weight="700" fill="#FFFFFF" text-anchor="end" letter-spacing="0" >TEL 076-000-0000</text>
+<text x="1102" y="438" font-family="'Hiragino Kaku Gothic StdN'" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" >犀川</text>
+<text x="1102" y="492" font-family="'Hiragino Kaku Gothic StdN'" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" >運輸</text>
+</svg>
