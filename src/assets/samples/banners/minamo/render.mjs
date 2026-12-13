@@ -1,5 +1,6 @@
 // セット2（ミナモ）の書き出し。季節ごとに替わる値は seasons だけに置く。
-// crop はパターン2の写真の切り抜き。元画像（1024×1536）での [左, 上, 幅] で、高さは枠の比率から決まる。
+// frame と crop は、パターン1（元画像 1254×1254）とパターン2（同 1024×1536）の写真の切り抜き。
+// どちらも [左, 上, 幅] で、高さは枠の比率から決まる。
 // SVGを書き出してから、ChromeでPNGにする（縦組みと約物の詰めを使うため sharp では描かない）。
 // 使い方: node src/assets/samples/banners/minamo/render.mjs
 import { execFileSync } from "node:child_process";
@@ -14,10 +15,10 @@ const chrome = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/M
 const minimum = 44; // 横幅300pxに縮めたとき12px相当を下回らない原寸サイズ
 
 const seasons = [
-  { slug: "spring", kanji: "春", name: ["桜の", "グラデーション"], tint: "#a63f5c", crop: [60, 0, 820] },
-  { slug: "summer", kanji: "夏", name: ["クリアと", "ミラー"], tint: "#2b6271", crop: [125, 60, 760] },
-  { slug: "autumn", kanji: "秋", name: ["くすみカラーと", "マグネット"], tint: "#5d5a34", crop: [150, 120, 755] },
-  { slug: "winter", kanji: "冬", name: ["ベロアと", "ビジュー"], tint: "#642a4c", crop: [76, 30, 815] },
+  { slug: "spring", kanji: "春", name: ["桜の", "グラデーション"], tint: "#a63f5c", frame: [40, 94, 1160], crop: [20, 0, 835] },
+  { slug: "summer", kanji: "夏", name: ["クリアと", "ミラー"], tint: "#465a92", frame: [0, 0, 1254], crop: [14, 0, 839] },
+  { slug: "autumn", kanji: "秋", name: ["くすみカラーと", "マグネット"], tint: "#5d5a34", frame: [0, 0, 1254], crop: [20, 0, 839] },
+  { slug: "winter", kanji: "冬", name: ["ベロアと", "ビジュー"], tint: "#741a2f", frame: [0, 0, 1254], crop: [40, 0, 830] },
 ];
 
 const ink = "#3a302c";
@@ -38,21 +39,22 @@ function duration(x, y, size, unit) {
   return text(x, y, `約<tspan font-size="${size}" font-weight="500" dx="4">90</tspan><tspan dx="4">分</tspan>`, unit);
 }
 
-// パターン1：手元の写真を全面に敷き、左と上の余白に文字を置く
-function airy({ slug, kanji, name, tint }) {
+// パターン1：膝の上の両手を全面に敷き、上半分に文字を置く。
+// 右端には服が入るので、料金の段は左から約8割までに収める
+function airy({ slug, kanji, name, tint, frame }) {
   return [
-    `<image href="hand-${slug}.jpg" width="1080" height="1080"/>`,
-    text(60, 92, "ネイルサロン ミナモ", 46, { weight: 500 }),
-    text(1020, 92, "金沢市竪町・完全予約制", 44, { weight: 300, anchor: "end" }),
-    text(52, 302, kanji, 180, { weight: 300, fill: tint }),
-    text(240, 302, "の新デザイン", 76, { weight: 300 }),
-    text(60, 394, name.join(""), 46, { weight: 500, fill: tint }),
-    text(60, 536, "ワンカラー", 44),
-    price(57, 620, "5,500", 80, 46, { weight: 500 }),
-    text(60, 720, "デザイン", 44),
-    price(57, 804, "7,700", 80, 46, { weight: 500 }),
-    text(60, 904, "所要時間", 44),
-    duration(60, 988, 80, 46),
+    `<svg width="1080" height="1080" viewBox="${frame.join(" ")} ${frame[2]}"><image href="hand-${slug}.jpg" width="1254" height="1254"/></svg>`,
+    text(60, 88, "ネイルサロン ミナモ", 46, { weight: 500 }),
+    text(1020, 88, "金沢市竪町・完全予約制", 44, { weight: 300, anchor: "end" }),
+    text(52, 286, kanji, 172, { weight: 300, fill: tint }),
+    text(232, 286, "の新デザイン", 76, { weight: 300 }),
+    text(60, 368, name.join(""), 46, { weight: 500, fill: tint }),
+    text(60, 456, "ワンカラー", 44),
+    price(58, 524, "5,500", 58, 44, { weight: 500 }),
+    text(356, 456, "デザイン", 44),
+    price(354, 524, "7,700", 58, 44, { weight: 500 }),
+    text(652, 456, "所要時間", 44),
+    duration(652, 524, 58, 44),
   ];
 }
 

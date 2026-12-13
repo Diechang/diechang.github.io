@@ -282,7 +282,7 @@
 | 1・手元の全景に文字を載せる | [春](../../public/samples/banners/minamo/minamo-p01-spring-1080x1080.png) | [夏](../../public/samples/banners/minamo/minamo-p01-summer-1080x1080.png) | [秋](../../public/samples/banners/minamo/minamo-p01-autumn-1080x1080.png) | [冬](../../public/samples/banners/minamo/minamo-p01-winter-1080x1080.png) |
 | 2・縦長の写真と文字を並べる | [春](../../public/samples/banners/minamo/minamo-p02-spring-1080x1080.png) | [夏](../../public/samples/banners/minamo/minamo-p02-summer-1080x1080.png) | [秋](../../public/samples/banners/minamo/minamo-p02-autumn-1080x1080.png) | [冬](../../public/samples/banners/minamo/minamo-p02-winter-1080x1080.png) |
 
-デザイン名は4点とも発注シートのたたき台を採用した。いちばん小さい文字は44px（300px幅で約12.2px）。**25枚生成して8枚を採用した。** 1回目の8点は4季節とも同じ構図で単調だったため、制作者の判断で全点を作り直した。2回目もCodexが合格にした3点を差し戻している（6本指に見える手、小指のない手、素爪と見分けがつかないデザイン）。
+デザイン名は4点とも発注シートのたたき台を採用した。いちばん小さい文字は44px（300px幅で約12.2px）。**72枚生成して8枚を採用した。** 制作者の判断で、全点を2度作り直している。1回目は4季節とも同じ構図で単調だった。2回目は手首だけが画面の端から突き出し、ホラーのように見えた。3回目は、人が腰かけて膝の上で両手を重ねる、または添える構図にした。Codexが合格にした写真も、合わせて10点を差し戻している（6本指に見える手、左右の腕の入れ替わり、二重に見える爪など）。
 
 何を固定してシリーズに見せたか、分担と所要時間、初稿から直した箇所は [制作記録](../../src/assets/samples/banners/minamo/README.md)、写真の発注文は [photo-brief.md](../../src/assets/samples/banners/minamo/photo-brief.md) にある。
 
@@ -696,7 +696,7 @@
 | セット | 方式 | 生成が要る工程 | 状況 | 次にやること |
 |---|---|---|---|---|
 | 1 ととのう | 層2 | 済（人物・背景） | **完了** | なし（制作者が検収済み） |
-| 2 ミナモ | 層2 | 済（爪） | **完了** | なし（制作者の検収済み） |
+| 2 ミナモ | 層2 | 済（手元） | **完了** | なし（制作者の検収済み） |
 | 3 ナナイロ | 層3 | 不要 | **完了・要修正** | 1200×628 で42〜47pxの文字が残っている（必要48px）。[render.mjs](../../src/assets/samples/banners/nanairo/render.mjs) の該当箇所を直して再書き出し。`Instagram_Glyph_White.svg` の出典と利用条件の記録もない |
 | 4 アポット | 層3 | 不要 | **完了** | なし |
 | 5 kuraf | 層2 | 済（ケトル） | **完了** | なし（発注シートの素材前提を実物に合わせて修正済み） |
