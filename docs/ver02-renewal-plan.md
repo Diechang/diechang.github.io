@@ -244,11 +244,11 @@ ver02 の基点である `main`（`v1.0`）には以下がすでに入ってい�
    - `totonou`：**完了**（[src/pages/samples/totonou/index.astro](../src/pages/samples/totonou/index.astro)）。Astro + React + CSS (BEM)
    - `kanaya`：**完了**（[src/pages/samples/kanaya/index.astro](../src/pages/samples/kanaya/index.astro)）。Astro + Vue + CSS (BEM)
    - 規約とスタックの一覧は [docs/coding-conventions.md](coding-conventions.md)
-6. バナーの制作（→ `public/samples/banners/<slug>/`） ← **進行中（8セット中5セット完了）**
+6. バナーの制作（→ `public/samples/banners/<slug>/`） ← **8セットすべて書き出し済み。3は文字サイズの修正待ち**
    - **発注シートは [banners.md](samples/banners.md) に8セットぶん執筆済み。** デザイナAI（生成）に渡すのは発注シートだけで、配色・書体・レイアウトは渡さない
    - **制作方式は3層**（版面ごと生成／素材だけ生成／生成しない）。選び方と層ごとの修正条件も banners.md にある
    - **セットごとの状況・残作業は [banners.md の「制作状況」](samples/banners.md#制作状況)にまとめてある。** 着手前に必ず読む
-   - 完了：1・2・3・4・5（3はナナイロの文字サイズに要修正あり）。未着手：6・7・8
+   - 完了：1・2・4・5・6・7・8。要修正：3（ナナイロの文字サイズ）
    - **1と2は旧版を削除し、作り直した。** 旧版はどちらも `de5f84d` から復元できる。やめた理由と引き継ぐものは banners.md に記録してある
    - 印刷物（当初のA4・A3）は仕様から外し、全セットWeb専用にした
 7. トップページ（`/`）の実装：Hero・AI活用プロセス・制作事例・以降のセクション

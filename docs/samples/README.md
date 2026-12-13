@@ -179,7 +179,7 @@ public/samples/banners/<slug>/      バナーの書き出し画像
 | `kanaya` | **取得済み・確定（写真6点＋和紙のテクスチャ1点）**。全点を実画像で確認済み。写真はPexelsで、AI生成と判断したものは全て除外。和紙だけは素材サイトに無かったので生成させている。**原本は長辺3840px**（2400pxではPCで眠かった）。[CREDITS.md](../../src/assets/samples/kanaya/CREDITS.md) に一覧と、外したものの理由 |
 | `totonou` | **取得済み・確定（5点）**。全点を実画像で確認済み。顔が判別できるものはゼロ。[CREDITS.md](../../src/assets/samples/totonou/CREDITS.md) に一覧と選定理由 |
 | バナー `minamo` | **生成済み（8点）。** 全点を原寸で確認済み。[CREDITS.md](../../src/assets/samples/banners/minamo/CREDITS.md) に一覧。旧版の実写4点は `de5f84d` にある |
-| バナー `rokuto` | **未着手。** 生成で用意する。フリー素材の取得は不要 |
+| バナー `rokuto` | **生成済み（4点）。** 版面ごとの絵2点と、丼の写真2点。[CREDITS.md](../../src/assets/samples/banners/rokuto/CREDITS.md) に一覧 |
 
 ## 実装状況
 
