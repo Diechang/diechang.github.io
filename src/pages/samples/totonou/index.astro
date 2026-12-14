@@ -182,10 +182,19 @@ const heroWidths = [760, 1140, 1600, 2000];
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {/* 日本語のWebフォントCSSは100KB前後あり、rel="stylesheet" のまま置くと
+        読み終わるまで描画が始まらない（モバイルで1.4〜1.6秒のブロック）。
+        media="print" で「印刷用」として非ブロッキングに読み、
+        onload で全メディアに切り替える。JSを切っている環境は noscript 側が拾う */}
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    </noscript>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline></script>
   </head>
 
@@ -527,8 +536,12 @@ const heroWidths = [760, 1140, 1600, 2000];
         --c-text-weak: #5a6672;
         --c-accent: #2c4a5e;
         --c-cta: #e08a3c;
+        /* 白地に小さな文字で置くと --c-cta は 2.67:1 しかなく AA に届かない。
+           面（ボタン）用と文字用で分け、文字にはこちらを使う（4.84:1）。
+           4.5 ちょうどを狙うと丸めで落ちるため、余裕を持たせている */
+        --c-cta-ink: #a1632b;
         --c-cta-dark: #c17428;
-        --c-strong: #c94f3d;
+        --c-strong: #c74e3c;
         --c-rule: #e7e1d8;
         --wrap: 1080px;
         --wrap-narrow: 680px;
@@ -979,7 +992,7 @@ const heroWidths = [760, 1140, 1600, 2000];
 
       .flow__no {
         margin: 0 0 2px;
-        color: var(--c-cta);
+        color: var(--c-cta-ink);
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.14em;

@@ -244,10 +244,19 @@ const gallerySizes = (span: number) =>
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {/* 日本語のWebフォントCSSは100KB前後あり、rel="stylesheet" のまま置くと
+        読み終わるまで描画が始まらない（モバイルで1.4〜1.6秒のブロック）。
+        media="print" で「印刷用」として非ブロッキングに読み、
+        onload で全メディアに切り替える。JSを切っている環境は noscript 側が拾う */}
     <link
       href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet" />
+    </noscript>
   </head>
   <body>
     <!-- サンプル告知。固定せず、スクロールで流れる -->
@@ -543,12 +552,15 @@ const gallerySizes = (span: number) =>
       }
 
       /* リンクは要素セレクタではなく Element のクラスで組む */
+      /* 本文に紛れるリンクは、色の差だけだと区別がつかない（周囲の文字と 2.86:1）。
+         下線を文字と同じ濃さで明示して、色に依存せず分かるようにする */
       .notice__link,
       .prose__link,
       .site-footer__link {
         color: var(--fg);
+        text-decoration-line: underline;
         text-underline-offset: 0.3em;
-        text-decoration-color: var(--fg-weak);
+        text-decoration-color: currentColor;
       }
 
       .notice__link:hover,

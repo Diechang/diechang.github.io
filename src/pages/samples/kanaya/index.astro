@@ -154,10 +154,19 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {/* 日本語のWebフォントCSSは100KB前後あり、rel="stylesheet" のまま置くと
+        読み終わるまで描画が始まらない（モバイルで1.4〜1.6秒のブロック）。
+        media="print" で「印刷用」として非ブロッキングに読み、
+        onload で全メディアに切り替える。JSを切っている環境は noscript 側が拾う */}
     <link
       href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet" />
+    </noscript>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline
     ></script>
     <script is:inline>
@@ -455,7 +464,9 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
         --sink-on-photo: rgb(20 19 17 / 0.36);
         --ink: #2b2a28;
         --ink-weak: #6e6a63;
-        --matcha: #6b7a5b;
+        /* 元は #6b7a5b。生成り（#f6f3ec）で 4.16:1、薄い地（#e5e4db）で 3.61:1 と
+           どちらも AA に届かなかったため、同じ色相のまま暗くした（4.51:1） */
+        --matcha: #5d6a4f;
         --vermilion: #b4563c;
         /* 罫は3段階。お品書きのように罫ばかりの面では、
            全部を同じ濃さで引くと構造が平らになって区切りが読めない。
@@ -560,11 +571,14 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
         font-weight: 500;
       }
 
+      /* 本文に紛れるリンクは、色の差だけだと区別がつかない（周囲の文字と 2.66:1）。
+         下線を文字と同じ濃さで明示して、色に依存せず分かるようにする */
       .notice__link,
       .site-footer__link {
         color: var(--ink);
+        text-decoration-line: underline;
         text-underline-offset: 0.3em;
-        text-decoration-color: var(--rule);
+        text-decoration-color: currentColor;
       }
 
       .notice__link:hover,
@@ -746,6 +760,22 @@ const tatamiWidths = [760, 1280, 1920, 2400, 2796];
         margin: 12px 0 0;
         font-size: 14px;
         letter-spacing: 0.04em;
+      }
+
+      /* サーバー側では訪問者の時刻が分からないので、まず「11:00–18:00／水曜定休」を
+         出しておき、読み込み後に「本日は 11:00 から／18:00 まで（…）」へ入れ替える。
+         折り返しに任せると、短い初期表示は1行・入れ替え後は2行になり、
+         その瞬間に下のヒーロー写真が押し下げられる（CLS 0.106 の原因がこれだった）。
+         最初から縦に積んで、どちらの文言でも2行で固定する */
+      .shop-status--badge {
+        row-gap: 2px;
+      }
+
+      /* 印（●）と見出しは1行目、補足は必ず2行目。折り返しに任せない。
+         任せると、短い初期表示が1行・入れ替え後が2行になり、その瞬間に
+         下のヒーロー写真が押し下げられる */
+      .shop-status__detail {
+        flex-basis: 100%;
       }
 
       .shop-status--detail {
