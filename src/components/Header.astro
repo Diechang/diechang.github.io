@@ -1,11 +1,14 @@
 ---
+// トップ以外のページ（バナー詳細）でも効くよう、その場合だけリンクの先頭に / を付ける
+const top = Astro.url.pathname === "/" ? "" : "/";
+
 const navItems = [
   { name: "自己紹介", href: "#about" },
   { name: "スキル", href: "#skills" },
   { name: "制作実績", href: "#experience" },
   { name: "料金目安", href: "#pricing" },
   { name: "お問い合わせ", href: "#contact" },
-];
+].map((item) => ({ ...item, href: top + item.href }));
 ---
 
 <header
@@ -15,7 +18,7 @@ const navItems = [
     <div class="flex justify-between items-center h-16">
       <div class="flex-shrink-0">
         <a
-          href="#"
+          href={top || "#"}
           class="bg-gradient-to-r from-primary to-accent bg-clip-text text-lg font-bold text-transparent dark:from-primary-ink dark:to-accent-ink sm:text-xl"
         >
           Daisuke Yokogawa

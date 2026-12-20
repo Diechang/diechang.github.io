@@ -2,11 +2,14 @@
 interface Props {
   title: string;
   description?: string;
+  /** 検索結果に出さない。架空の店名が載るサンプルの解説ページで使う */
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "石川県・金沢市を中心に活動するフロントエンドエンジニアのポートフォリオサイトです。",
+  noindex = false,
 } = Astro.props;
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -35,6 +38,7 @@ import Footer from "../components/Footer.astro";
     }
     <!-- End Google Tag Manager -->
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />

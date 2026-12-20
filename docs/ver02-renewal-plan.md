@@ -390,10 +390,11 @@ ver02 の基点である `main`（`v1.0`）には以下がすでに入ってい�
    - 完了：1・2・4・5・6・7・8。制作者の検収待ち：3
    - **1と2は旧版を削除し、作り直した。** 旧版はどちらも `de5f84d` から復元できる。やめた理由と引き継ぐものは banners.md に記録してある
    - 印刷物（当初のA4・A3）は仕様から外し、全セットWeb専用にした
-7. トップページ（`/`）の実装：Hero・AIの活用・制作事例・以降のセクション ← **Hero・AIの活用・制作事例の3つは実装済み。残りは7セクションとバナー詳細ページ**
-   - 事例のデータは [src/data/works.ts](../src/data/works.ts) に1か所で持つ。一覧用のWebPは [thumbnails.mjs](../src/assets/samples/works/thumbnails.mjs) で書き出す
+7. トップページ（`/`）の実装：Hero・AIの活用・制作事例・以降のセクション ← **Hero・AIの活用・制作事例の3つと、バナー詳細ページ8件は実装済み。残りは7セクション**
+   - 事例のデータは [src/data/works.ts](../src/data/works.ts) に1か所で持つ。一覧と詳細ページのWebPは [thumbnails.mjs](../src/assets/samples/works/thumbnails.mjs) で全48点を書き出す。バナーを差し替えたら必ず実行し直す
    - 新しい制作事例が `#works` を使うため、ver01 の制作実績（`Works.astro`）は `#experience` に変えた
-   - バナー詳細ページができるまで、一覧の「詳しく見る」と「同じ店舗のバナーを見る」は開けない。公開前に必ず作る
+   - バナー詳細ページは1つのテンプレート（`src/pages/samples/banners/[slug].astro`）で8件を作る。文言・画像・並べ方のデータは [src/data/banner-details.ts](../src/data/banner-details.ts)。画像を押すとライトボックス（動きは本体共通の `src/scripts/lightbox.ts`、見た目は `BannerLightbox.astro`）で開き、スワイプと矢印キーで前後に移れる。`noindex`
+   - 共通ヘッダーのリンクは、トップ以外では先頭に `/` を付けて `/#about` の形にする（`Header.astro`）
    - **原稿は [contents/content.md](contents/content.md) と [contents/banner-details.md](contents/banner-details.md) にある。** 実装中に書き足さない。足りなければ原稿のほうを先に直す
    - 進め方は3章「本体のデザイン案をどこまで作るか」のとおり、Hero・AIの活用・制作事例の3つを先に作って確認を取る
    - バナーの詳細ページ（`/samples/banners/<slug>/` × 8）もこのステップに含む

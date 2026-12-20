@@ -1,0 +1,42 @@
+---
+// バナー詳細ページの画像1点。押すとライトボックス（BannerLightbox）で大きく表示する。
+// 表示用のWebPは src/assets/samples/works/thumbnails.mjs で書き出す。
+import type { BannerImage } from "../data/banner-details";
+
+interface Props {
+  slug: string;
+  image: BannerImage;
+  /** 画面幅に対する表示幅の割合（%）。sp は 640px 未満、pc はそれ以上 */
+  sp: number;
+  pc: number;
+  /** 最初の画面に入る画像は遅延読み込みしない */
+  eager?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { slug, image, sp, pc, eager = false, class: className, style } = Astro.props;
+const [, width, height] = image.file.match(/-(\d+)x(\d+)$/)!.map(Number);
+const path = `/samples/banners/${slug}/${image.file}`;
+const srcset = [width > 640 && `${path}-w640.webp 640w`, `${path}.webp ${width}w`].filter(Boolean).join(", ");
+// 本文の幅は最大 1216px（max-w-7xl から左右の余白を引いた値）
+const sizes = `(min-width: 1280px) ${Math.round((1216 * pc) / 100)}px, (min-width: 640px) ${pc}vw, ${sp}vw`;
+---
+
+<figure class={className} style={style}>
+  <a href={`${path}.webp`} data-lightbox={image.file} class="block cursor-zoom-in">
+    <img
+      src={`${path}.webp`}
+      srcset={srcset}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={image.alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      class="h-auto w-full ring-1 ring-text-muted/20"
+    />
+    <span class="sr-only">（拡大して見る）</span>
+  </a>
+  <figcaption class="mt-2 text-sm leading-snug text-text-muted">{image.caption}</figcaption>
+</figure>

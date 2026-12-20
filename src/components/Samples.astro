@@ -2,14 +2,15 @@
 // 「制作事例」。サイト3件（横長の大きいカード）とバナー8セット（小さいカード）の2段に分ける。
 // 文言の正本は docs/contents/content.md の「4. 制作事例」。データは src/data/works.ts。
 import { Image } from "astro:assets";
+import Sentences from "./Sentences.astro";
 import { banners, sites } from "../data/works";
 ---
 
 <section id="works" class="scroll-mt-16 py-20 lg:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <h2 class="text-3xl font-bold md:text-4xl">制作事例</h2>
-    <p class="mt-5 max-w-4xl text-justify leading-loose">
-      架空のクライアントを想定して制作したサンプルです。Webサイトは3件ともフレームワークを変えて実装しています。実在の店舗・団体・サービスとは関係ありません。掲載している料金や数値も架空のものです。
+    <p class="mt-5 text-justify leading-loose">
+      <Sentences text="架空のクライアントを想定して制作したサンプルです。Webサイトは3件ともフレームワークを変えて実装しています。実在の店舗・団体・サービスとは関係ありません。掲載している料金や数値も架空のものです。" />
     </p>
 
     <h3 class="mt-12 text-2xl font-bold lg:mt-14">Webサイト・LP</h3>
@@ -128,8 +129,8 @@ import { banners, sites } from "../data/works";
 
     <div id="banners" class="scroll-mt-20 pt-14 lg:pt-20">
       <h3 class="text-2xl font-bold">バナーデザイン</h3>
-      <p class="mt-3 max-w-4xl text-justify leading-loose">
-        8業種・計48点のバナーを制作しました。各サンプルを開くと、ご依頼の内容とすべてのサイズをご覧いただけます。
+      <p class="mt-3 text-justify leading-loose">
+        <Sentences text="8業種・計48点のバナーを制作しました。各サンプルを開くと、ご依頼の内容とすべてのサイズをご覧いただけます。" />
       </p>
       <ul class="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-4">
         {

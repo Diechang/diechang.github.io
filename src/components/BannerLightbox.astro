@@ -1,0 +1,83 @@
+---
+// バナー詳細ページのライトボックス。画像（BannerFigure）を押すと、ページを移らずに大きく表示する。
+// 動きは本体共通の src/scripts/lightbox.ts。ここでは見た目だけを持つ。
+import type { BannerDetail } from "../data/banner-details";
+
+interface Props {
+  slug: string;
+  patterns: BannerDetail["patterns"];
+}
+
+const { slug, patterns } = Astro.props;
+const slides = patterns.flatMap(({ label, images }) =>
+  images.map((image) => {
+    const [, width, height] = image.file.match(/-(\d+)x(\d+)$/)!;
+    return { ...image, width, height, label };
+  }),
+);
+const button =
+  "flex h-12 w-12 flex-none items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/30 aria-disabled:pointer-events-none aria-disabled:opacity-30";
+---
+
+{/* 作品の色が変わって見えないよう、背景はテーマによらず濃紺にする。後ろの文字が透けると邪魔なので、半透明にしない。focus-visible の枠も白にそろえる */}
+<dialog
+  data-lightbox-dialog
+  aria-label="バナーの拡大表示"
+  class="m-0 h-[100dvh] max-h-none w-screen max-w-none flex-col overflow-hidden bg-[rgb(15_23_42)] p-0 text-white backdrop:bg-transparent open:flex [&_:focus-visible]:outline-white"
+>
+  <div class="flex flex-none items-center justify-between py-2 pl-4 pr-2 sm:pl-6 sm:pr-4">
+    <p aria-live="polite" class="text-sm tabular-nums">
+      <span data-lightbox-count>1</span> / {slides.length}
+    </p>
+    <button type="button" data-lightbox-close aria-label="閉じる" class={button}>
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <ul
+    data-lightbox-track
+    class="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  >
+    {
+      slides.map((slide) => (
+        <li
+          data-lightbox-slide={slide.file}
+          data-caption={`${slide.label}　${slide.caption}`}
+          class="flex h-full w-full flex-none snap-center snap-always items-center justify-center px-4 sm:px-20"
+        >
+          <img
+            src={`/samples/banners/${slug}/${slide.file}.webp`}
+            width={slide.width}
+            height={slide.height}
+            alt={slide.alt}
+            loading="lazy"
+            decoding="async"
+            class="h-auto max-h-full w-auto max-w-full"
+          />
+        </li>
+      ))
+    }
+  </ul>
+
+  {/* スマホは下に並べて親指で届くように、PCは左右の端に置く */}
+  <div class="flex flex-none items-center justify-between gap-3 px-2 py-3 sm:px-4">
+    <button type="button" data-lightbox-move="-1" aria-label="前のバナー" class={`${button} sm:absolute sm:left-4 sm:top-1/2 sm:-translate-y-1/2`}>
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"></path>
+      </svg>
+    </button>
+    <p data-lightbox-text class="min-w-0 flex-1 text-center text-sm leading-relaxed"></p>
+    <button type="button" data-lightbox-move="1" aria-label="次のバナー" class={`${button} sm:absolute sm:right-4 sm:top-1/2 sm:-translate-y-1/2`}>
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import { setupLightbox } from "../scripts/lightbox";
+  setupLightbox();
+</script>
