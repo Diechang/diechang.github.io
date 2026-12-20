@@ -1,0 +1,170 @@
+---
+// 「制作事例」。サイト3件（横長の大きいカード）とバナー8セット（小さいカード）の2段に分ける。
+// 文言の正本は docs/contents/content.md の「4. 制作事例」。データは src/data/works.ts。
+import { Image } from "astro:assets";
+import { banners, sites } from "../data/works";
+---
+
+<section id="works" class="scroll-mt-16 py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold md:text-4xl">制作事例</h2>
+    <p class="mt-5 max-w-4xl text-justify leading-loose">
+      架空のクライアントを想定して制作したサンプルです。Webサイトは3件ともフレームワークを変えて実装しています。実在の店舗・団体・サービスとは関係ありません。掲載している料金や数値も架空のものです。
+    </p>
+
+    <h3 class="mt-12 text-2xl font-bold lg:mt-14">Webサイト・LP</h3>
+    <ul class="mt-5 grid gap-6 lg:gap-8">
+      {
+        sites.map((site) => (
+          <li class="overflow-hidden rounded-lg bg-surface lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-7 lg:p-7">
+            {/*
+              スマホは上から順に積む。PCは2列で、左に画面とタグ、右に説明とボタンを置く。
+              左右の高さの差は真ん中の行で吸収する
+            */}
+            {/* 写真の表記は下の余白に重ね、カードどうしの文字の高さをそろえる */}
+            <div class="relative">
+              <Image
+                src={site.image}
+                alt={`${site.name}のトップ画面`}
+                widths={[480, 720, 1080, 1440]}
+                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw"
+                class="w-full lg:ring-1 lg:ring-text-muted/20"
+              />
+              {site.credit && (
+                <p class="absolute right-3 top-full mt-1 text-xs leading-4 text-text-muted lg:right-0">
+                  {site.credit}
+                </p>
+              )}
+            </div>
+
+            <div class="px-5 pt-6 sm:px-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-0">
+              <p class="text-sm text-text-muted">
+                <span class="mr-2 inline-block rounded border border-text-muted/60 px-1.5 text-xs leading-5">
+                  サンプル
+                </span>
+                {site.industry}
+              </p>
+              <h4 class="mt-1.5 text-2xl font-bold">{site.name}</h4>
+              <p class="mt-0.5 text-sm">{site.type}</p>
+
+              <dl class="mt-4 text-[0.9375rem] leading-relaxed">
+                <dt class="text-sm font-bold">ご依頼</dt>
+                <dd class="mt-1 text-justify">{site.brief}</dd>
+              </dl>
+
+              <div class="mt-4 divide-y divide-text-muted/25 border-y border-text-muted/25 text-[0.9375rem] leading-relaxed">
+                <details class="group" data-open-on-pc>
+                  <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-bold [&::-webkit-details-marker]:hidden">
+                    実装のポイント
+                    <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="m3 6 5 5 5-5" />
+                    </svg>
+                  </summary>
+                  <p class="text-justify pb-4">{site.points}</p>
+                </details>
+                <details class="group">
+                  <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-bold text-accent-ink [&::-webkit-details-marker]:hidden">
+                    AIの使用箇所
+                    <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="m3 6 5 5 5-5" />
+                    </svg>
+                  </summary>
+                  <p class="text-justify pb-4">{site.ai}</p>
+                </details>
+              </div>
+            </div>
+
+            <dl class="space-y-3 px-5 pt-4 text-sm leading-relaxed sm:px-6 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:p-0">
+              {[
+                { label: "キーワード", items: site.keywords, tag: "rounded-full border border-text-muted/50 px-2.5" },
+                { label: "使用技術", items: site.stack, tag: "rounded bg-text-muted/15 px-2" },
+              ].map((row) => (
+                <div class="sm:grid sm:grid-cols-[5.5rem_1fr]">
+                  <dt class="font-bold">{row.label}</dt>
+                  <dd class="mt-1 sm:mt-0">
+                    <ul class="flex flex-wrap gap-1.5 text-xs leading-[1.375rem]">
+                      {row.items.map((item) => (
+                        <li class={row.tag}>{item}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+              <div class="sm:grid sm:grid-cols-[5.5rem_1fr]">
+                <dt class="font-bold">計測結果</dt>
+                <dd>{site.result}</dd>
+              </div>
+            </dl>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 px-5 pb-6 pt-5 sm:px-6 lg:col-start-2 lg:row-start-3 lg:p-0">
+              <a
+                href={`/samples/${site.slug}/`}
+                aria-label={`サイトを見る（${site.name}）`}
+                class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-primary-ink px-5 sm:w-auto font-bold text-primary-ink transition-colors hover:bg-primary-ink hover:text-bg"
+              >
+                サイトを見る
+              </a>
+              {site.link && (
+                <a href={site.link.href} class="py-2 text-sm text-primary-ink underline underline-offset-4 hover:no-underline">
+                  {site.link.label}
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    {/* 「実装のポイント」はPCでは開いておく。描画の前に切り替え、画面のずれを出さない */}
+    <script is:inline>
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        document.querySelectorAll("[data-open-on-pc]").forEach((item) => {
+          item.open = true;
+        });
+      }
+    </script>
+    <p class="mt-4 text-sm leading-relaxed text-text-muted">
+      ※2026年12月、ローカル環境で計測。サンプルのため、検索結果には表示されない設定にしています。
+    </p>
+
+    <div id="banners" class="scroll-mt-20 pt-14 lg:pt-20">
+      <h3 class="text-2xl font-bold">バナーデザイン</h3>
+      <p class="mt-3 max-w-4xl text-justify leading-loose">
+        8業種・計48点のバナーを制作しました。各サンプルを開くと、ご依頼の内容とすべてのサイズをご覧いただけます。
+      </p>
+      <ul class="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-4">
+        {
+          banners.map((banner) => (
+            <li class="group relative flex flex-col">
+              <img
+                src={`/samples/banners/${banner.slug}/${banner.cover}-w640.webp`}
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+                class="w-full ring-1 ring-text-muted/20"
+              />
+              <p class="mt-3 text-xs leading-5 text-text-muted">
+                <span class="mr-1 inline-block rounded border border-text-muted/60 px-1 leading-[1.125rem]">サンプル</span>
+                <span class="inline-block">{banner.industry}</span>
+              </p>
+              <h4 class="mt-1 text-balance font-bold leading-snug [word-break:keep-all]">{banner.title.map((phrase) => <>{phrase}<wbr /></>)}</h4>
+              <p class="mt-1 text-justify text-[0.8125rem] leading-relaxed sm:text-sm">{banner.summary}</p>
+              <p class="mt-1.5 flex flex-col items-start text-xs text-text-muted sm:flex-row sm:items-baseline sm:justify-between">
+                {banner.method}
+                {/* リンクの範囲をカード全体に広げる */}
+                <a
+                  href={`/samples/banners/${banner.slug}/`}
+                  aria-label={`詳しく見る（${banner.title.join("")}）`}
+                  class="text-[0.8125rem] font-bold leading-6 text-primary-ink underline underline-offset-4 after:absolute after:inset-0 group-hover:no-underline sm:text-sm"
+                >
+                  詳しく見る
+                </a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

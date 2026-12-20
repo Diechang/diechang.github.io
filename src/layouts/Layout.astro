@@ -106,6 +106,12 @@ import Footer from "../components/Footer.astro";
     --color-text-muted: 71 85 105; /* Slate 600 */
     --color-primary: 249 115 22; /* Orange 500 */
     --color-accent: 234 179 8; /* Yellow 500 */
+    /*
+      文字・ボタンの地・枠・罫に使う、primary / accent より一段濃い色。
+      小さな文字の基準（4.5:1）まで暗くすると茶色に寄って渋く見えるので、ここで止める
+    */
+    --color-primary-ink: 234 88 12; /* Orange 600 */
+    --color-accent-ink: 217 119 6; /* Amber 600 */
   }
 
   .dark {
@@ -116,6 +122,13 @@ import Footer from "../components/Footer.astro";
     --color-text-muted: 203 213 225; /* Slate 300 */
     --color-primary: 99 102 241; /* Indigo 500 */
     --color-accent: 56 189 248; /* Sky 400 */
+    --color-primary-ink: 129 140 248; /* Indigo 400 */
+    --color-accent-ink: 56 189 248; /* Sky 400 */
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-primary-ink));
+    outline-offset: 3px;
   }
 
   /* Webkitブラウザ用のカスタムスクロールバー */

@@ -1,0 +1,82 @@
+---
+// 「AIの活用」。作業ごとに1枚のカードにし、AIに任せる作業と私が担う作業を並べて対比させる。
+// accent は「AIを使ったところ」だけに使う色なので、AIの側にだけ付ける。
+// PCは左右、スマホは上下。順序のある流れに見えないよう、番号や矢印は付けない。
+// 文言の正本は docs/contents/content.md の「3. AIの活用」。
+const tasks = [
+  {
+    name: "実装",
+    ai: "コードの作成、修正案の洗い出し",
+    me: "設計、使用技術の選定、コードの精査と手直し",
+    tools: ["Claude", "VS Code"],
+  },
+  {
+    name: "調査・整理",
+    ai: "仕様書や既存コードの読み取り、確認事項の洗い出し",
+    me: "作業範囲と進め方の決定",
+    tools: ["Claude", "ChatGPT"],
+  },
+  {
+    name: "検証",
+    ai: "表示速度、配色のコントラスト、文字サイズのチェック",
+    me: "実機での動作確認、公開してよいかの判断",
+    tools: ["Claude", "Lighthouse"],
+  },
+  {
+    name: "AIアプリの調整",
+    ai: "AIへの指示文と、テスト用の質問のたたき台作成",
+    me: "質問内容の精査と不足分の追加、回答の精度と業務で使えるかの確認",
+    tools: ["Claude", "ChatGPT"],
+  },
+  {
+    name: "デザイン・画像",
+    ai: "デザイン案の作成、画像の生成",
+    me: "案の選定、レイアウトの調整、画像の補正",
+    tools: ["ChatGPT", "Figma", "Photoshop"],
+  },
+  {
+    name: "文章",
+    ai: "文案の作成（複数案）",
+    me: "案の選定と推敲",
+    tools: ["Claude", "ChatGPT"],
+  },
+];
+---
+
+<section id="ai" class="scroll-mt-16 bg-surface py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold md:text-4xl">AIの活用</h2>
+    <p class="mt-5 max-w-2xl text-justify leading-loose">
+      作業ごとに、AIに任せる部分と私が担う部分を分けています。作業の時間はAIで短縮し、仕上がりの判断は私自身が行います。
+    </p>
+
+    <ul class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-2 lg:gap-6">
+      {
+        tasks.map((task) => (
+          <li class="flex flex-col rounded-lg bg-bg p-5 ring-1 ring-text-muted/15 sm:p-7">
+            <h3 class="text-xl font-bold">{task.name}</h3>
+            {/* 上の罫の色で、AIと私の担当を分ける。色だけに頼らないよう項目名も必ず添える */}
+            <dl class="mt-4 grid flex-1 content-start gap-5 sm:grid-cols-2 sm:gap-6">
+              <div class="border-t-2 border-accent-ink pt-3">
+                <dt class="text-sm font-bold text-accent-ink">AIに任せる作業</dt>
+                <dd class="mt-1 text-justify leading-relaxed">{task.ai}</dd>
+              </div>
+              <div class="border-t-2 border-text-main/70 pt-3">
+                <dt class="text-sm font-bold">私が担う作業</dt>
+                <dd class="mt-1 text-justify leading-relaxed">{task.me}</dd>
+              </div>
+            </dl>
+            <dl class="mt-5 flex flex-wrap items-baseline gap-x-3 text-sm text-text-muted">
+              <dt>使用ツール</dt>
+              <dd>{task.tools.join(" / ")}</dd>
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 max-w-2xl text-justify leading-loose lg:mt-10">
+      各事例でAIをどう使ったかは、事例ごとに記載しています。AIを使わない進め方をご希望の場合も、お気軽にご相談ください。
+    </p>
+  </div>
+</section>
