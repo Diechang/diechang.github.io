@@ -1,0 +1,145 @@
+---
+// 「ご依頼の流れ」。依頼の種類によって進め方が違うので、4種類をタブで切り替える。既定は「フロントエンド開発・コーディング」。
+// AIの使い方は「AIの活用」が受け持つので、ここでは繰り返さない。
+// JavaScript が動かないときは、4つとも見出し付きで縦に並べる。
+// 文言の正本は docs/contents/content.md の「7. ご依頼の流れ」。
+import Sentences from "./Sentences.astro";
+
+const flows = [
+  {
+    id: "frontend",
+    name: "フロントエンド開発・コーディング",
+    steps: [
+      ["ご相談", "デザインデータや仕様書、開発環境についてお知らせください。開発途中からの参加にも対応します。"],
+      ["お見積もり", "作業範囲と工数をもとに、費用と納期をご提示します。"],
+      ["開発・実装", "ご指定の環境（Git、タスク管理ツールなど）に合わせて進め、途中経過も共有します。"],
+      ["ご確認・修正", "実際の画面と動作をご確認いただきます。お客様のご都合による修正は、2回まで無料です。"],
+      ["納品", "ソースコード一式をお渡しします。リポジトリへの反映でも対応できます。"],
+    ],
+  },
+  {
+    id: "ai-app",
+    name: "AIアプリ開発",
+    steps: [
+      ["ヒアリング", "現在の業務の流れと、お困りごとを伺います。"],
+      ["ご提案・お見積もり", "AIで効率化できる作業と、その方法・費用をご提示します。"],
+      ["開発", "合意した内容で開発を進め、途中経過も共有します。"],
+      ["試験運用", "実際の業務で使っていただき、使い勝手を調整します。"],
+      ["導入・納品", "操作方法のご説明まで行います。"],
+    ],
+  },
+  {
+    id: "banner",
+    name: "バナーデザイン",
+    steps: [
+      ["ヒアリング", "掲載先、サイズ、載せたい文言や写真を伺います。"],
+      ["お見積もり", "点数とサイズをもとに費用をご提示します。"],
+      ["デザイン案のご提出", "方向性の異なる案を複数ご用意します。"],
+      ["修正", "お選びいただいた案を仕上げます。お客様のご都合による修正は、2回まで無料です。"],
+      ["納品", "各サイズの画像データをお渡しします。ご希望に応じて、文言を差し替えられる形式のデータもお渡しします。"],
+    ],
+  },
+  {
+    id: "website",
+    name: "ホームページ制作",
+    steps: [
+      ["ヒアリング", "サイトの目的、掲載したい内容、ご希望の納期を伺います。決まっていないことがあっても問題ありません。"],
+      ["ご提案・お見積もり", "サイトの構成と費用をご提示します。"],
+      ["デザイン", "トップページのデザインで方向性を固めてから、下層ページを制作します。"],
+      ["コーディング", "スマートフォンとPCの両方で、表示と動作を確認しながら組み上げます。"],
+      ["ご確認・修正", "テスト環境で実際の画面をご確認いただきます。お客様のご都合による修正は、2回まで無料です。"],
+      ["公開・納品", "データ一式をお渡しします。サーバーへの公開作業もご相談ください。"],
+    ],
+  },
+];
+---
+
+<section id="flow" class="scroll-mt-16 bg-surface py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold md:text-4xl">ご依頼の流れ</h2>
+    <p class="mt-5 text-justify leading-loose">
+      <Sentences text="ご依頼の内容によって進め方が異なります。AIに任せる範囲は「AIの活用」をご覧ください。" />
+    </p>
+
+    {/* タブは JavaScript が動いたときだけ出す */}
+    <div
+      role="tablist"
+      aria-label="ご依頼の種類"
+      data-flow-tabs
+      hidden
+      class="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:mt-10"
+    >
+      {
+        flows.map((flow, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`flow-tab-${flow.id}`}
+            aria-controls={`flow-${flow.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            class="min-h-11 rounded-md border border-primary-ink px-4 py-2 text-sm font-bold leading-snug text-primary-ink transition-colors hover:bg-bg aria-selected:bg-primary-ink aria-selected:text-bg sm:text-base [word-break:keep-all]"
+          >
+            {/* スマホで語の途中で折れないよう、「・」の後でだけ改行する */}
+            {flow.name.split("・").map((part, i) => (i ? <>・<wbr />{part}</> : part))}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      flows.map((flow) => (
+        <div id={`flow-${flow.id}`} role="tabpanel" aria-labelledby={`flow-tab-${flow.id}`} data-flow-panel class="mt-8">
+          <h3 data-flow-heading class="text-xl font-bold">
+            {flow.name}
+          </h3>
+          {/* 順序のある流れなので番号を付ける。PCは横に、スマホは縦に並べる */}
+          <ol class={`mt-5 grid gap-x-6 gap-y-6 ${flow.steps.length > 5 ? "lg:grid-cols-6" : "lg:grid-cols-5"}`}>
+            {flow.steps.map(([name, text], index) => (
+              <li class="border-t-2 border-text-main/70 pt-4">
+                <p class="flex items-baseline gap-3 font-bold">
+                  <span class="text-2xl tabular-nums leading-none">{index + 1}</span>
+                  <span class="text-lg leading-snug">{name}</span>
+                </p>
+                <p class="mt-2 text-justify leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+
+    {/* ページの描画前に切り替えて、4つ全部が一瞬見えるのを防ぐ */}
+    <script is:inline>
+      (() => {
+        const tablist = document.querySelector("[data-flow-tabs]");
+        if (!tablist) return;
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const panels = [...document.querySelectorAll("[data-flow-panel]")];
+        const select = (tab) => {
+          tabs.forEach((item, index) => {
+            const selected = item === tab;
+            item.setAttribute("aria-selected", String(selected));
+            item.tabIndex = selected ? 0 : -1;
+            panels[index].hidden = !selected;
+          });
+        };
+        tablist.hidden = false;
+        // タブの名前と同じ見出しは、タブがあるときは読み上げにだけ残す
+        document.querySelectorAll("[data-flow-heading]").forEach((heading) => heading.classList.add("sr-only"));
+        select(tabs[0]);
+        tabs.forEach((tab) => tab.addEventListener("click", () => select(tab)));
+        tablist.addEventListener("keydown", (event) => {
+          const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[event.key];
+          const edge = { Home: 0, End: tabs.length - 1 }[event.key];
+          if (step === undefined && edge === undefined) return;
+          event.preventDefault();
+          const current = tabs.indexOf(document.activeElement);
+          const next = edge ?? (current + step + tabs.length) % tabs.length;
+          select(tabs[next]);
+          tabs[next].focus();
+        });
+      })();
+    </script>
+  </div>
+</section>

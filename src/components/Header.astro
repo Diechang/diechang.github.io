@@ -3,10 +3,10 @@
 const top = Astro.url.pathname === "/" ? "" : "/";
 
 const navItems = [
-  { name: "自己紹介", href: "#about" },
-  { name: "スキル", href: "#skills" },
-  { name: "制作実績", href: "#experience" },
-  { name: "料金目安", href: "#pricing" },
+  { name: "対応業務", href: "#services" },
+  { name: "制作事例", href: "#works" },
+  { name: "AIの活用", href: "#ai" },
+  { name: "料金", href: "#pricing" },
   { name: "お問い合わせ", href: "#contact" },
 ].map((item) => ({ ...item, href: top + item.href }));
 ---

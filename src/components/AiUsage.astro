@@ -2,7 +2,7 @@
 // 「AIの活用」。作業ごとに1枚のカードにし、AIに任せる作業と私が担う作業を並べて対比させる。
 // accent は「AIを使ったところ」だけに使う色なので、AIの側にだけ付ける。
 // PCは左右、スマホは上下。順序のある流れに見えないよう、番号や矢印は付けない。
-// 文言の正本は docs/contents/content.md の「3. AIの活用」。
+// 文言の正本は docs/contents/content.md の「4. AIの活用」。
 import Sentences from "./Sentences.astro";
 
 const tasks = [
@@ -45,9 +45,9 @@ const tasks = [
 ];
 ---
 
-<section id="ai" class="scroll-mt-16 bg-surface py-20 lg:py-28">
+<section id="ai" class="scroll-mt-16 py-20 lg:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl font-bold md:text-4xl">AIの活用</h2>
+    <h2 class="text-3xl font-bold md:text-4xl"><span class="text-accent-ink">AI</span>の活用</h2>
     <p class="mt-5 text-justify leading-loose">
       <Sentences text="作業ごとに、AIに任せる部分と私が担う部分を分けています。作業の時間はAIで短縮し、仕上がりの判断は私自身が行います。" />
     </p>
@@ -55,7 +55,7 @@ const tasks = [
     <ul class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-2 lg:gap-6">
       {
         tasks.map((task) => (
-          <li class="flex flex-col rounded-lg bg-bg p-5 ring-1 ring-text-muted/15 sm:p-7">
+          <li class="flex flex-col rounded-lg bg-surface p-5 sm:p-7">
             <h3 class="text-xl font-bold">{task.name}</h3>
             {/* 上の罫の色で、AIと私の担当を分ける。色だけに頼らないよう項目名も必ず添える */}
             <dl class="mt-4 grid flex-1 content-start gap-5 sm:grid-cols-2 sm:gap-6">

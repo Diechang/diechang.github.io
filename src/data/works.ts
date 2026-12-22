@@ -1,4 +1,4 @@
-// 制作事例のデータ。文言の正本は docs/contents/content.md の「4. 制作事例」。
+// 制作事例のデータ。文言の正本は docs/contents/content.md の「3. 制作事例」。
 // トップの一覧と、バナー詳細ページ（/samples/banners/<slug>/）の両方からここを読む。
 import type { ImageMetadata } from "astro";
 import kanaya from "../assets/samples/works/kanaya.webp";

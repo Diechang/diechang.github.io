@@ -1,12 +1,12 @@
 ---
 // 「制作事例」。サイト3件（横長の大きいカード）とバナー8セット（小さいカード）の2段に分ける。
-// 文言の正本は docs/contents/content.md の「4. 制作事例」。データは src/data/works.ts。
+// 文言の正本は docs/contents/content.md の「3. 制作事例」。データは src/data/works.ts。
 import { Image } from "astro:assets";
 import Sentences from "./Sentences.astro";
 import { banners, sites } from "../data/works";
 ---
 
-<section id="works" class="scroll-mt-16 py-20 lg:py-24">
+<section id="works" class="scroll-mt-16 bg-surface py-20 lg:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <h2 class="text-3xl font-bold md:text-4xl">制作事例</h2>
     <p class="mt-5 text-justify leading-loose">
@@ -17,7 +17,7 @@ import { banners, sites } from "../data/works";
     <ul class="mt-5 grid gap-6 lg:gap-8">
       {
         sites.map((site) => (
-          <li class="overflow-hidden rounded-lg bg-surface lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-7 lg:p-7">
+          <li class="overflow-hidden rounded-lg bg-bg ring-1 ring-text-muted/15 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-7 lg:p-7">
             {/*
               スマホは上から順に積む。PCは2列で、左に画面とタグ、右に説明とボタンを置く。
               左右の高さの差は真ん中の行で吸収する
@@ -49,7 +49,7 @@ import { banners, sites } from "../data/works";
               <p class="mt-0.5 text-sm">{site.type}</p>
 
               <dl class="mt-4 text-[0.9375rem] leading-relaxed">
-                <dt class="text-sm font-bold">ご依頼</dt>
+                <dt class="text-sm font-bold">ご依頼内容</dt>
                 <dd class="mt-1 text-justify">{site.brief}</dd>
               </dl>
 

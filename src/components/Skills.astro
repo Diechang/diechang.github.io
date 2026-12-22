@@ -1,64 +1,53 @@
 ---
-const skills = {
-  Design: ["Figma", "Adobe XD", "Adobe Photoshop", "Adobe Illustrator"],
-  Frontend: [
-    "HTML / CSS (SCSS)",
-    "JavaScript",
-    "Vue / Nuxt",
-    "React",
-    "jQuery",
-    "Webpack / Vite",
-    "UI/UX Design",
-  ],
-  Backend: ["Ruby on Rails", "PHP (Laravel / CakePHP / CodeIgniter)"],
-  Tools: [
-    "Git / GitHub / Bitbucket",
-    "Jira",
-    "Discord / Slack / Chatwork / Notion / Zoom",
-  ],
-};
+// 「スキルセット」。製品名を挙げるのはこのセクションだけ。
+// AI（対話型のAI）と Workflow（AIを組み込んだアプリや業務フローを作る道具）を分け、AIアプリ開発の裏付けとして先頭に置く。
+// 文言の正本は docs/contents/content.md の「6. スキルセット」。
+const skills = [
+  { label: "AI", items: ["Claude", "ChatGPT", "Gemini"] },
+  { label: "Workflow", items: ["Dify", "n8n"] },
+  {
+    label: "Frontend",
+    items: [
+      "HTML / CSS（SCSS・Tailwind CSS・BEM）",
+      "JavaScript",
+      "TypeScript",
+      "Astro",
+      "Vue / Nuxt",
+      "React",
+      "jQuery",
+      "GSAP",
+      "Vite / Webpack",
+    ],
+  },
+  { label: "Backend", items: ["Ruby on Rails", "PHP（Laravel / CakePHP / CodeIgniter）", "WordPress"] },
+  { label: "Design", items: ["Figma", "Adobe XD", "Photoshop", "Illustrator"] },
+  {
+    label: "Tools",
+    items: ["VS Code", "Git / GitHub / Bitbucket", "Lighthouse", "Jira", "Slack / Chatwork / Discord / Notion"],
+  },
+];
 ---
 
-<section id="skills" class="py-24 bg-bg relative overflow-hidden">
-  <!-- 背景装飾 -->
-  <div
-    class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
-  >
-  </div>
-  <div
-    class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
-  >
-  </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-text-main mb-4">
-        スキルセット
-      </h2>
-      <p class="text-text-muted max-w-2xl mx-auto">
-        フロントエンドからバックエンドまで、実務ベースで幅広い技術領域をカバーしています。
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<section id="skills" class="scroll-mt-16 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold md:text-4xl">スキルセット</h2>
+    <dl class="mt-8 lg:mt-10">
       {
-        Object.entries(skills).map(([category, items]) => (
-          <div class="bg-surface rounded-xl p-6 border border-text-muted/10 hover:border-primary/30 transition-colors group">
-            <h3 class="text-xl font-semibold text-text-main mb-6 flex items-center">
-              <span class="w-2 h-8 bg-primary rounded-full mr-3 group-hover:h-10 transition-all" />
-              {category}
-            </h3>
-            <ul class="space-y-3">
-              {items.map((item) => (
-                <li class="text-text-muted text-sm flex items-center">
-                  <span class="w-1.5 h-1.5 bg-primary/50 rounded-full mr-2" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+        skills.map((skill) => (
+          <div class="border-t border-text-muted/25 py-5 sm:grid sm:grid-cols-[10rem_1fr] sm:items-baseline">
+            <dt class="font-bold" lang="en">
+              {skill.label}
+            </dt>
+            <dd class="mt-3 sm:mt-0">
+              <ul class="flex flex-wrap gap-2 text-sm leading-6">
+                {skill.items.map((item) => (
+                  <li class="rounded bg-text-muted/15 px-2.5">{item}</li>
+                ))}
+              </ul>
+            </dd>
           </div>
         ))
       }
-    </div>
+    </dl>
   </div>
 </section>
