@@ -1,0 +1,12 @@
+---
+// 説明文の改行位置をそろえる。タブレット以上では、1行に収まらないときに「。」の後で改行する。
+// 文ごとに inline-block にするので、次の文が同じ行に収まればそのまま続く。1文が1行より長いときは、その文の中で折り返す。
+// スマホは1行が短く、文ごとに改行すると右が大きく空くので、ふつうに流す。
+interface Props {
+  text: string;
+}
+
+const sentences = Astro.props.text.split(/(?<=。)/);
+---
+
+{sentences.map((sentence) => <span class="md:inline-block">{sentence}</span>)}

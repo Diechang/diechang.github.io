@@ -1,96 +1,133 @@
-<section
-  id="about"
-  class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
->
-  <!-- Background Images with Parallax -->
-  <div class="absolute inset-0 w-full h-full z-0">
-    <!-- Light Mode Background -->
-    <div
-      class="absolute inset-0 w-full h-full bg-cover bg-center opacity-50 dark:opacity-0 transition-opacity duration-500 parallax-bg"
-      style="background-image: url('/img/kanazawa_station_day2.jpg');"
-    >
+---
+// 写真（ライト＝昼／ダーク＝サイバー調の金沢駅）を敷き、見出しを重ねる。
+// 写真の強さは ver01 と同じ（不透明度50%に、上80%・中央50%・下100%の地色を重ねる）。
+// 濃さは文字とのコントラスト（本文とリンク 4.5:1、見出し 3:1）を測って決めたので、薄くするときは測り直す。
+// 文言の正本は docs/contents/content.md の「1. Hero」。
+import { Image, Picture } from "astro:assets";
+import iconDark from "../assets/hero/icon-dark.png";
+import iconLight from "../assets/hero/icon-light.png";
+import stationCyber from "../assets/hero/station-cyber.jpg";
+import stationDay from "../assets/hero/station-day.jpg";
+
+// 使わないテーマの画像を読み込ませないため、display: none と遅延読み込みを組み合わせる
+const photos = [
+  { src: stationDay, show: "dark:hidden", position: "object-[42%_50%]" },
+  { src: stationCyber, show: "hidden dark:block", position: "object-[50%_60%]" },
+];
+const icons = [
+  { src: iconLight, show: "dark:hidden" },
+  { src: iconDark, show: "hidden dark:block" },
+];
+---
+
+<section id="top" class="relative overflow-hidden pt-16">
+  <div class="absolute inset-x-0 top-0 h-[25rem] overflow-hidden lg:h-full">
+    <div class="h-full" data-parallax>
+      {
+        photos.map((photo) => (
+          <Picture
+            src={photo.src}
+            formats={["avif", "webp"]}
+            widths={[750, 1200, 1800]}
+            sizes="(min-width: 1024px) 100vw, 38rem"
+            quality={50}
+            alt=""
+            loading="lazy"
+            pictureAttributes={{ class: `h-full ${photo.show}` }}
+            class={`h-full w-full object-cover opacity-50 ${photo.position}`}
+          />
+        ))
+      }
     </div>
-    <!-- Dark Mode Background -->
-    <div
-      class="absolute inset-0 w-full h-full bg-cover bg-center opacity-0 dark:opacity-50 transition-opacity duration-500 parallax-bg"
-      style="background-image: url('/img/kanazawa_station_cyber1.jpg');"
-    >
-    </div>
-    <!-- Overlay Gradient for better text readability -->
-    <div
-      class="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/50 to-bg z-10"
-    >
-    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/50 to-bg"></div>
+    {/* PCは文字が左に寄るので、左側だけもう一段沈める */}
+    <div class="absolute inset-0 hidden bg-gradient-to-r from-bg/80 from-30% to-bg/0 to-70% lg:block"></div>
   </div>
 
-  <!-- Content -->
-  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <!-- Icon -->
-    <div class="mb-8 flex justify-center">
-      <div class="relative w-32 h-32">
-        <img
-          src="/img/icon.png"
-          alt="Daisuke Yokogawa Icon"
-          class="absolute inset-0 w-full h-full rounded-full border-4 border-surface shadow-xl transition-opacity duration-500 opacity-100 dark:opacity-0"
-        />
-        <img
-          src="/img/icon_cyber.png"
-          alt="Daisuke Yokogawa Icon"
-          class="absolute inset-0 w-full h-full rounded-full border-4 border-surface shadow-xl transition-opacity duration-500 opacity-0 dark:opacity-100"
-        />
-      </div>
-    </div>
-
-    <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-8">
-      <span
-        class="block text-lg sm:text-xl md:text-2xl text-text-main mb-4 font-medium tracking-wide"
-      >
-        石川県・金沢市を中心に、全国のWeb開発を支えるフロントエンドエンジニア
+  <div
+    class="relative mx-auto max-w-7xl px-4 pb-16 pt-40 sm:px-6 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:px-8 lg:py-20"
+  >
+    {/*
+      スマホでは2行とも画面の幅いっぱいに伸ばし、右端をそろえる。
+      割る数は Inter Bold で組んだときの行の長さ（文字サイズの約6.5倍と約9.2倍）に少し余裕を足したもの
+    */}
+    {/* 英字の見出しは飾り。検索エンジンに読ませる見出しは下の h1 */}
+    <p lang="en" class="whitespace-nowrap font-bold leading-none tracking-tight">
+      <span class="block text-[min(calc((100vw-2rem)/6.5),5.5rem)] lg:text-[clamp(2.75rem,9vw,7.5rem)]">
+        <span class="text-accent-ink">AI</span> × Frontend
       </span>
-      <span
-        class="block text-4xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-6 pb-2"
-      >
-        Daisuke Yokogawa
+      <span class="mt-2 block text-[min(calc((100vw-2rem)/9.3),3.875rem)] lg:text-[clamp(1.5rem,4.5vw,3.75rem)] lg:mt-4">
+        based in Kanazawa
       </span>
-    </h1>
-
-    <p
-      class="mt-4 text-lg sm:text-xl text-text-muted max-w-3xl mx-auto mb-10 leading-relaxed"
-    >
-      デザインからコーディング、フロントエンド、バックエンドまで一貫して対応。<br
-        class="hidden sm:block"
-      />
-      工程を横断した理解と実装力で、スムーズな進行と確かな品質を提供します。
     </p>
 
-    <div class="flex justify-center gap-4">
-      <a
-        href="#works"
-        class="px-8 py-3 rounded-full bg-primary text-white font-medium hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
-      >
-        制作実績
-      </a>
-      <a
-        href="#contact"
-        class="px-8 py-3 rounded-full bg-surface text-text-main border border-text-muted/20 hover:border-primary/50 transition-all"
-      >
-        お問い合わせ
-      </a>
+    <div class="mt-8 max-w-xl lg:mt-12">
+      <div class="flex items-center gap-4">
+        {
+          icons.map((icon) => (
+            <Image
+              src={icon.src}
+              width={80}
+              height={80}
+              densities={[1, 2, 3]}
+              alt=""
+              class={`h-16 w-16 flex-none rounded-full border-2 border-bg sm:h-20 sm:w-20 ${icon.show}`}
+            />
+          ))
+        }
+        <h1 class="font-bold">
+          <span class="block text-[0.9375rem] min-[375px]:text-base sm:text-lg">AI駆動フロントエンドエンジニア</span>
+          <span class="mt-0.5 block text-2xl sm:text-3xl">横川大輔</span>
+        </h1>
+      </div>
+      {/*
+        本文に text-wrap: pretty は使わない。Safari は全行を短く折るので、スマホで右側が60〜80px空く。
+        代わりに両端揃えにして行の右端をそろえる（AIの活用・制作事例の本文も同じ）
+      */}
+      <p class="mt-5 text-justify leading-[1.9]">
+        石川県金沢市を拠点とするフロントエンドエンジニアです。要件の整理から実装、公開前の検証まで、日々の作業にAIを組み込んで開発しています。AIに任せる作業と私が判断する作業の分け方は、<a
+          href="#ai"
+          class="text-primary-ink underline underline-offset-4 hover:no-underline"
+          >「AIの活用」</a
+        >でご紹介しています。
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="#works"
+          class="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md bg-primary-ink px-3 sm:flex-none sm:px-6 font-bold text-bg transition-opacity hover:opacity-85"
+        >
+          制作事例を見る
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md border border-primary-ink bg-bg px-3 sm:flex-none sm:px-6 font-bold text-primary-ink transition-colors hover:bg-surface"
+        >
+          お問い合わせ
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Parallax Effect
-  document.addEventListener("scroll", () => {
-    const scrollPosition = window.scrollY;
-    const parallaxBgs = document.querySelectorAll(".parallax-bg");
+  // 写真をスクロールの半分の速さで動かす。下へずれたぶんの隙間は常に画面の上端より上に来る
+  const target = document.querySelector<HTMLElement>("[data-parallax]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let ticking = false;
 
-    parallaxBgs.forEach((bg) => {
-      // Move background at a slower speed than scroll
-      const speed = 0.5;
-      (bg as HTMLElement).style.transform =
-        `translateY(${scrollPosition * speed}px)`;
-    });
-  });
+  const move = () => {
+    ticking = false;
+    if (!target) return;
+    // Heroを通り過ぎたあとは動かさない
+    const y = Math.min(window.scrollY, target.offsetHeight);
+    target.style.transform = reduced.matches ? "" : `translateY(${y * 0.5}px)`;
+  };
+  const request = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(move);
+  };
+  window.addEventListener("scroll", request, { passive: true });
+  reduced.addEventListener("change", request);
+  move();
 </script>

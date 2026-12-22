@@ -1,73 +1,37 @@
 ---
-// src/components/PricingCard.astro
-// 料金表カードの共通ラッパーコンポーネント
-
+// 料金表のカード。業務1つぶんの見出し・時間単価・説明・注記を持ち、中身（PricingItem など）は slot に入れる。
 interface Props {
   title: string;
+  /** 時間単価など、見出しの横に添える短い情報 */
   badge?: string;
   description?: string;
   note?: string;
+  /** 内訳の行を持たない業務の金額（「要お見積り」も入る） */
+  price?: string;
+  /** price に添える単位（「/ 枚」など） */
+  unit?: string;
   class?: string;
 }
 
-const { title, badge, description, note, class: className = "" } = Astro.props;
+const { title, badge, description, note, price, unit, class: className = "" } = Astro.props;
 ---
 
-<div
-  class={`bg-surface rounded-2xl p-6 md:p-8 border border-text-muted/10 shadow-sm flex flex-col justify-between hover:border-primary/30 transition-all duration-300 group ${className}`}
->
-  <div>
-    <!-- ヘッダー -->
-    <div
-      class="flex items-center justify-between mb-6 pb-4 border-b border-text-muted/10"
-    >
-      <h3 class="text-xl font-semibold text-text-main flex items-center">
-        <span
-          class="w-1.5 h-6 bg-primary rounded-full mr-3 group-hover:h-8 transition-all"
-        ></span>
-        {title}
-      </h3>
-      {
-        badge && (
-          <span class="px-3 py-1 text-xs font-semibold bg-primary/10 text-primary rounded-full">
-            {badge}
-          </span>
-        )
-      }
-    </div>
+<div class={`rounded-lg bg-surface p-5 sm:p-7 ${className}`}>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <h3 class="text-xl font-bold">{title}</h3>
+    {badge && <p class="text-sm font-bold">{badge}</p>}
+  </div>
+  {description && <p class="mt-3 text-justify text-sm leading-relaxed text-text-muted">{description}</p>}
+  <div class="mt-5 border-t-2 border-text-main/70">
     {
-      description && (
-        <p class="text-text-muted text-sm mb-6 leading-relaxed">
-          {description}
+      price && (
+        <p class="border-b border-text-muted/25 py-4 text-lg font-bold tabular-nums">
+          {price}
+          {unit && <span class="ml-1 text-sm font-normal text-text-muted">{unit}</span>}
         </p>
       )
     }
-
-    <!-- コンテンツ表示用スロット -->
     <slot />
   </div>
-
-  <!-- フッター注記 -->
-  {
-    note && (
-      <div class="mt-8 pt-4 border-t border-text-muted/10">
-        <p class="text-sm text-text-muted flex items-start leading-relaxed">
-          <svg
-            class="w-4 h-4 text-primary mr-1.5 flex-shrink-0 mt-0.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          {note}
-        </p>
-      </div>
-    )
-  }
+  {note && <p class="mt-5 text-justify text-sm leading-relaxed text-text-muted">※{note}</p>}
 </div>

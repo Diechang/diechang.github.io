@@ -27,6 +27,9 @@ export default {
 					900: '#312e81',
 					950: '#1e1b4b',
 				},
+				// 文字・ボタンの地・枠・罫に使う濃い色。primary は「押せるもの」、accent は「AIを使ったところ」にだけ使う
+				'primary-ink': 'rgb(var(--color-primary-ink) / <alpha-value>)',
+				'accent-ink': 'rgb(var(--color-accent-ink) / <alpha-value>)',
 				// Accent color for warm (light) / cool (dark) distinction
 				accent: 'rgb(var(--color-accent) / <alpha-value>)',
 			},

@@ -1,0 +1,80 @@
+{
+  "_readme": [
+    "このファイルだけを直せば、お品書きと営業時間が更新できます。",
+    "・品を増やす → menu の中の items に1行足す。price は数字だけ（円は自動で付きます）",
+    "・季節限定にする → seasons に [\"summer\"] のように書く。通年なら seasons を書かない",
+    "・売り切れ → その品に \"soldOut\": true を足す（お品書きに「本日売り切れ」と出ます）",
+    "・臨時休業 → hours.closedDates に \"2026-05-03\" の形式で足す",
+    "・定休日を変える → hours.closedWeekdays（0=日 1=月 2=火 3=水 4=木 5=金 6=土）",
+    "書き換えたら、カンマの付け忘れだけ気をつけてください。"
+  ],
+
+  "hours": {
+    "timeZone": "Asia/Tokyo",
+    "open": "11:00",
+    "close": "18:00",
+    "lastOrder": "17:30",
+    "lastOrderLabel": "お茶のラストオーダー",
+    "closedWeekdays": [3],
+    "closedDates": [],
+    "closedNote": "年末年始は休みます"
+  },
+
+  "seasons": [
+    { "id": "spring", "label": "春", "months": [3, 4, 5] },
+    { "id": "summer", "label": "夏", "months": [6, 7, 8] },
+    { "id": "autumn", "label": "秋", "months": [9, 10, 11] },
+    { "id": "winter", "label": "冬", "months": [12, 1, 2] }
+  ],
+
+  "menu": [
+    {
+      "group": "お茶",
+      "items": [
+        {
+          "name": "煎茶（本日の一種）",
+          "price": 700,
+          "note": "加賀の在来種を中心に、季節で替わります"
+        },
+        {
+          "name": "ほうじ茶",
+          "price": 600,
+          "note": "自家焙煎。香りを強めに引いています"
+        },
+        { "name": "抹茶", "price": 800 },
+        {
+          "name": "冷やし煎茶",
+          "price": 700,
+          "note": "氷で淹れて、甘みを強く出しています",
+          "seasons": ["summer"]
+        }
+      ]
+    },
+    {
+      "group": "お茶と甘味",
+      "items": [
+        { "name": "抹茶と季節の上生菓子", "price": 1200 },
+        { "name": "煎茶と水羊羹", "price": 1100 },
+        { "name": "ほうじ茶とわらび餅", "price": 1000 },
+        { "name": "煎茶と桜餅", "price": 1100, "seasons": ["spring"] },
+        { "name": "抹茶と葛切り", "price": 1200, "seasons": ["summer"] },
+        { "name": "抹茶と栗きんとん", "price": 1300, "seasons": ["autumn"] },
+        { "name": "煎茶と花びら餅", "price": 1200, "seasons": ["winter"] }
+      ]
+    },
+    {
+      "group": "甘味のみ",
+      "items": [
+        { "name": "季節の上生菓子", "price": 600 },
+        { "name": "水羊羹", "price": 500 },
+        { "name": "わらび餅", "price": 600 },
+        { "name": "桜餅", "price": 600, "seasons": ["spring"] },
+        { "name": "葛切り", "price": 700, "seasons": ["summer"] },
+        { "name": "栗蒸し羊羹", "price": 650, "seasons": ["autumn"] },
+        { "name": "善哉", "price": 700, "seasons": ["winter"] }
+      ]
+    }
+  ],
+
+  "menuNote": "甘味は数に限りがあります。売り切れの日もございます。"
+}

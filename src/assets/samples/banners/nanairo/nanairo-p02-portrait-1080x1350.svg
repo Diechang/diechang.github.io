@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<style>@font-face{font-family:Jost;src:url("Jost.ttf");font-weight:100 900}text{font-feature-settings:"lnum"}</style>
+<rect x="0" y="0" width="1080" height="1350" fill="#D9C9B6"/>
+<svg x="60" y="40" width="348.8" height="64" viewBox="0 0 218 40">
+  <g fill="none" stroke="#2E2E30" stroke-width="3.7" stroke-linecap="square">
+    <path d="M3 37V12m0 13c0-17 23-21 23-3v15"/>
+    <ellipse cx="48" cy="25" rx="13" ry="12"/>
+    <path d="M61 13v24m11 0V12m0 13c0-17 23-21 23-3v15"/>
+    <ellipse cx="117" cy="25" rx="13" ry="12"/>
+    <path d="M130 13v24m12-24v24m12 0V12m0 13c1-10 9-14 17-13"/>
+    <ellipse cx="194" cy="25" rx="17" ry="12"/>
+  </g>
+  <circle cx="142" cy="5" r="2.7" fill="#2E2E30"/>
+</svg>
+<text x="1020" y="94" font-family="Jost, 'Noto Sans JP'" font-size="56" font-weight="700" fill="#2E2E30" text-anchor="end" letter-spacing="0">平日限定クーポン</text>
+<rect x="60" y="148" width="960" height="998" fill="#FFFFFF"/>
+<rect x="60" y="148" width="960" height="424" fill="#2E2E30"/>
+<path d="M94 572H992" fill="none" stroke="#D9C9B6" stroke-width="5" stroke-dasharray="5 13" stroke-linecap="square"/>
+<circle cx="60" cy="572" r="20" fill="#D9C9B6"/>
+<circle cx="1020" cy="572" r="20" fill="#D9C9B6"/>
+<text x="108" y="250" font-family="Jost, 'Noto Sans JP'" font-size="60" font-weight="500" fill="#FFFFFF" text-anchor="start" letter-spacing="0">月〜木 限定</text>
+<text x="98" y="500" font-family="Jost, 'Noto Sans JP'" font-size="310" font-weight="500" fill="#D9C9B6" text-anchor="start" letter-spacing="-7">25<tspan dx="10" font-size="150" letter-spacing="0">%</tspan><tspan dx="28" font-size="150" fill="#FFFFFF" letter-spacing="2">OFF</tspan></text>
+<text x="108" y="680" font-family="Jost, 'Noto Sans JP'" font-size="62" font-weight="500" fill="#2E2E30" text-anchor="start" letter-spacing="0">カット＋トリートメント</text>
+<text x="108" y="776" font-family="Jost, 'Noto Sans JP'" font-size="58" font-weight="400" fill="#2E2E30" text-anchor="start" letter-spacing="0">通常 <tspan text-decoration="line-through">6,600円</tspan></text>
+<text x="100" y="982" font-family="Jost, 'Noto Sans JP'" font-size="240" font-weight="500" fill="#2E2E30" text-anchor="start" letter-spacing="-5">4,950<tspan dx="10" font-size="80" letter-spacing="0">円</tspan></text>
+<text x="108" y="1088" font-family="Jost, 'Noto Sans JP'" font-size="60" font-weight="500" fill="#2E2E30" text-anchor="start" letter-spacing="0">10:00–15:00 ご来店の方</text>
+<text x="60" y="1209" font-family="Jost, 'Noto Sans JP'" font-size="46" font-weight="500" fill="#2E2E30" text-anchor="start" letter-spacing="0">ナナイロ 金沢駅西店</text>
+<text x="1020" y="1209" font-family="Jost, 'Noto Sans JP'" font-size="46" font-weight="400" fill="#2E2E30" text-anchor="end" letter-spacing="0">金沢市広岡</text>
+<rect x="0" y="1238" width="1080" height="112" fill="#2E2E30"/>
+<image x="60" y="1267" width="54" height="54" href="Instagram_Glyph_White.svg"/>
+<text x="142" y="1312" font-family="Jost, 'Noto Sans JP'" font-size="50" font-weight="500" fill="#FFFFFF" text-anchor="start" letter-spacing="0">ご予約はこちら</text>
+<text x="1020" y="1310" font-family="Jost, 'Noto Sans JP'" font-size="46" font-weight="400" fill="#FFFFFF" text-anchor="end" letter-spacing="0">@nanairo_kanazawa_w</text>
+</svg>

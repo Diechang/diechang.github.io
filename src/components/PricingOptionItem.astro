@@ -1,31 +1,19 @@
 ---
-// src/components/PricingOptionItem.astro
-// 料金表のオプション項目の共通コンポーネント
-
+// 料金表のオプション1行。PricingCard の中で ul に入れて使う。
 interface Props {
   name: string;
   price: string;
+  /** 1案件・1ページなど、金額の単位 */
   unit?: string;
 }
 
 const { name, price, unit } = Astro.props;
 ---
 
-<div
-  class="flex justify-between items-center border-b border-text-muted/5 pb-2.5 last:border-0 last:pb-0"
->
-  <span class="text-text-main flex items-center font-medium">
-    <span class="w-1 h-1 bg-primary/50 rounded-full mr-2"></span>
-    {name}
+<li class="flex items-baseline justify-between gap-4 border-b border-text-muted/25 py-2.5 text-sm leading-relaxed">
+  <span>{name}</span>
+  <span class="flex-none text-right">
+    <span class="font-bold tabular-nums">{price}</span>
+    {unit && <span class="ml-0.5 text-text-muted">{unit}</span>}
   </span>
-  <div class="text-right flex-shrink-0 ml-4">
-    <span class="font-bold text-primary">{price}</span>
-    {
-      unit && (
-        <span class="text-sm text-text-muted ml-0.5">
-          {unit}
-        </span>
-      )
-    }
-  </div>
-</div>
+</li>

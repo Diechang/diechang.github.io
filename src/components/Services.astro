@@ -1,84 +1,129 @@
 ---
+// 「対応業務」。Hero の直後に置き、何を頼めるかを先に示す。
+// 行の順は業務の優先度順（フロントエンド開発 → コーディング → AIアプリ開発 → バナーデザイン → ホームページ制作）。並べ替えない。
+// 文言の正本は docs/contents/content.md の「2. 対応業務」。
+import Sentences from "./Sentences.astro";
+
+/*
+  業務ごとの抽象アイコン（48×48）。線は 1.5、塗りは文字色を薄く敷いた面1つだけにそろえる。
+  - フロントエンド開発：組み合わせる部品（四角3つと円1つ）
+  - コーディング：山かっこと斜線
+  - AIアプリ開発：3つの点をつないだ網
+  - バナーデザイン：縦横比の違う3枚（サイズ違いの展開）
+  - ホームページ制作：画面の枠と中の区画
+  - バックエンド開発：積み重なったデータの層
+*/
+const icons = {
+  frontend: `
+    <rect x="6" y="6" width="16" height="16" rx="2.5" class="icon-tint" />
+    <rect x="26" y="6" width="16" height="16" rx="2.5" />
+    <rect x="6" y="26" width="16" height="16" rx="2.5" />
+    <circle cx="34" cy="34" r="8" />`,
+  coding: `
+    <circle cx="24" cy="24" r="15" class="icon-tint" stroke="none" />
+    <path d="M16 15 7 24l9 9M32 15l9 9-9 9M27 11l-6 26" />`,
+  ai: `
+    <path d="M24 9 39 35H9Z" class="icon-tint" stroke="none" />
+    <path d="M24 9 39 35M24 9 9 35M9 35h30M24 9v17M9 35l15-9 15 9" />
+    <circle cx="24" cy="9" r="3.5" class="icon-solid" />
+    <circle cx="9" cy="35" r="3.5" class="icon-solid" />
+    <circle cx="39" cy="35" r="3.5" class="icon-solid" />
+    <circle cx="24" cy="26" r="2.5" class="icon-solid" />`,
+  banner: `
+    <rect x="6" y="6" width="22" height="22" rx="2" class="icon-tint" />
+    <rect x="32" y="6" width="10" height="26" rx="2" />
+    <rect x="6" y="33" width="36" height="9" rx="2" />`,
+  website: `
+    <rect x="5" y="8" width="38" height="32" rx="3" />
+    <path d="M5 16h38" />
+    <rect x="10" y="21" width="13" height="14" rx="1.5" class="icon-tint" />
+    <path d="M28 23h10M28 28h10M28 33h6" />`,
+  backend: `
+    <ellipse cx="24" cy="11" rx="15" ry="5" class="icon-tint" />
+    <path d="M9 11v26c0 2.8 6.7 5 15 5s15-2.2 15-5V11M9 24c0 2.8 6.7 5 15 5s15-2.2 15-5" />`,
+};
+
 const services = [
   {
-    title: "要件整理・情報設計",
-    description:
-      "ヒアリングをもとに目的整理、サイト構造・画面設計、ワイヤーフレーム作成、UI/UX検討。",
-    icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2",
+    name: "フロントエンド開発",
+    icon: icons.frontend,
+    text: "Vue / Nuxt / React を使ったWebアプリケーションの開発。画面の設計から、API連携や状態管理まで対応します。開発途中からの参加も可能です",
   },
   {
-    title: "デザイン制作",
-    description:
-      "Figma / AdobeツールによるWebデザイン。LP〜中規模サイトのデザイン対応。",
-    icon: "M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z",
+    name: "コーディング",
+    icon: icons.coding,
+    // 「Photoshop」が次の行へ送られる幅だと、両端揃えでは1行目の字間が大きく空くため、ここだけ左揃えにする
+    alignLeft: true,
+    text: "デザインデータ（Figma・XD・Photoshop）からのHTML・CSS・JavaScript実装。スマートフォン対応や、WordPressへの組み込みにも対応します",
   },
   {
-    title: "フロントエンド開発",
-    description:
-      "HTML/CSSコーディング、Vue/Nuxt/Reactを用いたWebアプリ構築、jQuery改修など。",
-    icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4",
+    name: "AIアプリ開発",
+    icon: icons.ai,
+    text: "チャットボットや文章の自動作成など、AIを組み込んだ業務アプリの開発。手作業で行っている定型業務の洗い出しから、効率化のご提案・導入まで承ります",
   },
   {
-    title: "バックエンド開発",
-    description:
-      "Ruby on Rails、Laravel/CakePHP、既存システム改修。※インフラ構築は非対応",
-    icon: "M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 01-2 2v4a2 2 0 012 2h14a2 2 0 012-2v-4a2 2 0 01-2-2",
+    name: "バナーデザイン",
+    icon: icons.banner,
+    text: "SNS広告・Instagram・ネットショップ向けのバナー制作。サイズ違いや季節ごとの展開にも対応します",
   },
   {
-    title: "CMS / Static",
-    description:
-      "WordPress テーマ改修やテンプレート実装、Headless CMS との連携（必要に応じて）。",
-    icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
+    name: "ホームページ制作",
+    icon: icons.website,
+    text: "小規模なホームページ・LPの制作。構成の設計から公開後の更新まで対応します",
   },
   {
-    title: "運用・更新",
-    description: "軽微な追加開発、テキスト修正、ページ改修、デザイン差し替え。",
-    icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+    name: "バックエンド開発",
+    icon: icons.backend,
+    text: "Ruby on Rails・Laravel・CakePHPで作られた既存システムの改修、機能追加",
   },
 ];
 ---
 
-<section class="py-24 bg-surface">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-text-main mb-4">
-        対応可能な業務範囲
-      </h2>
-      <p class="text-text-muted max-w-2xl mx-auto">
-        要件整理から運用・更新まで、幅広く対応いたします。
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<section id="services" class="scroll-mt-16 pb-20 pt-16 lg:pb-28 lg:pt-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold md:text-4xl">対応業務</h2>
+    <p class="mt-5 text-justify leading-loose">
+      <Sentences text="フロントエンド開発とコーディングを中心にお受けしています。" />
+    </p>
+    <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-y-10">
       {
         services.map((service) => (
-          <div class="p-6 rounded-xl bg-bg border border-text-muted/10 hover:border-primary/30 transition-colors">
-            <div class="flex items-center mb-4">
-              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary flex-shrink-0 mr-4">
-                <svg
-                  class="w-6 h-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d={service.icon}
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-text-main">
-                {service.title}
-              </h3>
+          <li class="border-t-2 border-text-main/70 pt-4">
+            {/* 高さを取らないよう、アイコンは見出しの左に並べる */}
+            <div class="flex items-center gap-3">
+              <svg
+                class="service-icon h-10 w-10 flex-none"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={service.icon}
+              />
+              <h3 class="text-xl font-bold">{service.name}</h3>
             </div>
-            <p class="text-text-muted text-sm leading-relaxed">
-              {service.description}
+            <p class:list={["mt-2 leading-relaxed", service.alignLeft ? "text-left" : "text-justify"]}>
+              {service.text}
             </p>
-          </div>
+          </li>
         ))
       }
-    </div>
+    </ul>
+    <p class="mt-10 text-justify text-sm leading-relaxed text-text-muted lg:mt-12">
+      <Sentences text="サーバー構築などのインフラ業務には対応しておりません。工程の一部のみのご依頼も承ります。" />
+    </p>
   </div>
 </section>
+
+<style>
+  /* set:html で入れた図形にはクラスのスコープが付かないので、:global で指定する */
+  .service-icon :global(.icon-tint) {
+    fill: currentColor;
+    fill-opacity: 0.22;
+  }
+  .service-icon :global(.icon-solid) {
+    fill: rgb(var(--color-bg));
+  }
+</style>

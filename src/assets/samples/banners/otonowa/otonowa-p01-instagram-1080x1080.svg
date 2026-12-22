@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<rect x="0" y="0" width="1080" height="1080" fill="#86D0F2"/>
+<g transform="translate(26 770) scale(1)">
+<rect x="-135" y="-14" width="1215" height="16" fill="#F0433A"/>
+<rect x="-135" y="0" width="1215" height="600" fill="#B9C6D6"/>
+<rect x="-132" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="3" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="138" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="273" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="408" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="543" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="678" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="813" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="948" y="0" width="129" height="594" fill="#FFFFFF" rx="12"/>
+<rect x="95" y="0" width="80" height="168" fill="#1B2350" rx="10"/><rect x="107" y="0" width="56" height="146" fill="#35407A" rx="8"/>
+<rect x="230" y="0" width="80" height="168" fill="#1B2350" rx="10"/><rect x="242" y="0" width="56" height="146" fill="#35407A" rx="8"/>
+<rect x="500" y="0" width="80" height="168" fill="#1B2350" rx="10"/><rect x="512" y="0" width="56" height="146" fill="#35407A" rx="8"/>
+<rect x="635" y="0" width="80" height="168" fill="#1B2350" rx="10"/><rect x="647" y="0" width="56" height="146" fill="#35407A" rx="8"/>
+<rect x="770" y="0" width="80" height="168" fill="#1B2350" rx="10"/><rect x="782" y="0" width="56" height="146" fill="#35407A" rx="8"/>
+<path d="M472.5 222V188" fill="none" stroke="#1B8A5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M472.5 192C466.5 160 438.5 156 430.5 160C432.5 184 452.5 194 472.5 192Z" fill="#23A56B"/><path d="M472.5 192C478.5 160 506.5 156 514.5 160C512.5 184 492.5 194 472.5 192Z" fill="#1B8A5A"/>
+<path d="M607.5 222V188" fill="none" stroke="#1B8A5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M607.5 192C601.5 160 573.5 156 565.5 160C567.5 184 587.5 194 607.5 192Z" fill="#23A56B"/><path d="M607.5 192C613.5 160 641.5 156 649.5 160C647.5 184 627.5 194 607.5 192Z" fill="#1B8A5A"/>
+<path d="M742.5 222V188" fill="none" stroke="#1B8A5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M742.5 192C736.5 160 708.5 156 700.5 160C702.5 184 722.5 194 742.5 192Z" fill="#23A56B"/><path d="M742.5 192C748.5 160 776.5 156 784.5 160C782.5 184 762.5 194 742.5 192Z" fill="#1B8A5A"/>
+<path d="M877.5 222V188" fill="none" stroke="#1B8A5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M877.5 192C871.5 160 843.5 156 835.5 160C837.5 184 857.5 194 877.5 192Z" fill="#23A56B"/><path d="M877.5 192C883.5 160 911.5 156 919.5 160C917.5 184 897.5 194 877.5 192Z" fill="#1B8A5A"/>
+<path d="M337.5 212V-216" fill="none" stroke="#1B8A5A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M337.5 212C329.5 142 271.5 92 285.5 -14C323.5 42 347.5 122 337.5 212Z" fill="#23A56B"/><path d="M337.5 212C341.5 162 393.5 122 385.5 44C349.5 82 329.5 142 337.5 212Z" fill="#1B8A5A"/><path d="M337.5 -188C253.5 -188 259.5 -286 275.5 -340C307.5 -320 337.5 -286 337.5 -188Z" fill="#F46F95"/><path d="M337.5 -188C421.5 -188 415.5 -286 399.5 -340C367.5 -320 337.5 -286 337.5 -188Z" fill="#F46F95"/><path d="M337.5 -188C279.5 -216 287.5 -302 337.5 -352C387.5 -302 395.5 -216 337.5 -188Z" fill="#FF9DB8"/>
+<path d="M202.5 212V-120" fill="none" stroke="#1B8A5A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M202.5 212C194.5 142 136.5 92 150.5 -14C188.5 42 212.5 122 202.5 212Z" fill="#23A56B"/><path d="M202.5 212C206.5 162 258.5 122 250.5 44C214.5 82 194.5 142 202.5 212Z" fill="#1B8A5A"/><path d="M202.5 -92C118.5 -92 124.5 -190 140.5 -244C172.5 -224 202.5 -190 202.5 -92Z" fill="#F7A81B"/><path d="M202.5 -92C286.5 -92 280.5 -190 264.5 -244C232.5 -224 202.5 -190 202.5 -92Z" fill="#F7A81B"/><path d="M202.5 -92C144.5 -120 152.5 -206 202.5 -256C252.5 -206 260.5 -120 202.5 -92Z" fill="#FFC92E"/>
+<path d="M67.5 212V-24" fill="none" stroke="#1B8A5A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.5 212C59.5 142 1.5 92 15.5 -14C53.5 42 77.5 122 67.5 212Z" fill="#23A56B"/><path d="M67.5 212C71.5 162 123.5 122 115.5 44C79.5 82 59.5 142 67.5 212Z" fill="#1B8A5A"/><path d="M67.5 4C-16.5 4 -10.5 -94 5.5 -148C37.5 -128 67.5 -94 67.5 4Z" fill="#C92A2A"/><path d="M67.5 4C151.5 4 145.5 -94 129.5 -148C97.5 -128 67.5 -94 67.5 4Z" fill="#C92A2A"/><path d="M67.5 4C9.5 -24 17.5 -110 67.5 -160C117.5 -110 125.5 -24 67.5 4Z" fill="#F0433A"/>
+<text x="67.5" y="276" font-family="'Hiragino Maru Gothic ProN'" font-size="50" fill="#1B2350" stroke="#1B2350" stroke-width="2.5" stroke-linejoin="round" text-anchor="middle" letter-spacing="0">ド</text>
+<text x="202.5" y="276" font-family="'Hiragino Maru Gothic ProN'" font-size="50" fill="#1B2350" stroke="#1B2350" stroke-width="2.5" stroke-linejoin="round" text-anchor="middle" letter-spacing="0">レ</text>
+<text x="337.5" y="276" font-family="'Hiragino Maru Gothic ProN'" font-size="50" fill="#1B2350" stroke="#1B2350" stroke-width="2.5" stroke-linejoin="round" text-anchor="middle" letter-spacing="0">ミ</text>
+</g>
+<text x="40" y="78" font-family="'Hiragino Maru Gothic ProN'" font-size="48" fill="#1B2350" stroke="#1B2350" stroke-width="2.4" stroke-linejoin="round" text-anchor="start" letter-spacing="0">おとのわ音楽教室</text>
+<text x="34" y="210" font-family="'Hiragino Maru Gothic ProN'" font-size="126" fill="#1B2350" stroke="#1B2350" stroke-width="6.3" stroke-linejoin="round" text-anchor="start" letter-spacing="0">この春ドレミから</text>
+<text x="34" y="348" font-family="'Hiragino Maru Gothic ProN'" font-size="126" fill="#1B2350" stroke="#1B2350" stroke-width="6.3" stroke-linejoin="round" text-anchor="start" letter-spacing="0">はじめるピアノ</text>
+<text x="494" y="456" font-family="'Hiragino Maru Gothic ProN'" font-size="49" fill="#1B2350" stroke="#1B2350" stroke-width="2.5" stroke-linejoin="round" text-anchor="start" letter-spacing="0">春の体験レッスン受付中</text>
+<text x="490" y="582" font-family="'Hiragino Maru Gothic ProN'" font-size="112" fill="#1B2350" stroke="#1B2350" stroke-width="4" stroke-linejoin="round" text-anchor="start" letter-spacing="0">無料<tspan font-size="112" dx="22">45</tspan><tspan font-size="72" dx="4">分</tspan></text>
+<text x="494" y="660" font-family="'Hiragino Maru Gothic ProN'" font-size="60" fill="#1B2350" stroke="#1B2350" stroke-width="3" stroke-linejoin="round" text-anchor="start" letter-spacing="0">年中〜小学6年生</text>
+<text x="494" y="728" font-family="'Hiragino Maru Gothic ProN'" font-size="50" fill="#1B2350" stroke="#1B2350" stroke-width="2.5" stroke-linejoin="round" text-anchor="start" letter-spacing="0">金沢市泉 土日も実施</text>
+</svg>

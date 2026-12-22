@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="300" viewBox="0 0 1200 300">
+<rect width="100%" height="100%" fill="#fff7e9"/>
+<image x="0" y="0" width="300" height="300" preserveAspectRatio="xMinYMid slice" xlink:href="kettle.png"/>
+<text x="501" y="66" font-family="Times New Roman" font-size="52" font-weight="400" letter-spacing="0" fill="#38251d" text-anchor="middle">WINTER SALE</text>
+<text x="378" y="162" font-family="Hiragino Sans" font-size="48" font-weight="700" letter-spacing="0" fill="#9e2418" text-anchor="middle">最大</text>
+<text x="506" y="192" font-family="Arial" font-size="140" font-weight="700" letter-spacing="-5" fill="#9e2418" text-anchor="middle">50</text>
+<text x="621" y="165" font-family="Arial" font-size="75" font-weight="700" letter-spacing="0" fill="#9e2418" text-anchor="middle">%</text>
+<text x="721" y="165" font-family="Arial" font-size="55" font-weight="700" letter-spacing="0" fill="#9e2418" text-anchor="middle">OFF</text>
+<text x="775" y="65" font-family="Times New Roman" font-size="56" font-weight="700" letter-spacing="0" fill="#38251d" text-anchor="middle">kuraf</text>
+<text x="1018" y="62" font-family="Hiragino Sans" font-size="48" font-weight="500" letter-spacing="0" fill="#38251d" text-anchor="middle">暮らしの道具店</text>
+<text x="990" y="131" font-family="Hiragino Sans" font-size="48" font-weight="600" letter-spacing="0" fill="#9e2418" text-anchor="middle">5,000円以上</text>
+<text x="990" y="187" font-family="Hiragino Sans" font-size="48" font-weight="600" letter-spacing="0" fill="#9e2418" text-anchor="middle">送料無料</text>
+<rect x="300" y="219" width="900" height="81" fill="#9e2418"/>
+<text x="750" y="277" font-family="Hiragino Sans" font-size="49" font-weight="600" letter-spacing="0" fill="#fff7e9" text-anchor="middle">12/26(土) 12:00 — 1/7(木) 23:59</text>
+</svg>

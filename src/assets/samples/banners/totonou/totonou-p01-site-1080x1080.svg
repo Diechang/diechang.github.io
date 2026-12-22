@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<style>
+text{font-family:"Noto Sans JP";font-weight:700}
+.h{font-weight:900;fill:#fff;font-feature-settings:"halt"}
+.was{text-decoration:line-through;text-decoration-thickness:4px}
+</style>
+<defs>
+<linearGradient id="shade"><stop offset="0" stop-color="#0d2238" stop-opacity=".6"/><stop offset=".4" stop-color="#0d2238" stop-opacity=".5"/><stop offset=".7" stop-color="#0d2238" stop-opacity="0"/></linearGradient>
+<linearGradient id="cta" x2="0" y2="1"><stop offset="0" stop-color="#ff9d2e"/><stop offset="1" stop-color="#f0640f"/></linearGradient>
+<filter id="lift" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#06131f" flood-opacity=".55"/></filter>
+</defs>
+<!-- 左右反転を継いで、紺の地を左へ延ばす -->
+<image href="art-p01-site.jpg" width="1080" height="1080" transform="translate(81 0) scale(-1 1)"/>
+<image href="art-p01-site.jpg" x="80" width="1080" height="1080"/>
+<rect width="1080" height="1080" fill="url(#shade)"/>
+<!-- 見出し -->
+<text x="62" y="92" font-size="48" fill="#fff">肩と腰が重い日に</text>
+<g filter="url(#lift)">
+<g transform="translate(0 212) skewX(-7)"><text class="h" x="62" y="0" font-size="90">「通う」整体から</text></g>
+<g transform="translate(0 350) skewX(-7)"><text class="h" x="62" y="0" font-size="118">「<tspan fill="#ff9a2b">届く</tspan>」整体へ</text></g>
+</g>
+<path d="M76 382 Q240 358 410 366 Q240 372 84 396 Q66 394 76 382Z" fill="#ff9a2b"/>
+<!-- 条件 -->
+<text font-size="48" fill="#fff"><tspan x="62" y="484">ご自宅・オフィスで</tspan><tspan x="62" y="548">受けられる整体</tspan></text>
+<!-- 価格 -->
+<g filter="url(#lift)"><path d="M86 604 H838 Q858 604 854 624 L826 770 Q822 790 802 790 H58 Q38 790 42 770 L66 624 Q70 604 86 604Z" fill="#fff8e8" stroke="#f3cf8a" stroke-width="4"/></g>
+<path d="M458 742 Q620 722 794 730 L790 756 Q620 748 456 764Z" fill="#ffd92e"/>
+<text fill="#14263a" font-weight="900" font-size="50"><tspan x="88" y="686">初回</tspan><tspan x="82" y="744">60分</tspan></text>
+<text x="226" y="722" font-size="50" fill="#5d646c" class="was">5,500円</text>
+<path d="M428 688 L450 703 L428 718Z" fill="#14263a"/>
+<g transform="translate(0 746) skewX(-7)"><text x="470" y="0" font-size="106" style="font-weight:900" fill="#c81e16" letter-spacing="-3">3,850<tspan font-size="58">円</tspan></text></g>
+<!-- 波と足元 -->
+<path d="M0 846 C230 876 470 858 690 834 S980 826 1080 846 V1080 H0Z" fill="#e08a3c"/>
+<path d="M0 862 C230 892 470 874 690 850 S980 842 1080 862 V1080 H0Z" fill="#fff"/>
+<text x="62" y="962" font-size="62" style="font-weight:900" fill="#2c4a5e">ととのう整体</text>
+<text x="62" y="1030" font-size="46" fill="#1f2933">金沢市内 <tspan fill="#c81e16">出張無料</tspan></text>
+<rect x="500" y="912" width="520" height="118" rx="59" fill="url(#cta)"/>
+<text x="742" y="989" font-size="54" fill="#fff" text-anchor="middle">予約・相談する</text>
+<path d="M958 952 l18 19 -18 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90" viewBox="0 0 728 90">
+<rect width="100%" height="100%" fill="#103e40"/>
+<text x="91" y="40" font-family="Times New Roman" font-size="34" font-weight="400" letter-spacing="1" fill="#fff4db" text-anchor="middle">WINTER</text>
+<text x="93" y="77" font-family="Times New Roman" font-size="39" font-weight="400" letter-spacing="5" fill="#fff4db" text-anchor="middle">SALE</text>
+<text x="222" y="57" font-family="Hiragino Sans" font-size="31" font-weight="700" letter-spacing="0" fill="#ffae80" text-anchor="middle">最大</text>
+<text x="316" y="81" font-family="Times New Roman" font-size="110" font-weight="700" letter-spacing="-3" fill="#ffae80" text-anchor="middle">50</text>
+<text x="406" y="62" font-family="Times New Roman" font-size="54" font-weight="700" letter-spacing="0" fill="#ffae80" text-anchor="middle">%</text>
+<text x="491" y="61" font-family="Times New Roman" font-size="41" font-weight="700" letter-spacing="0" fill="#ffae80" text-anchor="middle">OFF</text>
+<text x="630" y="39" font-family="Hiragino Sans" font-size="30" font-weight="600" letter-spacing="0" fill="#fff4db" text-anchor="middle">12/26(土)</text>
+<text x="630" y="77" font-family="Hiragino Sans" font-size="30" font-weight="600" letter-spacing="0" fill="#fff4db" text-anchor="middle">— 1/7(木)</text>
+<g transform="translate(20 64) scale(0.23)">
+<path transform="rotate(0)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+<g transform="translate(162 64) scale(0.23)">
+<path transform="rotate(0)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(45)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(90)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(135)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(180)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(225)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(270)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+<path transform="rotate(315)" fill="#ffae80" d="M0 -50 L8 -24 0 -4 -8 -24Z"/>
+</g>
+</svg>

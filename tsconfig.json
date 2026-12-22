@@ -1,3 +1,12 @@
 {
-  "extends": "astro/tsconfigs/strict"
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    // サンプル「ととのう整体」の React アイランド（.tsx）用。
+    // Astro 標準の jsxImportSource は "astro" なので、React に切り替える。
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
+  },
+  // ビルド成果物を astro check が読みに行くと、バンドル済みのReactに対して
+  // 大量のヒントが出て本来の指摘が埋もれる
+  "exclude": ["dist"]
 }

@@ -1,67 +1,58 @@
-<section id="contact" class="py-24 bg-bg relative overflow-hidden">
-  <!-- 背景装飾 -->
-  <div
-    class="absolute top-0 left-0 -ml-20 -mt-20 w-96 h-96 bg-primary/15 rounded-full blur-3xl"
-  >
-  </div>
-  <div
-    class="absolute bottom-0 right-0 -mr-20 -mb-20 w-96 h-96 bg-accent/15 rounded-full blur-3xl"
-  >
-  </div>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h2 class="text-3xl md:text-4xl font-bold text-text-main mb-8">
-      お問い合わせ
-    </h2>
-    <p class="text-text-muted mb-12 leading-relaxed">
-      ご相談内容（概要・対応希望範囲・希望納期など）をお知らせください。<br />
-      作業範囲がある程度見えている案件であれば、スムーズに検討に入れます。
+---
+// 「お問い合わせ」。主な窓口はフォーム。外部サービス経由の依頼も受けるので、小さく並べる。
+// 文言の正本は docs/contents/content.md の「10. お問い合わせ」。
+import Sentences from "./Sentences.astro";
+
+const services = [
+  { name: "ココナラ", href: "https://coconala.com/users/3162435" },
+  { name: "ランサーズ", href: "https://www.lancers.jp/profile/diechang" },
+  { name: "クラウドワークス", href: "https://crowdworks.jp/public/employees/18592" },
+];
+const external = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<section id="contact" class="scroll-mt-16 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold md:text-4xl">お問い合わせ</h2>
+    <p class="mt-5 text-justify leading-loose">
+      <Sentences text="制作の内容、ご希望の納期、ご予算など、決まっている範囲でお知らせください。内容を確認のうえ、ご連絡いたします。" />
     </p>
-
-    <div
-      class="bg-surface p-8 rounded-2xl border border-text-muted/10 shadow-2xl"
+    <a
+      href="https://forms.gle/oDzWTt8y9LWQx43R6"
+      {...external}
+      class="mt-8 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-md bg-primary-ink px-8 text-lg font-bold text-bg transition-opacity hover:opacity-85 sm:w-auto"
     >
-      <div class="space-y-6">
-        <a
-          href="https://forms.gle/oDzWTt8y9LWQx43R6"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="block w-full py-4 px-6 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-colors text-lg"
-        >
-          お問い合わせフォームへ
-        </a>
+      お問い合わせフォームへ
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 3h7v7M13 3 4 12"></path>
+      </svg>
+      <span class="sr-only">（新しいタブで開きます）</span>
+    </a>
 
-        <div class="pt-6 border-t border-text-muted/10">
-          <p class="text-sm text-text-muted mb-4">
-            以下のクラウドソーシング経由でのご依頼にも対応しています
-          </p>
-          <div class="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://www.lancers.jp/profile/diechang"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 bg-surface border border-text-muted/20 rounded-lg text-text-main hover:border-primary/50 hover:text-primary transition-colors text-sm font-medium"
-            >
-              Lancers
-            </a>
-            <a
-              href="https://crowdworks.jp/public/employees/18592"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 bg-surface border border-text-muted/20 rounded-lg text-text-main hover:border-primary/50 hover:text-primary transition-colors text-sm font-medium"
-            >
-              CrowdWorks
-            </a>
-            <a
-              href="https://coconala.com/users/3162435"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 bg-surface border border-text-muted/20 rounded-lg text-text-main hover:border-primary/50 hover:text-primary transition-colors text-sm font-medium"
-            >
-              ココナラ
-            </a>
-          </div>
-        </div>
-      </div>
+    <div class="mt-10 border-t border-text-muted/25 pt-6">
+      <p class="text-sm leading-relaxed">以下のサービス経由でのご依頼も承っています。</p>
+      <ul class="mt-3 flex flex-wrap gap-3">
+        {
+          services.map((service) => (
+            <li>
+              <a
+                href={service.href}
+                {...external}
+                class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary-ink px-4 text-sm font-bold text-primary-ink transition-colors hover:bg-surface"
+              >
+                {service.name}
+                <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 3h7v7M13 3 4 12"></path>
+                </svg>
+                <span class="sr-only">（新しいタブで開きます）</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 text-sm leading-relaxed text-text-muted">
+        ご依頼後のやり取りは、メール・Chatwork・Slackで承ります。
+      </p>
     </div>
   </div>
 </section>

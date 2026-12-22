@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<style>
+text{font-family:"Hiragino Kaku Gothic Std";font-weight:800;fill:#0a1a8c}
+.h{fill:#ffe32e;font-feature-settings:"palt"}
+.was{text-decoration:line-through;text-decoration-thickness:4px}
+</style>
+<rect width="1080" height="1080" fill="#0020cc"/>
+<!-- 絵の地色と同じ青を敷いて、上と左の余白にする -->
+<defs>
+<linearGradient id="fx"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="#fff"/></linearGradient>
+<linearGradient id="fy" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<mask id="blend"><rect x="216" y="276" width="864" height="864" fill="url(#fx)"/><rect x="216" y="276" width="864" height="22" fill="url(#fy)"/></mask>
+</defs>
+<image href="art-p02-bold.jpg" x="216" y="276" width="864" height="864" mask="url(#blend)"/>
+<!-- 見出し -->
+<text x="54" y="80" font-size="50" style="fill:#fff">肩と腰が重い日に</text>
+<text class="h" x="44" y="242" font-size="162">整体は</text>
+<text class="h" x="44" y="406" font-size="162">寝て待て</text>
+<!-- 価格 -->
+<circle cx="262" cy="672" r="230" fill="#ffe32e"/>
+<text x="262" y="584" font-size="58" text-anchor="middle">初回60分</text>
+<text x="262" y="662" font-size="56" text-anchor="middle" style="fill:#5a5f8f" class="was">5,500円</text>
+<text x="262" y="780" font-size="102" text-anchor="middle" style="fill:#e0200f" letter-spacing="-5">3,850<tspan font-size="50">円</tspan></text>
+<circle cx="942" cy="142" r="118" fill="#e0200f"/>
+<text font-size="46" text-anchor="middle" style="fill:#fff"><tspan x="942" y="132">金沢市内</tspan><tspan x="942" y="192">出張無料</tspan></text>
+<!-- 足元 -->
+<rect y="908" width="1080" height="172" fill="#fff"/>
+<text x="50" y="968" font-size="46">ご自宅・オフィスで受けられる整体</text>
+<text x="50" y="1048" font-size="60">ととのう整体</text>
+<rect x="560" y="984" width="476" height="80" rx="14" fill="#e0200f"/>
+<text x="776" y="1043" font-size="52" style="fill:#fff" text-anchor="middle">予約・相談する</text>
+<path d="M992 1008 L1012 1024 L992 1040Z" fill="#fff"/>
+</svg>

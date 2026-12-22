@@ -1,0 +1,101 @@
+---
+// このページで使う線画アイコン。
+// 線の太さと角の丸めを全部で揃えたいので、1ファイルにまとめて <path> だけ差し替える。
+// 色は currentColor なので、置いた側の color で決まる。
+//
+// 施術の流れ用とヒーロー用でファイルを分けると、同じ見た目を2か所で
+// 維持することになる。種類が増えてもここ1つにまとめる。
+interface Props {
+  name:
+    | "calendar"
+    | "chat"
+    | "hands"
+    | "stretch"
+    | "pin"
+    | "home"
+    | "building"
+    | "chevron";
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    name === "calendar" && (
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 10h17" />
+        <path d="M8 3.2v3.6M16 3.2v3.6" />
+        <path d="M7.8 14h3.4" />
+      </>
+    )
+  }
+  {
+    name === "chat" && (
+      <>
+        <path d="M20.5 12.2c0 3.9-3.8 7-8.5 7-1 0-2-.14-2.9-.4L4 20.4l1.5-3.3C4.2 15.8 3.5 14.1 3.5 12.2c0-3.9 3.8-7 8.5-7s8.5 3.1 8.5 7Z" />
+        <path d="M8.6 10.6h6.8M8.6 13.6h4" />
+      </>
+    )
+  }
+  {
+    name === "hands" && (
+      <>
+        <path d="M9.4 12.6V6.1a1.6 1.6 0 0 1 3.2 0v4.6" />
+        <path d="M12.6 10.7V4.9a1.6 1.6 0 0 1 3.2 0v5.8" />
+        <path d="M15.8 10.7V7.8a1.6 1.6 0 0 1 3.2 0v6.6a6.4 6.4 0 0 1-6.4 6.4h-1.1a5.2 5.2 0 0 1-4.3-2.3l-2.3-3.4a1.7 1.7 0 0 1 2.7-2l1.8 2" />
+      </>
+    )
+  }
+  {
+    name === "stretch" && (
+      <>
+        <circle cx="12" cy="4.4" r="2.2" />
+        <path d="M12 8.2v6.1" />
+        <path d="M12 9.6 7.7 6.2M12 9.6l4.3-3.4" />
+        <path d="M12 14.3 8.9 20.6M12 14.3l3.1 6.3" />
+      </>
+    )
+  }
+  {
+    name === "pin" && (
+      <>
+        <path d="M12 21.2c3.9-4.3 6.5-7.5 6.5-10.6a6.5 6.5 0 0 0-13 0c0 3.1 2.6 6.3 6.5 10.6Z" />
+        <circle cx="12" cy="10.3" r="2.5" />
+      </>
+    )
+  }
+  {
+    name === "home" && (
+      <>
+        <path d="M3.6 10.4 12 3.6l8.4 6.8" />
+        <path d="M5.6 12v8.4h12.8V12" />
+        <path d="M9.9 20.4v-5.3h4.2v5.3" />
+      </>
+    )
+  }
+  {
+    name === "building" && (
+      <>
+        <path d="M4.5 20.4V5.2a1.6 1.6 0 0 1 1.6-1.6h7.8a1.6 1.6 0 0 1 1.6 1.6v15.2" />
+        <path d="M15.5 10.4h2.8a1.6 1.6 0 0 1 1.6 1.6v8.4" />
+        <path d="M3 20.4h18" />
+        <path d="M7.8 7.4h1.2M11 7.4h1.2M7.8 11.2h1.2M11 11.2h1.2M7.8 15h1.2M11 15h1.2" />
+      </>
+    )
+  }
+  {
+    name === "chevron" && <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+  }
+</svg>

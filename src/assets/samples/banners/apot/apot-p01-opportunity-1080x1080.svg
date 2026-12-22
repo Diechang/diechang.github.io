@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fcfffb"/><stop offset="1" stop-color="#cff4e8"/></linearGradient>
+<linearGradient id="green" x2=".6" y2="1"><stop stop-color="#42dec2"/><stop offset="1" stop-color="#008672"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="6" dy="20" stdDeviation="18" flood-color="#025046" flood-opacity=".23"/></filter></defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<g transform="translate(794 429) rotate(12) scale(.68)" filter="url(#shadow)">
+<rect y="22" width="298" height="293" rx="46" fill="#039781"/>
+<rect y="12" width="298" height="293" rx="46" fill="#95e6cd"/>
+<rect width="298" height="293" rx="46" fill="white"/>
+<path d="M0 92V46Q0 0 46 0H252Q298 0 298 46V92Z" fill="url(#green)"/>
+<circle cx="64" cy="41" r="21" fill="#046251"/><rect x="52" y="-27" width="24" height="76" rx="12" fill="#143f43"/><circle cx="234" cy="41" r="21" fill="#046251"/><rect x="222" y="-27" width="24" height="76" rx="12" fill="#143f43"/>
+<rect x="39" y="120" width="31" height="29" rx="8" fill="#bde7df"/><rect x="102" y="120" width="31" height="29" rx="8" fill="#bde7df"/><rect x="165" y="120" width="31" height="29" rx="8" fill="#bde7df"/><rect x="228" y="120" width="31" height="29" rx="8" fill="#bde7df"/><rect x="39" y="171" width="31" height="29" rx="8" fill="#bde7df"/><rect x="102" y="171" width="31" height="29" rx="8" fill="#bde7df"/><rect x="165" y="171" width="31" height="29" rx="8" fill="#bde7df"/><rect x="228" y="171" width="31" height="29" rx="8" fill="#bde7df"/><rect x="39" y="222" width="31" height="29" rx="8" fill="#bde7df"/><rect x="102" y="222" width="31" height="29" rx="8" fill="#bde7df"/><rect x="165" y="222" width="31" height="29" rx="8" fill="#bde7df"/><rect x="228" y="222" width="31" height="29" rx="8" fill="#bde7df"/>
+<circle cx="268" cy="244" r="92" fill="#064b46"/><circle cx="265" cy="236" r="92" fill="url(#green)"/>
+<path d="M223 237l30 30 55-65" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(56 52)"><text x="0" y="54" font-family="Hiragino Sans,sans-serif" font-weight="800" font-size="58" fill="#073f42" text-anchor="start" letter-spacing="-4">アポット</text>
+<text x="234" y="46" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="44" fill="#073f42" text-anchor="start" letter-spacing="0">｜サロン・クリニックの予約管理</text>
+</g><text x="64" y="269" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="84" fill="#073f42" text-anchor="start" letter-spacing="0">営業時間外の予約も、</text>
+<text x="64" y="377" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="84" fill="#073f42" text-anchor="start" letter-spacing="0">取りこぼさない。</text>
+<text x="68" y="765" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="50" fill="#073f42" text-anchor="start" letter-spacing="0">予約の6割は営業時間外に入る</text>
+<text x="66" y="648" text-anchor="start" font-family="Hiragino Sans" font-size="46" font-weight="700" fill="#007967">夜間の予約<tspan font-family="Arial" font-size="161" letter-spacing="-7" dx="10">62</tspan><tspan dx="12">%</tspan></text><rect x="38" y="862" width="437" height="136" rx="68" fill="#073f42"/><text x="62" y="947" font-family="Hiragino Sans,sans-serif" font-weight="700" font-size="46" fill="#fff" text-anchor="start" letter-spacing="0">初月無料で試す</text>
+<path d="M402 930h46m-18-18 18 18-18 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="505" y="911" font-family="Hiragino Sans,sans-serif" font-weight="500" font-size="44" fill="#073f42" text-anchor="start" letter-spacing="0">初月無料・いつでも解約可</text>
+<text x="505" y="983" font-family="Arial,sans-serif" font-weight="600" font-size="48" fill="#007967" text-anchor="start" letter-spacing="0">apot.example.com</text>
+</svg>

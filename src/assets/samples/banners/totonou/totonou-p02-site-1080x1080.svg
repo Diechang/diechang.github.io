@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<style>
+text{font-family:"Noto Sans JP";font-weight:700}
+.h{font-weight:900;fill:#fff;font-feature-settings:"palt"}
+.was{text-decoration:line-through;text-decoration-thickness:4px}
+</style>
+<defs>
+<linearGradient id="cta" x2="0" y2="1"><stop offset="0" stop-color="#ff9d2e"/><stop offset="1" stop-color="#f0640f"/></linearGradient>
+<filter id="lift" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#06131f" flood-opacity=".55"/></filter>
+</defs>
+<image href="art-p02-site.jpg" width="1080" height="1080" y="-20"/>
+<!-- 見出し -->
+<text x="62" y="96" font-size="54" fill="#fff" style="font-weight:900">ととのう整体</text>
+<text x="62" y="168" font-size="46" fill="#fff">肩と腰が重い日に</text>
+<g filter="url(#lift)"><g transform="translate(62 332) skewX(-7)">
+<text class="h" font-size="136"><tspan x="0" y="0"><tspan fill="#ff9a2b">整体</tspan>が</tspan><tspan x="19" y="154">うちに</tspan><tspan x="38" y="308">来る</tspan></text>
+</g></g>
+<!-- 波と足元 -->
+<path d="M0 694 C230 724 470 740 690 722 S980 694 1080 704 V1080 H0Z" fill="#e08a3c"/>
+<path d="M0 710 C230 740 470 756 690 738 S980 710 1080 720 V1080 H0Z" fill="#fff"/>
+<!-- 価格 -->
+<path d="M530 868 Q760 848 1000 856 L996 880 Q760 872 528 890Z" fill="#ffd92e"/>
+<rect x="62" y="800" width="224" height="72" rx="10" fill="#2c4a5e"/>
+<text x="174" y="853" font-size="48" fill="#fff" text-anchor="middle">初回60分</text>
+<text x="310" y="858" font-size="52" fill="#5d646c" class="was">5,500円</text>
+<path d="M524 824 L546 840 L524 856Z" fill="#14263a"/>
+<g transform="translate(0 870) skewX(-7)"><text x="572" y="0" font-size="132" style="font-weight:900" fill="#c81e16" letter-spacing="-3">3,850<tspan font-size="74">円</tspan></text></g>
+<!-- 条件 -->
+<text font-size="46" fill="#1f2933"><tspan x="62" y="928">金沢市内 <tspan fill="#c81e16">出張無料</tspan></tspan><tspan x="62" y="988">ご自宅・オフィスで</tspan><tspan x="62" y="1044">受けられる整体</tspan></text>
+<!-- CTA -->
+<rect x="516" y="918" width="504" height="122" rx="61" fill="url(#cta)"/>
+<text x="750" y="997" font-size="54" fill="#fff" text-anchor="middle">予約・相談する</text>
+<path d="M962 960 l18 19 -18 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

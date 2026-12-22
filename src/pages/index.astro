@@ -1,25 +1,30 @@
 ---
+// トップページ。セクションの並びと文言の正本は docs/contents/content.md。
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Skills from "../components/Skills.astro";
-import Works from "../components/Works.astro";
-import DevelopmentStyle from "../components/DevelopmentStyle.astro";
 import Services from "../components/Services.astro";
+import Samples from "../components/Samples.astro";
+import AiUsage from "../components/AiUsage.astro";
+import Works from "../components/Works.astro";
+import Skills from "../components/Skills.astro";
+import Flow from "../components/Flow.astro";
 import Pricing from "../components/Pricing.astro";
+import AiConsult from "../components/AiConsult.astro";
 import Contact from "../components/Contact.astro";
 ---
 
 <Layout
   title="Daisuke Yokogawa (横川大輔) | 石川県金沢市を拠点とするフロントエンドエンジニア"
-  description="石川県金沢市を拠点とするフロントエンドエンジニア、Daisuke Yokogawa (横川大輔) のポートフォリオサイトです。Web制作、システム開発、UI/UXデザインなど、幅広い技術で課題解決をサポートします。"
+  description="石川県金沢市を拠点とするフロントエンドエンジニア、横川大輔のポートフォリオです。Vue・Reactでのフロントエンド開発、HTML・CSSのコーディング、AIアプリ開発、バナー制作、ホームページ制作に対応しています。制作事例と料金の目安を掲載しています。"
 >
   <Hero />
-  <About />
-  <Skills />
-  <Works />
-  <DevelopmentStyle />
   <Services />
+  <Samples />
+  <AiUsage />
+  <Works />
+  <Skills />
+  <Flow />
   <Pricing />
+  <AiConsult />
   <Contact />
 </Layout>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="blue"><stop stop-color="#234dc4"/><stop offset="1" stop-color="#0b1546"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#blue)"/>
+<ellipse cx="540" cy="530" rx="543" ry="372" transform="rotate(-22 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.42"/>
+<ellipse cx="540" cy="530" rx="551" ry="385" transform="rotate(-21.45 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.40399999999999997"/>
+<ellipse cx="540" cy="530" rx="559" ry="398" transform="rotate(-20.9 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.388"/>
+<ellipse cx="540" cy="530" rx="567" ry="411" transform="rotate(-20.35 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.372"/>
+<ellipse cx="540" cy="530" rx="575" ry="424" transform="rotate(-19.8 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.356"/>
+<ellipse cx="540" cy="530" rx="583" ry="437" transform="rotate(-19.25 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.33999999999999997"/>
+<ellipse cx="540" cy="530" rx="591" ry="450" transform="rotate(-18.7 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.32399999999999995"/>
+<ellipse cx="540" cy="530" rx="599" ry="463" transform="rotate(-18.15 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.308"/>
+<ellipse cx="540" cy="530" rx="607" ry="476" transform="rotate(-17.6 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.292"/>
+<ellipse cx="540" cy="530" rx="615" ry="489" transform="rotate(-17.05 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.27599999999999997"/>
+<ellipse cx="540" cy="530" rx="623" ry="502" transform="rotate(-16.5 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.26"/>
+<ellipse cx="540" cy="530" rx="631" ry="515" transform="rotate(-15.95 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.244"/>
+<ellipse cx="540" cy="530" rx="639" ry="528" transform="rotate(-15.399999999999999 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.22799999999999998"/>
+<ellipse cx="540" cy="530" rx="647" ry="541" transform="rotate(-14.85 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.21199999999999997"/>
+<ellipse cx="540" cy="530" rx="655" ry="554" transform="rotate(-14.299999999999999 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.19599999999999998"/>
+<ellipse cx="540" cy="530" rx="663" ry="567" transform="rotate(-13.75 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.18"/>
+<ellipse cx="540" cy="530" rx="671" ry="580" transform="rotate(-13.2 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.16399999999999998"/>
+<ellipse cx="540" cy="530" rx="679" ry="593" transform="rotate(-12.649999999999999 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.14799999999999996"/>
+<ellipse cx="540" cy="530" rx="687" ry="606" transform="rotate(-12.1 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.13199999999999995"/>
+<ellipse cx="540" cy="530" rx="695" ry="619" transform="rotate(-11.549999999999999 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.11599999999999999"/>
+<ellipse cx="540" cy="530" rx="703" ry="632" transform="rotate(-11 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.09999999999999998"/>
+<ellipse cx="540" cy="530" rx="711" ry="645" transform="rotate(-10.45 540 530)" fill="none" stroke="#6daaff" stroke-width="2" opacity="0.08399999999999996"/><g transform="translate(104 52)"><text x="0" y="54" font-family="Hiragino Sans,sans-serif" font-weight="800" font-size="58" fill="#fff" text-anchor="start" letter-spacing="-4">アポット</text>
+<text x="234" y="46" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="44" fill="#fff" text-anchor="start" letter-spacing="0">｜サロン・クリニックの予約管理</text>
+</g><text x="540" y="271" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="80" fill="#fff" text-anchor="middle" letter-spacing="0">予約の電話、</text>
+<text x="540" y="375" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="80" fill="#fff" text-anchor="middle" letter-spacing="0">もう取らなくていい。</text>
+<text x="540" y="765" font-family="Hiragino Sans,sans-serif" font-weight="600" font-size="50" fill="#fff" text-anchor="middle" letter-spacing="0">24時間ネット予約。施術に集中</text>
+<text x="540" y="649" text-anchor="middle" font-family="Hiragino Sans" font-size="52" font-weight="700" fill="#abf7ff">電話対応　月<tspan font-family="Arial" font-size="222" letter-spacing="-7" dx="10">−14</tspan><tspan dx="12">時間</tspan></text><rect x="38" y="862" width="437" height="136" rx="68" fill="#abf7ff"/><text x="62" y="947" font-family="Hiragino Sans,sans-serif" font-weight="700" font-size="46" fill="#0b1546" text-anchor="start" letter-spacing="0">初月無料で試す</text>
+<path d="M402 930h46m-18-18 18 18-18 18" fill="none" stroke="#0b1546" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="505" y="911" font-family="Hiragino Sans,sans-serif" font-weight="500" font-size="44" fill="#fff" text-anchor="start" letter-spacing="0">初月無料・いつでも解約可</text>
+<text x="505" y="983" font-family="Arial,sans-serif" font-weight="600" font-size="48" fill="#abe1ff" text-anchor="start" letter-spacing="0">apot.example.com</text>
+</svg>

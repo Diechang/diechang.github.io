@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<image href="photo-focus.jpg" y="-64" width="1080" height="1080"/>
+<rect x="0" y="984" width="1080" height="96" fill="#1B2547" />
+<text x="50" y="186" font-family="'Hiragino Sans'" font-size="168" font-weight="800" fill="#1B2547" text-anchor="start" letter-spacing="-3" >長距離<tspan font-size="122" dx="6">のない</tspan></text>
+<text x="54" y="298" font-family="'Hiragino Sans'" font-size="102" font-weight="800" fill="#1B2547" text-anchor="start" letter-spacing="0" >トラックの仕事</text>
+<text x="54" y="380" font-family="'Hiragino Sans'" font-size="68" font-weight="800" fill="#1B2547" text-anchor="start" letter-spacing="0" >4tドライバー募集</text>
+<text x="56" y="461" font-family="'Hiragino Sans'" font-size="76" font-weight="800" fill="#1B2547" text-anchor="start" letter-spacing="0" ><tspan font-size="52" dx="0">月給</tspan><tspan font-size="76" dx="13">26</tspan><tspan font-size="52" dx="4">万円</tspan><tspan font-size="52" dx="0">〜</tspan><tspan font-size="76" dx="0">32</tspan><tspan font-size="52" dx="4">万円</tspan></text>
+<text x="40" y="1048" font-family="'Hiragino Sans'" font-size="44" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="-0.5" >未経験OK 免許の取得費用は会社負担</text>
+<text x="1040" y="1050" font-family="'Hiragino Sans'" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="end" letter-spacing="0" >犀川運輸</text>
+</svg>
