@@ -911,7 +911,17 @@ ffmpeg -i /tmp/wire-sp-raw.png -vf "crop=1125:2436:0:0" docs/samples/comps/kanay
 - `prefers-reduced-motion`：フェードインは監視自体を開始せず、即座に表示する実装
 - Lighthouse：計測済み（下記）
 
-### Lighthouse 計測（2026-12-14）
+### 本番での Lighthouse 計測（2026-12-22）
+
+公開後に、本番（GitHub Pages）のURLをモバイルの既定プリセットで3回測った。**サイトに載せているのはこちらの中央値。**
+
+| | Performance（3回） | 中央値 | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|---|
+| モバイル | 75 / 100 / 100 | **100** | **100** | 100 | 63 |
+
+主要指標の中央値：FCP 1.2s ／ LCP 1.8s。1回目だけ低いのは、公開直後で配信側のキャッシュがなかったためと見ているが、原因は確かめていない。デスクトップは本番では測っていない。
+
+### ローカルでの Lighthouse 計測（2026-12-14）
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
