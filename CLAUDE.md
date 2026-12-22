@@ -6,7 +6,7 @@
 
 Astro + TailwindCSS で構築された、デザイナ/フロントエンドエンジニア（横川大輔）のポートフォリオサイト。静的サイトとして GitHub Pages にデプロイされる。
 
-現在は **ver02 リニューアルの実装を終え、公開の段階**（トップ全10セクション、サンプルサイト3件、バナー詳細8ページ）。肩書きは「AI駆動フロントエンドエンジニア」。残りの作業は計画書の「進行ステップ」を参照。作業方針・サイト構成・サンプル制作事例の企画は [docs/ver02-renewal-plan.md](docs/ver02-renewal-plan.md) を必ず参照すること。
+現在は **ver02 を公開済み（2026-12-22）**（トップ全10セクション、サンプルサイト3件、バナー詳細8ページ）。肩書きは「AI駆動フロントエンドエンジニア」。残りの作業は計画書の「進行ステップ」を参照。作業方針・サイト構成・サンプル制作事例の企画は [docs/ver02-renewal-plan.md](docs/ver02-renewal-plan.md) を必ず参照すること。
 
 - `ver02` ブランチが作業ブランチ。基点は `main`（= ver01 公開版、`v1.0` タグ付き）
 - `ai_engineer` ブランチには ver01 公開版に含まれない作業（3ページ構成への分割、AI業務改善提案ツール）が退避されている。引き継ぎ候補は計画書の「`ai_engineer` ブランチからの引き継ぎ候補」を参照
@@ -36,7 +36,7 @@ Astro + TailwindCSS で構築された、デザイナ/フロントエンドエ�
 - **サンプルは案件ごとにフレームワークを変える。** `noto-meguri` は Astro（素のJS）、`totonou` は Astro + React、`kanaya` は Astro + Vue（スクロール連動は GSAP + ScrollTrigger）。対応できる範囲の広さを見せるのが目的なので、勝手に揃えない。React / Vue に着手する際は `@astrojs/react` / `@astrojs/vue` を `astro.config.mjs` に追加し、**アイランドとして使う**（ページ全体をSPAにしない）。
 - **ポートフォリオ本体では、同じ役割の部品・ライブラリを2つ持たない。** 画像の拡大表示は `src/scripts/lightbox.ts`（自作）。新しく作る・入れる前に既存のものを確かめる。**サンプルサイトは対象外で、1件ごとにその中で完結させる**（本体やほかのサンプルと部品を共有しない）。
 - `src/layouts/Layout.astro` が `<html>` 全体を持つ共通レイアウト。GTM タグ、ダーク/ライトテーマの初期化スクリプト（`localStorage` の `theme` キーと `prefers-color-scheme` を見て `<html>` に `dark` クラスを付与）、グローバル CSS 変数（`--color-bg` 等）の定義がここに集約されている。テーマ切り替えロジックを変更する場合は必ずこのファイルを確認する。
-- カラーは Tailwind の `tailwind.config.mjs` で `bg` / `surface` / `text.main` / `text.muted` / `primary` / `accent` のセマンティックトークンとして定義され、実体は `Layout.astro` の CSS 変数（`rgb(var(--color-xxx) / <alpha-value>)`）。**`primary` は押せるもの、`accent` はAIを使ったところにだけ使い、文字・ボタンの地・枠・罫には `primary-ink` / `accent-ink` を使う**（計画書6章「アクセントの使い方」）。ライトの `*-ink` をこれ以上暗くすると渋柿のような色になるので、濃くしない。ライトテーマは暖色（オレンジ系）、ダークテーマは寒色（インディゴ系）。新しい色を使う際は固定の Tailwind カラー（`text-orange-500` など）ではなくセマンティックトークンを使う。
+- カラーは Tailwind の `tailwind.config.mjs` で `bg` / `surface` / `text.main` / `text.muted` / `primary` / `accent` のセマンティックトークンとして定義され、実体は `Layout.astro` の CSS 変数（`rgb(var(--color-xxx) / <alpha-value>)`）。**`primary` は押せるもの、`accent` はAIを使ったところにだけ使い、文字・ボタンの地・枠・罫には `primary-ink` / `accent-ink` を使う**（計画書6章「アクセントの使い方」）。ライトテーマは青（ボタン・リンク）＋紫（AI）、ダークテーマは藍＋空色で、どちらも寒色。ライトの色は見た目で選んで決めたものなので、コントラストを理由に勝手に濃くしない。新しい色を使う際は固定の Tailwind カラー（`text-orange-500` など）ではなくセマンティックトークンを使う。
 - 料金表セクション（`Pricing.astro`）は `PricingCard` / `PricingItem` / `PricingOptionItem` / `PricingCommonTerms` の組み合わせで構成されている。`PricingCard` が共通カードラッパー（title/badge/description/note + slot）。並びは業務の優先度順。内訳の行がない業務（AIアプリ開発・バナーデザイン）は `PricingCard` の `price` / `unit` で金額だけを出す。
 - **バナーの制作は [docs/samples/banners.md](docs/samples/banners.md) に従う。着手前に「制作状況」を必ず読む。** デザインを作らせる側（生成AI）に渡すのは**発注シートだけ**で、配色のカラーコード・書体名・レイアウトは渡さない（渡した結果、指定以上のものが何も出てこない案が返ってきた記録がある）。制作方式は3層（版面ごと生成／素材だけ生成／生成しない）で、セットごとにどれを選ぶかは決めてある。
 - **Claude Code には画像生成がないので、生成が要るセットは単独で完成できない。** セット1（ととのう）・2（ミナモ）・8（六灯）が該当する。**生成の工程だけ Codex CLI（`codex`。導入済み）か ChatGPT 側に出し、SVGの組版・検収・記録はこちらでやる。** 出すときも渡すのは発注シートだけ。セット3の修正・4・5・7は生成が不要で、こちらだけで完結する。
