@@ -1,0 +1,6 @@
+# サンプル（/samples/）は各ページの noindex で検索結果から外している。
+# ここで Disallow にするとクローラーが noindex を読めなくなるため、拒否しない。
+User-agent: *
+Allow: /
+
+Sitemap: https://diechang.github.io/sitemap.xml
